@@ -218,6 +218,8 @@ window.DEL_CONTENT = {
             type: "step",
             id: "pod-label",
             mark: "good",
+            badge: "Photo 1",
+            heading: "Photo 1: Label",
             photo: "a clear label photo",
             text: "Take a clear photo of the whole label."
           },
@@ -225,6 +227,8 @@ window.DEL_CONTENT = {
             type: "step",
             id: "pod-address",
             mark: "good",
+            badge: "Photo 2",
+            heading: "Photo 2: Address",
             photo: "a clear house-number photo",
             text: "Take a photo where the house number or address is easy to see."
           },
@@ -232,6 +236,8 @@ window.DEL_CONTENT = {
             type: "step",
             id: "pod-place",
             mark: "good",
+            badge: "Photo 3",
+            heading: "Photo 3: Placement",
             photo: "where the package was placed",
             text: "Take a photo that shows where you placed the package."
           },
@@ -708,6 +714,8 @@ window.DEL_CONTENT = {
             type: "step",
             id: "pod-label",
             mark: "good",
+            badge: "Foto 1",
+            heading: "Foto 1: Etiqueta",
             photo: "una foto clara de la etiqueta",
             text: "Tome una foto clara de toda la etiqueta."
           },
@@ -715,6 +723,8 @@ window.DEL_CONTENT = {
             type: "step",
             id: "pod-address",
             mark: "good",
+            badge: "Foto 2",
+            heading: "Foto 2: Dirección",
             photo: "una foto clara del número de la casa",
             text: "Tome una foto donde se vea bien el número de la casa o la dirección."
           },
@@ -722,6 +732,8 @@ window.DEL_CONTENT = {
             type: "step",
             id: "pod-place",
             mark: "good",
+            badge: "Foto 3",
+            heading: "Foto 3: Dónde quedó",
             photo: "el lugar donde dejó el paquete",
             text: "Tome una foto que muestre dónde dejó el paquete."
           },
@@ -1198,6 +1210,8 @@ zh: {
             type: "step",
             id: "pod-label",
             mark: "good",
+            badge: "第一张",
+            heading: "第一张：标签",
             photo: "一张清楚的标签照片",
             text: "拍一张整张标签都清楚的照片。"
           },
@@ -1205,6 +1219,8 @@ zh: {
             type: "step",
             id: "pod-address",
             mark: "good",
+            badge: "第二张",
+            heading: "第二张：门牌号",
             photo: "一张清楚的门牌号照片",
             text: "拍一张能看清门牌号或地址的照片。"
           },
@@ -1212,6 +1228,8 @@ zh: {
             type: "step",
             id: "pod-place",
             mark: "good",
+            badge: "第三张",
+            heading: "第三张：放置位置",
             photo: "包裹放置的位置",
             text: "拍一张能看出包裹放在哪里的照片。"
           },

@@ -128,14 +128,15 @@
     return '<span class="icon"' + style + ">" + icon.svg + "</span>";
   }
 
-  function mediaHtml(id, label, mark) {
+  function mediaHtml(id, label, mark, badge) {
     var path = photoPath(id);
     if (!path) return "";
     var img = '<img class="step-photo" src="' + esc(path) + '" alt="' + esc(label || "") + '">';
-    if (mark === "good") {
-      return '<div class="shot">' + img + '<span class="mark mark-good" aria-hidden="true">✓</span></div>';
-    }
-    return img;
+    if (!mark && !badge) return img;
+    var overlay = "";
+    if (badge) overlay += '<span class="photo-badge">' + esc(badge) + "</span>";
+    if (mark === "good") overlay += '<span class="mark mark-good" aria-hidden="true">✓</span>';
+    return '<div class="shot">' + img + overlay + "</div>";
   }
 
   function videoHtml(id) {
@@ -196,7 +197,8 @@
       '<p class="banner-text">' + rich(block.text) + "</p></aside>";
   }
 
-  function stepNumHtml(index, total) {
+  function stepNumHtml(block, index, total) {
+    if (block && block.heading) return '<p class="step-heading">' + esc(block.heading) + "</p>";
     if (!index || !total || total < 2) return "";
     var label = String(C().stepLabel || "Step {i} / {n}")
       .replace("{i}", String(index))
@@ -215,8 +217,8 @@
       '<p class="step-text">' + rich(block.text) + "</p>" +
       (diagramFirst ? "" : diagram) +
       videoHtml(block.id);
-    var media = hasPhoto ? mediaHtml(block.id, block.photo || "", block.mark) : "";
-    var num = stepNumHtml(index, total);
+    var media = hasPhoto ? mediaHtml(block.id, block.photo || "", block.mark, block.badge) : "";
+    var num = stepNumHtml(block, index, total);
     var important = tone === "important" || tone === "fine";
     if (important) {
       return '<article class="' + cls + '">' + num + '<div class="step-body">' + body + "</div>" + media + "</article>";
