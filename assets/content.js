@@ -98,7 +98,7 @@ window.DEL_CONTENT = {
             type: "step",
             id: "pickup-optimize",
             photo: "Optimize in the driver app",
-            text: "Before you scan, tap Optimize in the app to get your best route. Then scan and write your route number on each package, for example FAY007."
+            text: "Before you scan, tap Optimize in the app to get your best route. Then scan and write your route number on each package, for example B-27."
           },
           {
             type: "step",
@@ -432,7 +432,7 @@ window.DEL_CONTENT = {
             type: "step",
             id: "reprint-write",
             photo: "a clear route number on a package",
-            text: "Write your route number clearly on every package you scan, for example FAY007."
+            text: "Write your route number clearly on every package you scan, for example B-27."
           },
           {
             type: "step",
@@ -470,7 +470,7 @@ window.DEL_CONTENT = {
             items: [
               "Arrive on time. Afternoon pickup is before 7:00 PM. After 7:00 PM, pickup moves to the next morning. The warehouse opens at 6:30 AM. No pickup after 9:00 AM.",
               "Ask the warehouse manager for the Driver Assignment Sheet.",
-              "Tap Optimize, then scan only your packages and write your route number on each one, for example FAY007.",
+              "Tap Optimize, then scan only your packages and write your route number on each one, for example B-27.",
               "Lay the packages in columns of 10, top to bottom.",
               "If the TO-DO list count does not match, record the missing packages on the Driver Assignment Sheet and sign before you load. Packages you report are not fined.",
               "Sign and get the exit code before you start the route.",
@@ -590,7 +590,7 @@ window.DEL_CONTENT = {
             type: "step",
             id: "pickup-optimize",
             photo: "Optimize en la aplicación",
-            text: "Antes de escanear, toque Optimize en la aplicación para obtener su mejor ruta. Luego escanee y escriba su número de ruta en cada paquete, por ejemplo FAY007."
+            text: "Antes de escanear, toque Optimize en la aplicación para obtener su mejor ruta. Luego escanee y escriba su número de ruta en cada paquete, por ejemplo B-27."
           },
           {
             type: "step",
@@ -924,7 +924,7 @@ window.DEL_CONTENT = {
             type: "step",
             id: "reprint-write",
             photo: "un número de ruta claro en el paquete",
-            text: "Escriba con claridad su número de ruta en cada paquete que escanee, por ejemplo FAY007."
+            text: "Escriba con claridad su número de ruta en cada paquete que escanee, por ejemplo B-27."
           },
           {
             type: "step",
@@ -962,7 +962,7 @@ window.DEL_CONTENT = {
             items: [
               "Llegue a tiempo. La recolección de la tarde es antes de las 7:00 p. m. Después de las 7:00 p. m., la recolección pasa a la mañana siguiente. El almacén abre a las 6:30 a. m. Después de las 9:00 a. m. ya no se puede recoger.",
               "Pida al encargado del almacén la Driver Assignment Sheet (hoja de asignación).",
-              "Toque Optimize y luego escanee solo sus paquetes. Escriba su número de ruta en cada uno, por ejemplo FAY007.",
+              "Toque Optimize y luego escanee solo sus paquetes. Escriba su número de ruta en cada uno, por ejemplo B-27.",
               "Ponga los paquetes en columnas de 10, de arriba hacia abajo.",
               "Si la cantidad de la lista TO-DO no coincide, anote los paquetes que faltan en la Driver Assignment Sheet y firme antes de cargar. Los paquetes que reporte no llevan multa.",
               "Firme y reciba el código de salida antes de empezar la ruta.",
@@ -1082,7 +1082,7 @@ zh: {
             type: "step",
             id: "pickup-optimize",
             photo: "在司机应用里点 Optimize",
-            text: "扫描之前，先在应用里点优化（Optimize），得到最适合您的路线。然后扫描，并在每个包裹上写下您的路线编号，例如 FAY007。"
+            text: "扫描之前，先在应用里点优化（Optimize），得到最适合您的路线。然后扫描，并在每个包裹上写下您的路线编号，例如 B-27。"
           },
           {
             type: "step",
@@ -1416,7 +1416,7 @@ zh: {
             type: "step",
             id: "reprint-write",
             photo: "包裹上清楚的路线编号",
-            text: "您扫描的每个包裹都要写清楚路线编号，例如 FAY007。"
+            text: "您扫描的每个包裹都要写清楚路线编号，例如 B-27。"
           },
           {
             type: "step",
@@ -1454,7 +1454,7 @@ zh: {
             items: [
               "准时到达。下午取货要在晚上 7:00 前到。晚上 7:00 以后，取货改到第二天早上。仓库早上 6:30 开门。上午 9:00 以后不能再取货。",
               "向仓库经理领取司机分配表（Driver Assignment Sheet）。",
-              "先点优化（Optimize），再只扫描自己的包裹，并在每个包裹上写下路线编号，例如 FAY007。",
+              "先点优化（Optimize），再只扫描自己的包裹，并在每个包裹上写下路线编号，例如 B-27。",
               "把包裹按每列 10 个、从上往下摆放。",
               "如果待办清单（TO-DO list）数量对不上，把缺少的包裹写在司机分配表上，装车前签字。报告过的包裹不罚款。",
               "签字并领取出门码，然后再开始路线。",
