@@ -18,7 +18,7 @@ window.DEL_CONTENT = {
     pagerLabel: "Page navigation",
     photoSoon: "Photo coming soon",
     playVideo: "Play short video",
-    videoBad: "This video link is not a YouTube URL. Paste a youtube.com or youtu.be link in assets/config.js.",
+    videoBad: "This video cannot be played.",
     mostImportant: "Most important",
     fineLabel: "Fine",
     safetyLabel: "Safety",
@@ -27,8 +27,6 @@ window.DEL_CONTENT = {
     call: "Call",
     whatsapp: "WhatsApp",
     textMsg: "Text message",
-    todoContact: "Not set yet ({keys}). Ask your manager at the warehouse until this is filled in. Edit assets/config.js.",
-    todoPayday: "Payday is not set yet. Ask your manager until this is filled in. Edit payday.en, payday.es, and payday.zh in assets/config.js.",
     paydayHeading: "Payday and schedule",
     newDriver: "New driver? Start here",
     diagramTitle: "Example: 100 packages",
@@ -38,12 +36,16 @@ window.DEL_CONTENT = {
       prompt: "What do you need help with?",
       support: "Contact Driver Support",
       cards: [
+        { href: "onboarding.html", icon: "start", prominent: true, title: "New driver? Start here", sub: "Your first day, in order" },
         { href: "pickup.html", icon: "pickup", title: "Package Pickup", sub: "How to pick up packages" },
-        { href: "returns.html", icon: "returns", title: "Package Returns", sub: "How to return packages" },
-        { href: "pod.html", icon: "pod", title: "Delivery & POD", sub: "Photo requirements" },
-        { href: "missing.html", icon: "missing", title: "Missing / Wrong Package", sub: "Package exceptions" },
+        { href: "signoff.html", icon: "signoff", title: "Sign-off", sub: "Sign and get the exit code" },
+        { href: "pod.html", icon: "pod", title: "Delivery & POD", sub: "Three photos at every stop" },
         { href: "unable-to-finish.html", icon: "unable", title: "Unable to Finish Route", sub: "What to do before 10 PM" },
-        { href: "payment.html", icon: "payment", title: "Payment & Schedule", sub: "Paydays and weekly schedule" }
+        { href: "returns.html", icon: "returns", title: "Package Returns", sub: "Back within 24 hours of scan-out" },
+        { href: "missing.html", icon: "missing", title: "Missing / Wrong Package", sub: "Package exceptions" },
+        { href: "payment.html", icon: "payment", title: "Payment & Schedule", sub: "How you get paid" },
+        { href: "reprint.html", icon: "reprint", title: "Reprint", sub: "Label will not scan" },
+        { href: "support.html", icon: "support", title: "Contact Driver Support", sub: "WhatsApp" }
       ]
     },
     pages: {
@@ -51,6 +53,22 @@ window.DEL_CONTENT = {
         title: "Package Pickup",
         lede: "How to pick up packages",
         blocks: [
+          {
+            type: "list",
+            tone: "info",
+            title: "Warehouse hours",
+            items: [
+              "Afternoon pickup: be at the warehouse before 7:00 PM.",
+              "After 7:00 PM, all pickup moves to the next morning.",
+              "The warehouse opens at 6:30 AM.",
+              "No pickup after 9:00 AM."
+            ]
+          },
+          {
+            type: "banner",
+            tone: "info",
+            text: "The TO-DO list is your package list in the app, and the Driver Assignment Sheet is the paper you ask the manager for, where you record missing packages and sign."
+          },
           {
             type: "banner",
             tone: "important",
@@ -61,18 +79,6 @@ window.DEL_CONTENT = {
             id: "pickup-ready",
             photo: "phone, app, vehicle, and a marker",
             text: "Before you start: charge your phone, open the SpeedX driver app, ready the vehicle, and bring a marker."
-          },
-          {
-            type: "step",
-            id: "pickup-arrive",
-            photo: "pickup area",
-            text: "Afternoon pickup: be at the warehouse before 7:00 PM. After 7:00 PM, all pickup moves to the next morning."
-          },
-          {
-            type: "step",
-            id: "pickup-morning",
-            photo: "warehouse entrance",
-            text: "The warehouse opens at 6:30 AM. There is no pickup after 9:00 AM."
           },
           {
             type: "step",
@@ -101,8 +107,8 @@ window.DEL_CONTENT = {
           {
             type: "step",
             id: "pickup-crowd",
-            photo: "forklift moving freight to an open area",
-            text: "If the scan or pickup area is too crowded, ask the manager to move your freight with a forklift, or to help you to an open area."
+            photo: "forklift moving packages to an open area",
+            text: "If the scan or pickup area is too crowded, ask the manager to use a forklift or to help move your packages to an open area."
           },
           {
             type: "step",
@@ -113,22 +119,9 @@ window.DEL_CONTENT = {
           },
           {
             type: "step",
-            id: "pickup-mismatch",
-            tone: "important",
-            photo: "Driver Assignment Sheet",
-            text: "If the TO-DO list count does not match the real packages, record it with a photo or a note. Before packing or loading, write the missing packages on the Driver Assignment Sheet and sign. Every package you report will **not** count toward your fines for lost packages."
-          },
-          {
-            type: "step",
             id: "pickup-damaged",
             photo: "a damaged package",
             text: "If a package looks damaged, write it down and tell the manager before you leave."
-          },
-          {
-            type: "step",
-            id: "pickup-exit",
-            photo: "sign-off desk and exit code",
-            text: "Finish pickup and sign. You need the exit code before you start the route."
           },
           {
             type: "step",
@@ -151,14 +144,6 @@ window.DEL_CONTENT = {
               "No food or drinks during pickup.",
               "Do not drive under the influence of alcohol or drugs during pickup or delivery.",
               "Park before you use the phone or the app. Do not use the phone while you drive."
-            ]
-          },
-          {
-            type: "links",
-            items: [
-              { href: "signoff.html", title: "Sign-off and exit code", sub: "Sign before you leave the building" },
-              { href: "returns.html", title: "Package Returns", sub: "If you cannot deliver" },
-              { href: "missing.html", title: "Missing / Wrong Package", sub: "DNR, theft, and damage" }
             ]
           }
         ]
@@ -188,18 +173,12 @@ window.DEL_CONTENT = {
           {
             type: "banner",
             tone: "fine",
-            text: "A package not returned within 24 hours is a **$65 fine** per package. If you find it and hand it in within 48 hours, you may appeal."
+            text: "Within 24 hours after you leave the warehouse (scan-out), every undelivered and unfinished package must be returned. After that, the fine is **$65** per package. If you hand it in within 48 hours, you may appeal."
           },
           {
             type: "banner",
             tone: "info",
-            text: "The system records every outbound step and every return. Follow the process, deliver on time, and return on time, and you should not be fined for a package whose status stalled."
-          },
-          {
-            type: "step",
-            id: "returns-business",
-            photo: "business QR code",
-            text: "At a business address, ask the business to show its QR code before you deliver. No QR code means bring the package back to the warehouse."
+            text: "Follow the steps and return on time, and you will not be fined for a package that has no status update."
           },
           {
             type: "links",
@@ -240,6 +219,11 @@ window.DEL_CONTENT = {
             heading: "Photo 3: Placement",
             photo: "where the package was placed",
             text: "Take a photo that shows where you placed the package."
+          },
+          {
+            type: "banner",
+            tone: "info",
+            text: "At a business address, ask the business to show its QR code before you deliver. No QR code means bring the package back to the warehouse."
           },
           {
             type: "gallery",
@@ -316,20 +300,27 @@ window.DEL_CONTENT = {
             type: "banner",
             tone: "call",
             title: "Before 10 PM",
-            text: "Contact Driver Support before 10 PM"
+            text: "If you cannot finish by 10:00 PM, do these three things."
           },
           {
-            type: "prose",
-            text: "If you cannot finish the route before 10:00 PM, contact Driver Support before 10:00 PM."
+            type: "step",
+            id: "unable-mark",
+            photo: "Undelivered and No Access in the app",
+            text: "In the app, mark every package you have not delivered as Undelivered (not delivered), reason No Access (no access)."
           },
-          { type: "contact" },
           {
-            type: "links",
-            items: [
-              { href: "support.html", title: "Contact Driver Support", sub: "All support contacts" },
-              { href: "returns.html", title: "Package Returns", sub: "Bring back what you could not deliver" }
-            ]
-          }
+            type: "step",
+            id: "unable-complete",
+            photo: "Complete Route in the app",
+            text: "Then tap Complete, or Finish Route."
+          },
+          {
+            type: "step",
+            id: "unable-return",
+            photo: "packages brought back the next day",
+            text: "The next day, bring those packages back to the warehouse."
+          },
+          { type: "contact" }
         ]
       },
       payment: {
@@ -369,11 +360,11 @@ window.DEL_CONTENT = {
       },
       support: {
         title: "Contact Driver Support",
-        lede: "Phone, WhatsApp, and text",
+        lede: "WhatsApp",
         blocks: [
           {
             type: "prose",
-            text: "Use these Driver Support contacts. If a number is not listed yet, ask your manager at the warehouse."
+            text: "Message Driver Support on WhatsApp."
           },
           { type: "contact" },
           {
@@ -381,7 +372,7 @@ window.DEL_CONTENT = {
             tone: "info",
             title: "When to call",
             items: [
-              "You cannot finish the route: contact Driver Support before 10:00 PM.",
+              "You cannot finish by 10:00 PM: mark the remaining packages No Access, tap Finish Route, and bring them back the next day.",
               "Damaged package, DNR, Suspect Stolen, or an accident: tell the manager right away.",
               "The driver app will not open: tell the manager. Do not guess a delivery."
             ]
@@ -397,37 +388,29 @@ window.DEL_CONTENT = {
       },
       signoff: {
         title: "Sign-off",
-        lede: "Exit code and end of day",
+        lede: "Exit code, then the end of the day",
         blocks: [
           {
-            type: "step",
-            id: "signoff-exit",
-            photo: "sign-off desk",
-            text: "Finish pickup and sign. You get the exit code only after you sign, and you need that code before the route starts."
-          },
-          {
-            type: "banner",
-            tone: "important",
-            text: "If the count is short, write the missing packages on the Driver Assignment Sheet and sign **before** you load. Packages you report will **not** count toward fines for lost packages."
+            type: "list",
+            tone: "info",
+            title: "Before you leave: sign and get the exit code",
+            items: [
+              "Finish pickup and sign.",
+              "You get the exit code only after you sign.",
+              "You need that code before the route starts."
+            ]
           },
           {
             type: "checks",
             tone: "info",
-            title: "Before you leave for the day",
+            title: "End of day checklist",
             items: [
               "Every stop is marked delivered with a POD photo, or Undelivered with the reason No Access.",
-              "Every package you could not deliver is back at the warehouse within 24 hours, the route number is crossed out, and the warehouse has scanned it.",
+              "Within 24 hours after scan-out, every undelivered package is back, the route number is crossed out, and the warehouse has scanned it.",
               "No package is left in the cargo area, on the seats, or on the floor.",
               "Damage, a DNR, or any other problem is already reported to the manager.",
               "You answered the manager about today’s deliveries.",
               "Your phone is charging, and you know tomorrow’s pickup time."
-            ]
-          },
-          {
-            type: "links",
-            items: [
-              { href: "pickup.html", title: "Package Pickup", sub: "Count, sign, then exit code" },
-              { href: "returns.html", title: "Package Returns", sub: "$65 if a return is late" }
             ]
           }
         ]
@@ -480,22 +463,16 @@ window.DEL_CONTENT = {
           {
             type: "ol",
             tone: "info",
-            title: "Read these before you drive",
+            title: "Your first day, in order",
             items: [
-              "Afternoon pickup: arrive before 7:00 PM. After 7:00 PM, pickup moves to the next morning. The warehouse opens at 6:30 AM. No pickup after 9:00 AM.",
-              "Your route comes from your on-time deliveries and is drawn by SpeedX. It cannot be changed today. Refusing it without a valid reason may permanently end your eligibility to deliver from this warehouse.",
-              "Tap Optimize, then scan only your packages. Write your route number on each one, for example FAY007.",
-              "If the scan area is too crowded, ask the manager to move your freight with a forklift or to help you to an open area.",
-              "Lay packages in columns of 10, top to bottom. If the TO-DO count does not match, record it and report the missing packages on the Driver Assignment Sheet. Sign before you pack or load. Reported packages are not fined.",
-              "Finish pickup and sign. Get the exit code before you start the route.",
-              "A package that is not on your route goes to the manager. Do not give it to another driver.",
-              "Once packages are packed, scanned out, and the route has started, the warehouse is not responsible for losses.",
-              "POD photos must be clear and well lit. Show the label, the house number or address, and where you placed the package. No blurry photos, dark photos, or faces.",
-              "Returns: in the app mark Undelivered, reason No Access, cross out your route number, and bring the package to the Return Area. Not back within 24 hours is a $65 fine per package. If you hand it in within 48 hours, you may appeal.",
-              "At a business, ask them to show their QR code. No QR code means bring the package back.",
-              "DNR, Suspect Stolen, or an SLA deadline: tell the manager right away.",
-              "No children in the warehouse. No food or drinks during pickup. Do not drive under the influence of alcohol or drugs during pickup or delivery.",
-              "Fill out the direct-deposit form so you can get paid."
+              "Arrive on time. Afternoon pickup is before 7:00 PM. After 7:00 PM, pickup moves to the next morning. The warehouse opens at 6:30 AM. No pickup after 9:00 AM.",
+              "Ask the warehouse manager for the Driver Assignment Sheet.",
+              "Tap Optimize, then scan only your packages and write your route number on each one, for example FAY007.",
+              "Lay the packages in columns of 10, top to bottom.",
+              "If the TO-DO list count does not match, record the missing packages on the Driver Assignment Sheet and sign before you load. Packages you report are not fined.",
+              "Sign and get the exit code before you start the route.",
+              "Deliver with three POD photos: the label, the house number or address, and where you placed the package.",
+              "Return every undelivered package within 24 hours after you leave the warehouse. After 24 hours the fine is $65 per package."
             ]
           },
           {
@@ -527,7 +504,7 @@ window.DEL_CONTENT = {
     pagerLabel: "Navegación",
     photoSoon: "Foto próximamente",
     playVideo: "Ver video corto",
-    videoBad: "Este enlace no es de YouTube. Pegue un enlace de youtube.com o youtu.be en assets/config.js.",
+    videoBad: "Este video no se puede reproducir.",
     mostImportant: "Lo más importante",
     fineLabel: "Multa",
     safetyLabel: "Seguridad",
@@ -536,8 +513,6 @@ window.DEL_CONTENT = {
     call: "Llamar",
     whatsapp: "WhatsApp",
     textMsg: "Mensaje de texto",
-    todoContact: "Todavía no está ({keys}). Pregunte al encargado en el almacén hasta que esto se complete. Edite assets/config.js.",
-    todoPayday: "El día de pago todavía no está. Pregunte al encargado hasta que esto se complete. Edite payday.en, payday.es y payday.zh en assets/config.js.",
     paydayHeading: "Día de pago y horario",
     newDriver: "¿Conductor nuevo? Empiece aquí",
     diagramTitle: "Ejemplo: 100 paquetes",
@@ -545,14 +520,18 @@ window.DEL_CONTENT = {
     diagramAria: "Ejemplo de 100 paquetes en columnas de 10. De arriba hacia abajo: la columna 1 es 1, 2, 3 hasta 10. La columna 2 es 11 a 20. La columna 3 es 21 a 30. Las columnas siguen. La última columna es 91 a 100.",
     home: {
       prompt: "¿En qué necesita ayuda?",
-      support: "Contactar ayuda para conductores",
+      support: "Soporte para conductores (Driver Support)",
       cards: [
+        { href: "onboarding.html", icon: "start", prominent: true, title: "¿Conductor nuevo? Empiece aquí", sub: "Su primer día, en orden" },
         { href: "pickup.html", icon: "pickup", title: "Recoger paquetes", sub: "Cómo recoger los paquetes" },
-        { href: "returns.html", icon: "returns", title: "Devolución de paquetes", sub: "Cómo devolver paquetes" },
-        { href: "pod.html", icon: "pod", title: "Entrega y POD", sub: "Requisitos de las fotos" },
-        { href: "missing.html", icon: "missing", title: "Falta un paquete o es el equivocado", sub: "Excepciones" },
+        { href: "signoff.html", icon: "signoff", title: "Firma", sub: "Firme y reciba el código de salida" },
+        { href: "pod.html", icon: "pod", title: "Entrega y POD", sub: "Tres fotos en cada parada" },
         { href: "unable-to-finish.html", icon: "unable", title: "No puede terminar la ruta", sub: "Qué hacer antes de las 10 p. m." },
-        { href: "payment.html", icon: "payment", title: "Pago y horario", sub: "Días de pago y horario de la semana" }
+        { href: "returns.html", icon: "returns", title: "Devolución de paquetes", sub: "Dentro de 24 horas después de salir" },
+        { href: "missing.html", icon: "missing", title: "Falta un paquete o es el equivocado", sub: "Excepciones" },
+        { href: "payment.html", icon: "payment", title: "Pago y horario", sub: "Cómo le pagan" },
+        { href: "reprint.html", icon: "reprint", title: "Reimpresión", sub: "La etiqueta no escanea" },
+        { href: "support.html", icon: "support", title: "Soporte para conductores (Driver Support)", sub: "WhatsApp" }
       ]
     },
     pages: {
@@ -560,6 +539,22 @@ window.DEL_CONTENT = {
         title: "Recoger paquetes",
         lede: "Cómo recoger los paquetes",
         blocks: [
+          {
+            type: "list",
+            tone: "info",
+            title: "Horario del almacén",
+            items: [
+              "Recolección de la tarde: llegue al almacén antes de las 7:00 p. m.",
+              "Después de las 7:00 p. m., toda la recolección pasa a la mañana siguiente.",
+              "El almacén abre a las 6:30 a. m.",
+              "Después de las 9:00 a. m. ya no se puede recoger."
+            ]
+          },
+          {
+            type: "banner",
+            tone: "info",
+            text: "La lista TO-DO es su lista de paquetes en la aplicación, y la Driver Assignment Sheet es la hoja de papel que pide al encargado, donde anota los paquetes que faltan y firma."
+          },
           {
             type: "banner",
             tone: "important",
@@ -570,18 +565,6 @@ window.DEL_CONTENT = {
             id: "pickup-ready",
             photo: "teléfono, aplicación, vehículo y un marcador",
             text: "Antes de empezar: cargue el teléfono, abra la aplicación de conductor de SpeedX, prepare el vehículo y lleve un marcador."
-          },
-          {
-            type: "step",
-            id: "pickup-arrive",
-            photo: "área de recolección",
-            text: "Recolección de la tarde: llegue al almacén antes de las 7:00 p. m. Después de las 7:00 p. m., toda la recolección pasa a la mañana siguiente."
-          },
-          {
-            type: "step",
-            id: "pickup-morning",
-            photo: "entrada del almacén",
-            text: "El almacén abre a las 6:30 a. m. Después de las 9:00 a. m. ya no se puede recoger."
           },
           {
             type: "step",
@@ -611,7 +594,7 @@ window.DEL_CONTENT = {
             type: "step",
             id: "pickup-crowd",
             photo: "montacargas moviendo la carga a un área libre",
-            text: "Si el área de escaneo o de recolección está muy llena, pida al encargado que mueva su carga con el montacargas, o que le ayude a pasar a un área libre."
+            text: "Si el área de escaneo o de recolección está muy llena, pida al encargado que use el montacargas o que le ayude a mover sus paquetes a un área libre."
           },
           {
             type: "step",
@@ -622,22 +605,9 @@ window.DEL_CONTENT = {
           },
           {
             type: "step",
-            id: "pickup-mismatch",
-            tone: "important",
-            photo: "Driver Assignment Sheet",
-            text: "Si la cantidad de la lista TO-DO no coincide con los paquetes reales, anótelo con una foto o una nota. Antes de empacar o cargar, escriba los paquetes que faltan en la Driver Assignment Sheet (hoja de asignación) y firme. Todos los paquetes que usted reporte **no cuentan** para las multas por paquetes perdidos."
-          },
-          {
-            type: "step",
             id: "pickup-damaged",
             photo: "un paquete dañado",
             text: "Si un paquete se ve dañado, anótelo y avise al encargado antes de irse."
-          },
-          {
-            type: "step",
-            id: "pickup-exit",
-            photo: "escritorio de firma y código de salida",
-            text: "Termine la recolección y firme. Necesita el código de salida antes de empezar la ruta."
           },
           {
             type: "step",
@@ -660,14 +630,6 @@ window.DEL_CONTENT = {
               "Durante la recolección no se permite comida ni bebidas.",
               "Durante la recolección y la entrega, no maneje bajo los efectos del alcohol o de drogas.",
               "Estacione antes de usar el teléfono o la aplicación. No use el teléfono mientras maneja."
-            ]
-          },
-          {
-            type: "links",
-            items: [
-              { href: "signoff.html", title: "Firma y código de salida", sub: "Firme antes de salir del edificio" },
-              { href: "returns.html", title: "Devolución de paquetes", sub: "Si no puede entregar" },
-              { href: "missing.html", title: "Falta un paquete o es el equivocado", sub: "DNR, robo y daños" }
             ]
           }
         ]
@@ -697,18 +659,12 @@ window.DEL_CONTENT = {
           {
             type: "banner",
             tone: "fine",
-            text: "Si no devuelve el paquete dentro de 24 horas, la multa es de **$65** por paquete. Si lo encuentra y lo entrega dentro de 48 horas, puede apelar."
+            text: "Dentro de las 24 horas después de salir del almacén (escaneo de salida), todo paquete no entregado o sin terminar debe volver. Después de eso, la multa es de **$65** por paquete. Si lo entrega dentro de 48 horas, puede apelar."
           },
           {
             type: "banner",
             tone: "info",
-            text: "El sistema registra cada paso de salida y cada devolución. Si sigue el proceso, entrega a tiempo y devuelve a tiempo, no debería recibir multas por un paquete cuyo estado se quedó sin actualizar."
-          },
-          {
-            type: "step",
-            id: "returns-business",
-            photo: "código QR del negocio",
-            text: "En una dirección de negocio, pida que le muestren su código QR antes de entregar. Si no hay código QR, lleve el paquete de vuelta al almacén."
+            text: "Siga los pasos y devuelva a tiempo, y no le multarán por un paquete que no tenga actualización de estado."
           },
           {
             type: "links",
@@ -749,6 +705,11 @@ window.DEL_CONTENT = {
             heading: "Foto 3: Dónde quedó",
             photo: "el lugar donde dejó el paquete",
             text: "Tome una foto que muestre dónde dejó el paquete."
+          },
+          {
+            type: "banner",
+            tone: "info",
+            text: "En una dirección de negocio, pida que le muestren su código QR antes de entregar. Si no hay código QR, lleve el paquete de vuelta al almacén."
           },
           {
             type: "gallery",
@@ -811,7 +772,7 @@ window.DEL_CONTENT = {
           {
             type: "links",
             items: [
-              { href: "support.html", title: "Contactar ayuda para conductores", sub: "Teléfono, WhatsApp y mensaje" },
+              { href: "support.html", title: "Soporte para conductores (Driver Support)", sub: "Teléfono, WhatsApp y mensaje" },
               { href: "pickup.html", title: "Recoger paquetes", sub: "Reporte la cantidad que falta antes de cargar" }
             ]
           }
@@ -825,20 +786,27 @@ window.DEL_CONTENT = {
             type: "banner",
             tone: "call",
             title: "Antes de las 10 p. m.",
-            text: "Contacte a Driver Support antes de las 10 p. m."
+            text: "Si no puede terminar antes de las 10:00 p. m., haga estas tres cosas."
           },
           {
-            type: "prose",
-            text: "Si no puede terminar la ruta antes de las 10:00 p. m., contacte a Driver Support antes de las 10:00 p. m."
+            type: "step",
+            id: "unable-mark",
+            photo: "Undelivered y No Access en la aplicación",
+            text: "En la aplicación, marque cada paquete que no entregó como Undelivered (no entregado), razón No Access (sin acceso)."
           },
-          { type: "contact" },
           {
-            type: "links",
-            items: [
-              { href: "support.html", title: "Contactar ayuda para conductores", sub: "Todos los contactos" },
-              { href: "returns.html", title: "Devolución de paquetes", sub: "Traiga lo que no pudo entregar" }
-            ]
-          }
+            type: "step",
+            id: "unable-complete",
+            photo: "Complete Route en la aplicación",
+            text: "Luego toque Complete o Finish Route."
+          },
+          {
+            type: "step",
+            id: "unable-return",
+            photo: "paquetes devueltos al día siguiente",
+            text: "Al día siguiente, lleve esos paquetes de vuelta al almacén."
+          },
+          { type: "contact" }
         ]
       },
       payment: {
@@ -871,18 +839,18 @@ window.DEL_CONTENT = {
           {
             type: "links",
             items: [
-              { href: "support.html", title: "Contactar ayuda para conductores", sub: "Si no encuentra al encargado" }
+              { href: "support.html", title: "Soporte para conductores (Driver Support)", sub: "Si no encuentra al encargado" }
             ]
           }
         ]
       },
       support: {
-        title: "Contactar ayuda para conductores",
-        lede: "Teléfono, WhatsApp y mensaje",
+        title: "Soporte para conductores (Driver Support)",
+        lede: "WhatsApp",
         blocks: [
           {
             type: "prose",
-            text: "Use estos contactos de Driver Support. Si todavía no hay un número, pregunte al encargado en el almacén."
+            text: "Escriba a Soporte para conductores (Driver Support) por WhatsApp."
           },
           { type: "contact" },
           {
@@ -890,7 +858,7 @@ window.DEL_CONTENT = {
             tone: "info",
             title: "Cuándo llamar",
             items: [
-              "No puede terminar la ruta: contacte a Driver Support antes de las 10:00 p. m.",
+              "No puede terminar antes de las 10:00 p. m.: marque los paquetes que quedan como No Access, toque Finish Route y tráigalos al día siguiente.",
               "Paquete dañado, DNR, Suspect Stolen o un accidente: avise al encargado de inmediato.",
               "La aplicación no abre: avise al encargado. No adivine una entrega."
             ]
@@ -909,34 +877,26 @@ window.DEL_CONTENT = {
         lede: "Código de salida y fin del día",
         blocks: [
           {
-            type: "step",
-            id: "signoff-exit",
-            photo: "escritorio de firma",
-            text: "Termine la recolección y firme. El código de salida se entrega solo después de firmar, y lo necesita antes de que empiece la ruta."
-          },
-          {
-            type: "banner",
-            tone: "important",
-            text: "Si falta cantidad, escriba los paquetes que faltan en la Driver Assignment Sheet (hoja de asignación) y firme **antes** de cargar. Los paquetes que reporte **no cuentan** para las multas por paquetes perdidos."
+            type: "list",
+            tone: "info",
+            title: "Antes de salir: firme y reciba el código de salida",
+            items: [
+              "Termine la recolección y firme.",
+              "El código de salida se entrega solo después de firmar.",
+              "Lo necesita antes de que empiece la ruta."
+            ]
           },
           {
             type: "checks",
             tone: "info",
-            title: "Antes de irse al terminar el día",
+            title: "Lista al terminar el día",
             items: [
-              "Cada parada está marcada como entregada, con foto POD, o como Undelivered con la razón No Access.",
-              "Todo paquete que no pudo entregar ya volvió al almacén dentro de 24 horas, el número de ruta está tachado y el almacén lo escaneó.",
+              "Cada parada está marcada como entregada, con foto POD, o como Undelivered (no entregado), razón No Access (sin acceso).",
+              "Dentro de las 24 horas después del escaneo de salida, todo paquete no entregado ya volvió, el número de ruta está tachado y el almacén lo escaneó.",
               "No quedó ningún paquete en la caja, en los asientos ni en el piso.",
               "Ya reportó al encargado los daños, un DNR o cualquier otro problema.",
               "Ya respondió al encargado sobre las entregas de hoy.",
               "El teléfono está cargando, y usted sabe la hora de recolección de mañana."
-            ]
-          },
-          {
-            type: "links",
-            items: [
-              { href: "pickup.html", title: "Recoger paquetes", sub: "Cuente, firme y pida el código de salida" },
-              { href: "returns.html", title: "Devolución de paquetes", sub: "$65 si la devolución llega tarde" }
             ]
           }
         ]
@@ -989,22 +949,16 @@ window.DEL_CONTENT = {
           {
             type: "ol",
             tone: "info",
-            title: "Lea esto antes de manejar",
+            title: "Su primer día, en orden",
             items: [
-              "Recolección de la tarde: llegue antes de las 7:00 p. m. Después de las 7:00 p. m., la recolección pasa a la mañana siguiente. El almacén abre a las 6:30 a. m. Después de las 9:00 a. m. ya no se puede recoger.",
-              "Su ruta sale de sus entregas a tiempo y la traza SpeedX. Hoy no se puede cambiar. Rechazarla sin una razón válida puede hacer que pierda para siempre el derecho de entregar desde este almacén.",
+              "Llegue a tiempo. La recolección de la tarde es antes de las 7:00 p. m. Después de las 7:00 p. m., la recolección pasa a la mañana siguiente. El almacén abre a las 6:30 a. m. Después de las 9:00 a. m. ya no se puede recoger.",
+              "Pida al encargado del almacén la Driver Assignment Sheet (hoja de asignación).",
               "Toque Optimize y luego escanee solo sus paquetes. Escriba su número de ruta en cada uno, por ejemplo FAY007.",
-              "Si el área de escaneo está muy llena, pida al encargado que mueva su carga con el montacargas o que le ayude a pasar a un área libre.",
-              "Ponga los paquetes en columnas de 10, de arriba hacia abajo. Si la cantidad de la lista TO-DO no coincide, anótelo y reporte los paquetes que faltan en la Driver Assignment Sheet (hoja de asignación). Firme antes de empacar o cargar. Los paquetes reportados no llevan multa.",
-              "Termine la recolección y firme. Pida el código de salida antes de empezar la ruta.",
-              "Un paquete que no es de su ruta se entrega al encargado. No se lo dé a otro conductor.",
-              "Cuando los paquetes ya están empacados, escaneados de salida y la ruta empezó, el almacén no se hace responsable de las pérdidas.",
-              "Las fotos POD deben ser claras y con buena luz. Muestre la etiqueta, el número de la casa o la dirección, y el lugar donde dejó el paquete. Nada de fotos borrosas, oscuras o de caras.",
-              "Devoluciones: en la aplicación marque Undelivered (no entregado), razón No Access (sin acceso), tache su número de ruta y lleve el paquete al área de devolución. Si no vuelve dentro de 24 horas, la multa es de $65 por paquete. Si lo entrega dentro de 48 horas, puede apelar.",
-              "En un negocio, pida que le muestren su código QR. Si no hay código QR, lleve el paquete de vuelta.",
-              "DNR, Suspect Stolen o un plazo SLA: avise al encargado de inmediato.",
-              "No se permite la entrada de niños al almacén. Durante la recolección no se permite comida ni bebidas. Durante la recolección y la entrega, no maneje bajo los efectos del alcohol o de drogas.",
-              "Llene el formulario de depósito directo para poder recibir su pago."
+              "Ponga los paquetes en columnas de 10, de arriba hacia abajo.",
+              "Si la cantidad de la lista TO-DO no coincide, anote los paquetes que faltan en la Driver Assignment Sheet y firme antes de cargar. Los paquetes que reporte no llevan multa.",
+              "Firme y reciba el código de salida antes de empezar la ruta.",
+              "Entregue con tres fotos POD: la etiqueta, el número de la casa o la dirección, y dónde dejó el paquete.",
+              "Devuelva todo paquete no entregado dentro de las 24 horas después de salir del almacén. Después de 24 horas, la multa es de $65 por paquete."
             ]
           },
           {
@@ -1016,7 +970,7 @@ window.DEL_CONTENT = {
               { href: "returns.html", title: "Devolución de paquetes", sub: "24 horas y la multa de $65" },
               { href: "missing.html", title: "Falta un paquete o es el equivocado", sub: "Avise al encargado el mismo día" },
               { href: "payment.html", title: "Pago y horario", sub: "Formulario de depósito directo" },
-              { href: "support.html", title: "Contactar ayuda para conductores", sub: "Teléfono, WhatsApp y mensaje" }
+              { href: "support.html", title: "Soporte para conductores (Driver Support)", sub: "Teléfono, WhatsApp y mensaje" }
             ]
           }
         ]
@@ -1036,7 +990,7 @@ zh: {
     pagerLabel: "翻页",
     photoSoon: "照片即将补上",
     playVideo: "播放短视频",
-    videoBad: "这个链接不是 YouTube。请在 assets/config.js 里粘贴 youtube.com 或 youtu.be 的链接。",
+    videoBad: "这个视频无法播放。",
     mostImportant: "最重要",
     fineLabel: "罚款",
     safetyLabel: "安全",
@@ -1045,8 +999,6 @@ zh: {
     call: "打电话",
     whatsapp: "WhatsApp",
     textMsg: "发短信",
-    todoContact: "还没填写（{keys}）。填上之前，请在仓库问经理。请编辑 assets/config.js。",
-    todoPayday: "发薪日还没写。填上之前请问经理。请在 assets/config.js 里填写 payday.en、payday.es 和 payday.zh。",
     paydayHeading: "发薪日和排班",
     newDriver: "新司机？从这里开始",
     diagramTitle: "示例：100 个包裹",
@@ -1056,12 +1008,16 @@ zh: {
       prompt: "您需要哪方面的帮助？",
       support: "联系司机支持",
       cards: [
+        { href: "onboarding.html", icon: "start", prominent: true, title: "新司机？从这里开始", sub: "第一天按这个顺序做" },
         { href: "pickup.html", icon: "pickup", title: "取货", sub: "怎么取包裹" },
-        { href: "returns.html", icon: "returns", title: "退货", sub: "怎么退包裹" },
-        { href: "pod.html", icon: "pod", title: "派送和 POD", sub: "拍照要求" },
-        { href: "missing.html", icon: "missing", title: "少件或拿错包裹", sub: "异常情况" },
+        { href: "signoff.html", icon: "signoff", title: "签字", sub: "签字并领取出门码" },
+        { href: "pod.html", icon: "pod", title: "派送和 POD", sub: "每个投递点拍三张照片" },
         { href: "unable-to-finish.html", icon: "unable", title: "路线做不完", sub: "晚上 10 点前怎么做" },
-        { href: "payment.html", icon: "payment", title: "工资和排班", sub: "发薪日和每周安排" }
+        { href: "returns.html", icon: "returns", title: "退货", sub: "出库后 24 小时内退回" },
+        { href: "missing.html", icon: "missing", title: "少件或拿错包裹", sub: "异常情况" },
+        { href: "payment.html", icon: "payment", title: "工资和排班", sub: "怎么发工资" },
+        { href: "reprint.html", icon: "reprint", title: "重印", sub: "标签扫不出来" },
+        { href: "support.html", icon: "support", title: "联系司机支持", sub: "WhatsApp" }
       ]
     },
     pages: {
@@ -1069,6 +1025,22 @@ zh: {
         title: "取货",
         lede: "怎么取包裹",
         blocks: [
+          {
+            type: "list",
+            tone: "info",
+            title: "仓库时间",
+            items: [
+              "下午取货：晚上 7:00 前到仓库。",
+              "晚上 7:00 以后，所有取货改到第二天早上。",
+              "仓库早上 6:30 开门。",
+              "上午 9:00 以后不能再取货。"
+            ]
+          },
+          {
+            type: "banner",
+            tone: "info",
+            text: "待办清单（TO-DO list）就是应用里您的包裹清单。司机分配表（Driver Assignment Sheet）是向经理领取的纸质表，用来记下缺少的包裹并签字。"
+          },
           {
             type: "banner",
             tone: "important",
@@ -1079,18 +1051,6 @@ zh: {
             id: "pickup-ready",
             photo: "手机、应用、车辆和记号笔",
             text: "开始之前：把手机充满电，打开 SpeedX 司机应用，把车准备好，并带一支记号笔。"
-          },
-          {
-            type: "step",
-            id: "pickup-arrive",
-            photo: "取货区",
-            text: "下午取货：晚上 7:00 前到仓库。晚上 7:00 以后，所有取货改到第二天早上。"
-          },
-          {
-            type: "step",
-            id: "pickup-morning",
-            photo: "仓库入口",
-            text: "仓库早上 6:30 开门。上午 9:00 以后不能再取货。"
           },
           {
             type: "step",
@@ -1120,7 +1080,7 @@ zh: {
             type: "step",
             id: "pickup-crowd",
             photo: "叉车把货移到空地",
-            text: "如果扫描区或取货区太挤，请经理用叉车把您的货移走，或帮您换到一块空地。"
+            text: "如果扫描区或取货区太挤，请经理用叉车，或帮忙把您的包裹移到空旷的地方。"
           },
           {
             type: "step",
@@ -1131,22 +1091,9 @@ zh: {
           },
           {
             type: "step",
-            id: "pickup-mismatch",
-            tone: "important",
-            photo: "司机分配表",
-            text: "如果待办清单（TO-DO list）的数量和实际包裹对不上，用照片或笔记记下来。在打包或装车之前，把缺少的包裹写在司机分配表（Driver Assignment Sheet）上并签字。您报告的每一个包裹都**不会**计入丢失包裹罚款。"
-          },
-          {
-            type: "step",
             id: "pickup-damaged",
             photo: "破损的包裹",
             text: "如果包裹看起来破损，先记下来，离开前告诉经理。"
-          },
-          {
-            type: "step",
-            id: "pickup-exit",
-            photo: "签字台和出门码",
-            text: "完成取货并签字。开始路线之前，您需要出门码。"
           },
           {
             type: "step",
@@ -1169,14 +1116,6 @@ zh: {
               "取货时禁止把食物和饮料带进仓库。",
               "取货和派送期间，禁止酒后或药后驾驶。",
               "先把车停稳，再用手机或应用。开车时不要使用手机。"
-            ]
-          },
-          {
-            type: "links",
-            items: [
-              { href: "signoff.html", title: "签字和出门码", sub: "离开仓库前先签字" },
-              { href: "returns.html", title: "退货", sub: "送不出去的时候" },
-              { href: "missing.html", title: "少件或拿错包裹", sub: "DNR、被盗和破损" }
             ]
           }
         ]
@@ -1206,18 +1145,12 @@ zh: {
           {
             type: "banner",
             tone: "fine",
-            text: "包裹未在 24 小时内退回，每件罚款 **$65**。如果您找到了，并在 48 小时内交回，可以申诉。"
+            text: "离开仓库（扫出库）后的 24 小时内，所有未送达和未完成的包裹都必须退回。超过这个时间，每件罚款 **$65**。如果在 48 小时内交回，可以申诉。"
           },
           {
             type: "banner",
             tone: "info",
-            text: "出库和退货的每一步，系统都有记录。按流程做、按时派送、按时退回，就不应该因为包裹状态断更而被罚款。"
-          },
-          {
-            type: "step",
-            id: "returns-business",
-            photo: "商家二维码",
-            text: "商业地址必须先请商家出示二维码，才能投递。没有二维码，就把包裹带回仓库。"
+            text: "按步骤做并按时退回，就不会因为包裹没有状态更新而被罚款。"
           },
           {
             type: "links",
@@ -1260,6 +1193,11 @@ zh: {
             text: "拍一张能看出包裹放在哪里的照片。"
           },
           {
+            type: "banner",
+            tone: "info",
+            text: "商业地址必须先请商家出示二维码，才能投递。没有二维码，就把包裹带回仓库。"
+          },
+          {
             type: "gallery",
             title: "不合格",
             note: "不要发送这样的照片。",
@@ -1267,7 +1205,7 @@ zh: {
               { src: "assets/pod/no-blurry.jpg", text: "模糊" },
               { src: "assets/pod/no-dark.jpg", text: "太暗" },
               { src: "assets/pod/no-face.jpg", text: "照片里有人或脸" },
-              { src: "assets/pod/no-mailbox.jpg", text: "放进了邮箱" },
+              { src: "assets/pod/no-mailbox.jpg", text: "放进信箱" },
               { src: "assets/pod/no-nonumber.jpg", text: "没有门牌号" },
               { src: "assets/pod/no-public.jpg", text: "放在公共区域" }
             ]
@@ -1334,20 +1272,27 @@ zh: {
             type: "banner",
             tone: "call",
             title: "晚上 10 点前",
-            text: "晚上 10 点前联系司机支持"
+            text: "如果晚上 10:00 前做不完，请做这三件事。"
           },
           {
-            type: "prose",
-            text: "如果晚上 10:00 前做不完路线，请在晚上 10:00 前联系司机支持。"
+            type: "step",
+            id: "unable-mark",
+            photo: "应用里的未送达和 No Access",
+            text: "在应用里，把所有还没送达的包裹标成未送达（Undelivered），原因选无法进入（No Access）。"
           },
-          { type: "contact" },
           {
-            type: "links",
-            items: [
-              { href: "support.html", title: "联系司机支持", sub: "全部联系方式" },
-              { href: "returns.html", title: "退货", sub: "把没送出的包裹带回来" }
-            ]
-          }
+            type: "step",
+            id: "unable-complete",
+            photo: "应用里的完成路线",
+            text: "然后点 Complete（完成）或 Finish Route（结束路线）。"
+          },
+          {
+            type: "step",
+            id: "unable-return",
+            photo: "第二天带回仓库的包裹",
+            text: "第二天，把这些包裹带回仓库。"
+          },
+          { type: "contact" }
         ]
       },
       payment: {
@@ -1387,11 +1332,11 @@ zh: {
       },
       support: {
         title: "联系司机支持",
-        lede: "电话、WhatsApp 和短信",
+        lede: "WhatsApp",
         blocks: [
           {
             type: "prose",
-            text: "用下面的司机支持联系方式。如果号码还没写上，请在仓库问经理。"
+            text: "用 WhatsApp 联系司机支持。"
           },
           { type: "contact" },
           {
@@ -1399,7 +1344,7 @@ zh: {
             tone: "info",
             title: "什么时候联系",
             items: [
-              "路线做不完：晚上 10:00 前联系司机支持。",
+              "晚上 10:00 前做不完：把剩下的包裹标成 No Access，点 Finish Route，第二天带回仓库。",
               "包裹破损、DNR、Suspect Stolen，或发生事故：马上告诉经理。",
               "司机应用打不开：告诉经理。不要自己猜一票怎么送。"
             ]
@@ -1418,34 +1363,26 @@ zh: {
         lede: "出门码和收工",
         blocks: [
           {
-            type: "step",
-            id: "signoff-exit",
-            photo: "签字台",
-            text: "完成取货并签字。签字之后才能拿到出门码，开始路线之前必须有这个码。"
-          },
-          {
-            type: "banner",
-            tone: "important",
-            text: "如果数量少了，把缺少的包裹写在司机分配表（Driver Assignment Sheet）上，并在装车**之前**签字。您报告的包裹**不会**计入丢失包裹罚款。"
+            type: "list",
+            tone: "info",
+            title: "离开前：签字并领取出门码",
+            items: [
+              "完成取货并签字。",
+              "签字之后才能拿到出门码。",
+              "开始路线之前必须有这个码。"
+            ]
           },
           {
             type: "checks",
             tone: "info",
-            title: "收工离开前",
+            title: "收工核对",
             items: [
-              "每个投递点都已在应用里标成已送达并附有 POD 照片，或标成未送达（Undelivered），原因是无法进入（No Access）。",
-              "没送出的包裹都在 24 小时内回到仓库，路线编号已划掉，并且仓库已经扫描。",
+              "每个投递点都已标成已送达并附有 POD 照片，或标成未送达（Undelivered），原因是无法进入（No Access）。",
+              "扫出库后 24 小时内，未送达的包裹都已退回，路线编号已划掉，并且仓库已经扫描。",
               "货箱、座位和地板上没有留下任何包裹。",
               "破损、DNR 或其他问题已经报告经理。",
               "经理问起今天的派送，您已经回复。",
               "手机正在充电，并且您知道明天的取货时间。"
-            ]
-          },
-          {
-            type: "links",
-            items: [
-              { href: "pickup.html", title: "取货", sub: "清点、签字，再领出门码" },
-              { href: "returns.html", title: "退货", sub: "退货超过时限每件 $65" }
             ]
           }
         ]
@@ -1498,22 +1435,16 @@ zh: {
           {
             type: "ol",
             tone: "info",
-            title: "开车前先读这些",
+            title: "第一天按这个顺序做",
             items: [
-              "下午取货：晚上 7:00 前到。晚上 7:00 以后，取货改到第二天早上。仓库早上 6:30 开门。上午 9:00 以后不能再取货。",
-              "路线按您的准时妥投记录分配，由 SpeedX 画线。当天不能更改。没有正当理由拒绝路线，可能会永久失去在本仓库配送的资格。",
-              "先点优化（Optimize），再只扫描自己的包裹。在每个包裹上写下路线编号，例如 FAY007。",
-              "扫描区太挤时，请经理用叉车移货，或帮您换到空地。",
-              "包裹按每列 10 个、从上往下摆放。如果待办清单（TO-DO list）数量对不上，先记下来，并把缺少的包裹写在司机分配表（Driver Assignment Sheet）上。打包或装车前签字。报告过的包裹不罚款。",
-              "完成取货并签字。开始路线前领取出门码。",
-              "不属于您路线的包裹交给经理。不要交给其他司机。",
-              "包裹一旦打包、扫出库并且路线已经开始，之后如果丢失，仓库不再负责。",
-              "POD 照片必须清楚、光线够。要拍到标签、门牌号或地址，以及包裹放在哪里。不要模糊、太暗，也不要拍到人脸。",
-              "退货：在应用里标成未送达（Undelivered），原因选无法进入（No Access），划掉路线编号，带回退货区。24 小时内未退回，每件罚款 $65。48 小时内交回，可以申诉。",
-              "商业地址要先看商家的二维码。没有二维码就把包裹带回仓库。",
-              "DNR、Suspect Stolen 或 SLA 时限：马上告诉经理。",
-              "仓库内禁止儿童进入。取货时禁止食物和饮料。取货和派送期间禁止酒后或药后驾驶。",
-              "填写直接转账表，才能领到工资。"
+              "准时到达。下午取货要在晚上 7:00 前到。晚上 7:00 以后，取货改到第二天早上。仓库早上 6:30 开门。上午 9:00 以后不能再取货。",
+              "向仓库经理领取司机分配表（Driver Assignment Sheet）。",
+              "先点优化（Optimize），再只扫描自己的包裹，并在每个包裹上写下路线编号，例如 FAY007。",
+              "把包裹按每列 10 个、从上往下摆放。",
+              "如果待办清单（TO-DO list）数量对不上，把缺少的包裹写在司机分配表上，装车前签字。报告过的包裹不罚款。",
+              "签字并领取出门码，然后再开始路线。",
+              "派送时拍三张 POD 照片：标签、门牌号或地址、包裹放置的位置。",
+              "离开仓库后 24 小时内，退回每一个未送达的包裹。超过 24 小时，每件罚款 $65。"
             ]
           },
           {
