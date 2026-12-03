@@ -24,10 +24,12 @@ window.DEL_CONFIG = {
   /* TODO: payday and weekly schedule, in the driver's language.
      en: "Paid every Friday. The weekly schedule is posted at the desk."
      es: "El pago es los viernes. El horario de la semana está en el escritorio."
+     zh: "每周五发薪。每周排班贴在桌上。"
   */
   payday: {
     en: "",
-    es: ""
+    es: "",
+    zh: ""
   },
 
   /* One entry per step. photo: path from the site root, e.g. "assets/photos/pickup-arrive.jpg".

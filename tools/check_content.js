@@ -30,7 +30,7 @@ function sig(block) {
   };
 }
 
-function walk(a, b, where) {
+function walk(a, b, where, otherName) {
   if (Array.isArray(a) || Array.isArray(b)) {
     if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) {
       errors.push(where + " length " + (a && a.length) + " vs " + (b && b.length));
@@ -44,7 +44,7 @@ function walk(a, b, where) {
           errors.push(where + "[" + i + "] " + JSON.stringify(left) + " != " + JSON.stringify(right));
         }
       } else if (item && typeof item === "object") {
-        walk(item, b[i], where + "[" + i + "]");
+        walk(item, b[i], where + "[" + i + "]", otherName);
       }
     });
     return;
@@ -54,14 +54,16 @@ function walk(a, b, where) {
   const keysB = Object.keys(b).filter((key) => typeof b[key] === "object" && b[key] !== null);
   const onlyA = keysA.filter((key) => !Object.prototype.hasOwnProperty.call(b, key));
   const onlyB = keysB.filter((key) => !Object.prototype.hasOwnProperty.call(a, key));
-  onlyA.forEach((key) => errors.push("missing in es: " + where + "." + key));
+  onlyA.forEach((key) => errors.push("missing in " + otherName + ": " + where + "." + key));
   onlyB.forEach((key) => errors.push("missing in en: " + where + "." + key));
   keysA.forEach((key) => {
-    if (Object.prototype.hasOwnProperty.call(b, key)) walk(a[key], b[key], where + "." + key);
+    if (Object.prototype.hasOwnProperty.call(b, key)) walk(a[key], b[key], where + "." + key, otherName);
   });
 }
 
-walk(content.en, content.es, "content");
+walk(content.en, content.es, "en/es", "es");
+if (!content.zh) errors.push("missing zh");
+else walk(content.en, content.zh, "en/zh", "zh");
 
 const ids = new Set();
 function collect(node) {
@@ -103,4 +105,4 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log("ok — " + ids.size + " steps, en/es structure matches, no contact numbers");
+console.log("ok — " + ids.size + " steps, en/es/zh structure matches, no contact numbers");

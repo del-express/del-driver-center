@@ -30,7 +30,7 @@ body {
   margin: 0;
   background: #fff;
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 18px;
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
@@ -64,12 +64,29 @@ button { -webkit-tap-highlight-color: transparent; }
   text-align: center;
   text-decoration: none;
   border-radius: 16px;
-  padding: 26px 18px 22px;
+  padding: 16px 16px 18px;
+}
+
+.brand-logo-wrap {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 10px;
+  padding: 5px 12px 6px;
+  background: #fff;
+  border-radius: 999px;
+  line-height: 0;
+}
+
+.brand-logo {
+  display: block;
+  height: 26px;
+  width: auto;
 }
 
 .brand:focus-visible,
 .home-card:focus-visible,
 .back:focus-visible,
+.pager-btn:focus-visible,
 .btn:focus-visible,
 .lang:focus-visible,
 .contact-btn:focus-visible,
@@ -108,9 +125,10 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .lang-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
-  padding: 14px 16px 0;
+  gap: 2px;
+  padding: 10px 8px 0;
 }
 
 .lang {
@@ -120,8 +138,8 @@ button { -webkit-tap-highlight-color: transparent; }
   color: #6b7380;
   border-radius: 999px;
   min-height: 44px;
-  padding: 8px 14px;
-  font-size: 1rem;
+  padding: 6px 10px;
+  font-size: 0.98rem;
   font-weight: 600;
 }
 
@@ -250,6 +268,39 @@ button { -webkit-tap-highlight-color: transparent; }
   text-decoration: none;
   font-size: 1.02rem;
 }
+
+.pager {
+  display: flex;
+  gap: 10px;
+  padding: 6px 12px 8px;
+}
+
+.pager-btn {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 12px 10px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 1.08rem;
+  text-decoration: none;
+  text-align: center;
+}
+
+.pager-back {
+  background: #fff;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+}
+
+.pager-next {
+  background: var(--blue);
+  color: var(--navy);
+}
+
+.pager-btn:active { background: var(--tint-2); }
 
 .page-intro { padding: 0 16px 4px; }
 

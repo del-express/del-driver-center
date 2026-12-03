@@ -18,13 +18,13 @@
     var params = new URLSearchParams(location.search);
     var q = params.get("lang");
     if (q) q = String(q).toLowerCase();
-    if (q === "es" || q === "en") {
+    if (q === "es" || q === "en" || q === "zh") {
       saveLang(q);
       return q;
     }
     try {
       var saved = localStorage.getItem(LANG_KEY);
-      if (saved === "es" || saved === "en") return saved;
+      if (saved === "es" || saved === "en" || saved === "zh") return saved;
     } catch (err) { /* private mode */ }
     return "en";
   }
@@ -34,7 +34,7 @@
   }
 
   function setLang(next) {
-    if (next !== "en" && next !== "es") return;
+    if (next !== "en" && next !== "es" && next !== "zh") return;
     lang = next;
     saveLang(next);
     var url = new URL(location.href);
@@ -128,21 +128,10 @@
     return '<span class="icon"' + style + ">" + icon.svg + "</span>";
   }
 
-  function placeholder(label) {
-    var text = C().photoSoon + ": " + label;
-    return '<div class="ph" role="img" aria-label="' + esc(text) + '">' +
-      '<span class="ph-icon">' + ICONS.pod.svg + "</span>" +
-      '<p class="ph-text">' + esc(text) + "</p></div>";
-  }
-
   function mediaHtml(id, label) {
     var path = photoPath(id);
-    if (path) {
-      var alt = label || C().photoSoon;
-      return '<img class="step-photo" src="' + esc(path) + '" alt="' + esc(alt) + '">';
-    }
-    if (label) return placeholder(label);
-    return "";
+    if (!path) return "";
+    return '<img class="step-photo" src="' + esc(path) + '" alt="' + esc(label || "") + '">';
   }
 
   function videoHtml(id) {
@@ -214,9 +203,7 @@
       '<p class="step-text">' + rich(block.text) + "</p>" +
       (diagramFirst ? "" : diagram) +
       videoHtml(block.id);
-    var media = hasPhoto
-      ? mediaHtml(block.id, block.photo || "")
-      : (block.diagram || !block.photo ? "" : placeholder(block.photo));
+    var media = hasPhoto ? mediaHtml(block.id, block.photo || "") : "";
     var important = tone === "important" || tone === "fine";
     if (important) {
       return '<article class="' + cls + '"><div class="step-body">' + body + "</div>" + media + "</article>";
@@ -337,15 +324,17 @@
     function btn(code, name) {
       var on = lang === code;
       return '<button type="button" class="lang' + (on ? " is-on" : "") + '" data-set-lang="' + code + '" aria-pressed="' + (on ? "true" : "false") + '">' +
-        '<span class="lang-code">' + (code === "es" ? "mx" : "us") + "</span>" + name + "</button>";
+        name + "</button>";
     }
     return '<div class="lang-bar" role="group" aria-label="' + esc(C().langLabel) + '">' +
-      btn("en", "English") + btn("es", "Español") + "</div>";
+      btn("en", "English") + btn("es", "Español") + btn("zh", "中文") + "</div>";
   }
 
   function header(isHome) {
     var dict = C();
-    var inner = '<span class="brand-name">' + esc(dict.brandName) + "</span>" +
+    var logo = '<span class="brand-logo-wrap"><img class="brand-logo" src="assets/speedx-logo.svg" alt="SpeedX" width="116" height="26"></span>';
+    var inner = logo +
+      '<span class="brand-name">' + esc(dict.brandName) + "</span>" +
       '<span class="brand-center">' + esc(dict.center) + "</span>" +
       '<span class="brand-tag">' + esc(dict.tagline) + "</span>";
     var brand = isHome
@@ -374,14 +363,28 @@
     return '<a class="back" href="index.html">‹ ' + esc(C().back) + "</a>" +
       '<div class="page-intro"><h1>' + esc(page.title) + "</h1>" +
       (page.lede ? '<p class="lede">' + esc(page.lede) + "</p>" : "") +
-      "</div>" + blocks;
+      "</div>" + blocks + pager();
+  }
+
+  function pager() {
+    var pageId = document.body.getAttribute("data-page") || "";
+    var order = ((window.DEL_CONTENT.en.home && window.DEL_CONTENT.en.home.cards) || []).map(function (card) {
+      return String(card.href || "");
+    });
+    var here = pageId + ".html";
+    var index = order.indexOf(here);
+    var next = "index.html";
+    if (index >= 0 && index < order.length - 1) next = order[index + 1];
+    return '<nav class="pager" aria-label="' + esc(C().pagerLabel) + '">' +
+      '<a class="pager-btn pager-back" href="index.html">' + esc(C().backBtn) + "</a>" +
+      '<a class="pager-btn pager-next" href="' + esc(next) + '">' + esc(C().nextBtn) + "</a></nav>";
   }
 
   function render() {
     var y = window.scrollY || 0;
     var pageId = document.body.getAttribute("data-page") || "home";
     var dict = C();
-    document.documentElement.lang = lang === "es" ? "es" : "en";
+    document.documentElement.lang = lang === "es" ? "es" : (lang === "zh" ? "zh-Hans" : "en");
     var isHome = pageId === "home";
     var page = isHome ? dict.home : (dict.pages && dict.pages[pageId]);
     var main;

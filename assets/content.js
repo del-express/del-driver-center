@@ -1,8 +1,8 @@
 /* DEL × SpeedX FAY Driver Center — every word on the site.
-   Edit the text between quotes. Keep the en and es blocks in the same order.
+   Edit the text between quotes. Keep the en, es, and zh blocks in the same order.
    Do not rename ids (pickup-arrive, and so on). Those ids match assets/config.js.
    Wrap words in **double asterisks** to make them bold.
-   中文：只改引号里的文字。不要改 id。en 和 es 的顺序要一致。用 **两个星号** 加粗。
+   中文：只改引号里的文字。不要改 id。en、es、zh 的顺序要一致。用 **两个星号** 加粗。
 */
 window.DEL_CONTENT = {
   en: {
@@ -12,6 +12,9 @@ window.DEL_CONTENT = {
     footer: "Desert Express Logistics Inc. | FAY Operations",
     langLabel: "Language",
     back: "Home",
+    backBtn: "Back",
+    nextBtn: "Next",
+    pagerLabel: "Page navigation",
     photoSoon: "Photo coming soon",
     playVideo: "Play short video",
     videoBad: "This video link is not a YouTube URL. Paste a youtube.com or youtu.be link in assets/config.js.",
@@ -24,7 +27,7 @@ window.DEL_CONTENT = {
     whatsapp: "WhatsApp",
     textMsg: "Text message",
     todoContact: "Not set yet ({keys}). Ask your manager at the warehouse until this is filled in. Edit assets/config.js.",
-    todoPayday: "Payday is not set yet. Ask your manager until this is filled in. Edit payday.en and payday.es in assets/config.js.",
+    todoPayday: "Payday is not set yet. Ask your manager until this is filled in. Edit payday.en, payday.es, and payday.zh in assets/config.js.",
     paydayHeading: "Payday and schedule",
     newDriver: "New driver? Start here",
     diagramTitle: "Example: 100 packages",
@@ -529,6 +532,9 @@ window.DEL_CONTENT = {
     footer: "Desert Express Logistics Inc. | FAY Operations",
     langLabel: "Idioma",
     back: "Inicio",
+    backBtn: "Atrás",
+    nextBtn: "Siguiente",
+    pagerLabel: "Navegación",
     photoSoon: "Foto próximamente",
     playVideo: "Ver video corto",
     videoBad: "Este enlace no es de YouTube. Pegue un enlace de youtube.com o youtu.be en assets/config.js.",
@@ -541,7 +547,7 @@ window.DEL_CONTENT = {
     whatsapp: "WhatsApp",
     textMsg: "Mensaje de texto",
     todoContact: "Todavía no está ({keys}). Pregunte al encargado en el almacén hasta que esto se complete. Edite assets/config.js.",
-    todoPayday: "El día de pago todavía no está. Pregunte al encargado hasta que esto se complete. Edite payday.en y payday.es en assets/config.js.",
+    todoPayday: "El día de pago todavía no está. Pregunte al encargado hasta que esto se complete. Edite payday.en, payday.es y payday.zh en assets/config.js.",
     paydayHeading: "Día de pago y horario",
     newDriver: "¿Conductor nuevo? Empiece aquí",
     diagramTitle: "Ejemplo: 100 paquetes",
@@ -1033,6 +1039,526 @@ window.DEL_CONTENT = {
               { href: "missing.html", title: "Falta un paquete o es el equivocado", sub: "Avise al encargado el mismo día" },
               { href: "payment.html", title: "Pago y horario", sub: "Formulario de depósito directo" },
               { href: "support.html", title: "Contactar ayuda para conductores", sub: "Teléfono, WhatsApp y mensaje" }
+            ]
+          }
+        ]
+      }
+    }
+  },
+zh: {
+    brandName: "DEL × SpeedX",
+    center: "FAY 司机中心",
+    tagline: "司机说明与帮助",
+    footer: "Desert Express Logistics Inc. | FAY Operations",
+    langLabel: "语言",
+    back: "首页",
+    backBtn: "返回",
+    nextBtn: "下一步",
+    pagerLabel: "翻页",
+    photoSoon: "照片即将补上",
+    playVideo: "播放短视频",
+    videoBad: "这个链接不是 YouTube。请在 assets/config.js 里粘贴 youtube.com 或 youtu.be 的链接。",
+    mostImportant: "最重要",
+    fineLabel: "罚款",
+    safetyLabel: "安全",
+    alsoSee: "还可以看",
+    openForm: "打开工资表",
+    call: "打电话",
+    whatsapp: "WhatsApp",
+    textMsg: "发短信",
+    todoContact: "还没填写（{keys}）。填上之前，请在仓库问经理。请编辑 assets/config.js。",
+    todoPayday: "发薪日还没写。填上之前请问经理。请在 assets/config.js 里填写 payday.en、payday.es 和 payday.zh。",
+    paydayHeading: "发薪日和排班",
+    newDriver: "新司机？从这里开始",
+    diagramTitle: "示例：100 个包裹",
+    diagramNote: "从上往下数，然后是右边下一列。",
+    diagramAria: "100 个包裹的示例，每列 10 个。从上往下：第 1 列是 1、2、3，直到 10。第 2 列是 11 到 20。第 3 列是 21 到 30。后面的列照这样排。最后一列是 91 到 100。",
+    home: {
+      prompt: "您需要哪方面的帮助？",
+      support: "联系司机支持",
+      cards: [
+        { href: "pickup.html", icon: "pickup", title: "取货", sub: "怎么取包裹" },
+        { href: "returns.html", icon: "returns", title: "退货", sub: "怎么退包裹" },
+        { href: "pod.html", icon: "pod", title: "派送和 POD", sub: "拍照要求" },
+        { href: "missing.html", icon: "missing", title: "少件或拿错包裹", sub: "异常情况" },
+        { href: "unable-to-finish.html", icon: "unable", title: "路线做不完", sub: "晚上 10 点前怎么做" },
+        { href: "payment.html", icon: "payment", title: "工资和排班", sub: "发薪日和每周安排" }
+      ]
+    },
+    pages: {
+      pickup: {
+        title: "取货",
+        lede: "怎么取包裹",
+        blocks: [
+          {
+            type: "banner",
+            tone: "important",
+            text: "如果待办清单（TO-DO list）上的数量和实际包裹对不上，先记下来。**在打包或装车之前**，把缺少的包裹写在司机分配表（Driver Assignment Sheet）上并签字。您报告的每一个包裹都**不会**计入丢失包裹罚款。"
+          },
+          {
+            type: "step",
+            id: "pickup-ready",
+            photo: "手机、应用、车辆和记号笔",
+            text: "开始之前：把手机充满电，打开 SpeedX 司机应用，把车准备好，并带一支记号笔。"
+          },
+          {
+            type: "step",
+            id: "pickup-arrive",
+            photo: "取货区",
+            text: "下午取货：晚上 7:00 前到仓库。晚上 7:00 以后，所有取货改到第二天早上。"
+          },
+          {
+            type: "step",
+            id: "pickup-morning",
+            photo: "仓库入口",
+            text: "仓库早上 6:30 开门。上午 9:00 以后不能再取货。"
+          },
+          {
+            type: "step",
+            id: "pickup-route",
+            photo: "司机应用里的路线",
+            text: "SpeedX 按您的准时妥投记录分配路线，并由系统画线。当天的路线不能更改。"
+          },
+          {
+            type: "banner",
+            tone: "fine",
+            title: "配送资格",
+            text: "没有正当理由拒绝路线，可能会永久失去在本仓库配送的资格。"
+          },
+          {
+            type: "step",
+            id: "pickup-optimize",
+            photo: "在司机应用里点 Optimize",
+            text: "扫描之前，先在应用里点优化（Optimize），得到最适合您的路线。然后扫描，并在每个包裹上写下您的路线编号，例如 FAY007。"
+          },
+          {
+            type: "step",
+            id: "pickup-scan-own",
+            photo: "只扫描自己的包裹",
+            text: "只扫描自己路线上的包裹。即使是帮忙，也不要扫描其他司机的包裹。"
+          },
+          {
+            type: "step",
+            id: "pickup-crowd",
+            photo: "叉车把货移到空地",
+            text: "如果扫描区或取货区太挤，请经理用叉车把您的货移走，或帮您换到一块空地。"
+          },
+          {
+            type: "step",
+            id: "pickup-count",
+            diagram: true,
+            photo: "按每列 10 个摆在地上的包裹",
+            text: "扫描时按顺序在每个包裹上写计数（1、2、3……），再按这个顺序摆在地上：每列 10 个，从上往下。"
+          },
+          {
+            type: "step",
+            id: "pickup-mismatch",
+            tone: "important",
+            photo: "司机分配表",
+            text: "如果待办清单（TO-DO list）的数量和实际包裹对不上，用照片或笔记记下来。在打包或装车之前，把缺少的包裹写在司机分配表（Driver Assignment Sheet）上并签字。您报告的每一个包裹都**不会**计入丢失包裹罚款。"
+          },
+          {
+            type: "step",
+            id: "pickup-damaged",
+            photo: "破损的包裹",
+            text: "如果包裹看起来破损，先记下来，离开前告诉经理。"
+          },
+          {
+            type: "step",
+            id: "pickup-exit",
+            photo: "签字台和出门码",
+            text: "完成取货并签字。开始路线之前，您需要出门码。"
+          },
+          {
+            type: "step",
+            id: "pickup-not-yours",
+            photo: "把包裹交给经理",
+            text: "不属于您路线的包裹交给经理。不要带走，也不要交给其他司机。"
+          },
+          {
+            type: "step",
+            id: "pickup-after-out",
+            photo: "装满货离开仓库的车",
+            text: "包裹一旦打包、扫出库并且路线已经开始，之后如果丢失，仓库不再负责。"
+          },
+          {
+            type: "list",
+            tone: "safety",
+            title: "安全",
+            items: [
+              "仓库内禁止儿童进入。",
+              "取货时禁止把食物和饮料带进仓库。",
+              "取货和派送期间，禁止酒后或药后驾驶。",
+              "先把车停稳，再用手机或应用。开车时不要使用手机。"
+            ]
+          },
+          {
+            type: "links",
+            items: [
+              { href: "signoff.html", title: "签字和出门码", sub: "离开仓库前先签字" },
+              { href: "returns.html", title: "退货", sub: "送不出去的时候" },
+              { href: "missing.html", title: "少件或拿错包裹", sub: "DNR、被盗和破损" }
+            ]
+          }
+        ]
+      },
+      returns: {
+        title: "退货",
+        lede: "怎么退包裹",
+        blocks: [
+          {
+            type: "step",
+            id: "returns-app",
+            photo: "应用里的 Undelivered 和 No Access",
+            text: "在应用里把包裹标成未送达（Undelivered），原因选择无法进入（No Access）。"
+          },
+          {
+            type: "step",
+            id: "returns-cross",
+            photo: "划掉的路线编号",
+            text: "把您写在包裹上的路线编号划掉。"
+          },
+          {
+            type: "step",
+            id: "returns-bring",
+            photo: "退货区",
+            text: "带回仓库退货区。仓库会逐件扫描退货。"
+          },
+          {
+            type: "banner",
+            tone: "fine",
+            text: "包裹未在 24 小时内退回，每件罚款 **$65**。如果您找到了，并在 48 小时内交回，可以申诉。"
+          },
+          {
+            type: "banner",
+            tone: "info",
+            text: "出库和退货的每一步，系统都有记录。按流程做、按时派送、按时退回，就不应该因为包裹状态断更而被罚款。"
+          },
+          {
+            type: "step",
+            id: "returns-business",
+            photo: "商家二维码",
+            text: "商业地址必须先请商家出示二维码，才能投递。没有二维码，就把包裹带回仓库。"
+          },
+          {
+            type: "links",
+            items: [
+              { href: "pod.html", title: "派送和 POD", sub: "拍照要求" },
+              { href: "unable-to-finish.html", title: "路线做不完", sub: "晚上 10 点前怎么做" }
+            ]
+          }
+        ]
+      },
+      pod: {
+        title: "派送和 POD",
+        lede: "拍照要求",
+        blocks: [
+          {
+            type: "step",
+            id: "pod-overview",
+            photo: "门口一张清楚的 POD 照片",
+            text: "拍清楚、光线充足的照片，要能看到标签、门牌号或地址，以及包裹放在哪里。"
+          },
+          {
+            type: "step",
+            id: "pod-label",
+            photo: "一张清楚的标签照片",
+            text: "标签：整张标签清楚，运单号和条码都能读出来。"
+          },
+          {
+            type: "step",
+            id: "pod-address",
+            photo: "一张清楚的门牌号照片",
+            text: "地址：门牌号或单元号要容易看见。"
+          },
+          {
+            type: "step",
+            id: "pod-place",
+            photo: "包裹放置的位置",
+            text: "位置：包裹在门口或指定投递点，并且能看出它放在哪里。"
+          },
+          {
+            type: "step",
+            id: "pod-quality",
+            photo: "不要模糊、太暗或拍到人脸",
+            text: "不要模糊的照片，不要太暗的照片，也不要拍到人脸。"
+          },
+          {
+            type: "ol",
+            tone: "info",
+            title: "怎么拍",
+            items: [
+              "核对地址和包裹是否一致。",
+              "把包裹放在门口或指定位置，并避开雨淋。",
+              "退后一步，让包裹和门牌号或门同时出现在照片里。",
+              "拿稳手机。如果照片模糊或太暗，再拍一张。晚上请开闪光灯。",
+              "离开之前，在应用里标记这个投递点。"
+            ]
+          },
+          {
+            type: "list",
+            tone: "fine",
+            title: "不要这样做",
+            items: [
+              "不要在车里、马路上或错误的地址拍照。",
+              "不要重复使用旧照片，不要拍另一个包裹，也不要还没到地方就先拍。",
+              "不要把包裹放进 USPS 邮箱。",
+              "不要把人脸或宠物当作照片的主体。",
+              "不要为了拍照把包裹留在雨里。"
+            ]
+          },
+          {
+            type: "banner",
+            tone: "info",
+            text: "一张清楚、真实的照片既保护您，也保护 DEL。如果客户说没收到包裹，SpeedX 首先看的就是这张照片。"
+          },
+          {
+            type: "step",
+            id: "pod-business",
+            photo: "投递时的商家二维码",
+            text: "商业地址必须先请商家出示二维码，才能投递。没有二维码，就把包裹带回仓库。"
+          },
+          {
+            type: "links",
+            items: [
+              { href: "returns.html", title: "退货", sub: "送不出去的时候" }
+            ]
+          }
+        ]
+      },
+      missing: {
+        title: "少件或拿错包裹",
+        lede: "异常情况",
+        blocks: [
+          {
+            type: "step",
+            id: "missing-report",
+            photo: "马上告诉经理",
+            text: "遇到 DNR、Suspect Stolen（疑似被盗），或 SLA 时限，马上报告经理。"
+          },
+          {
+            type: "list",
+            tone: "info",
+            title: "这些词是什么意思",
+            items: [
+              "DNR：客户说没有收到包裹。",
+              "Suspect Stolen：SpeedX 认为包裹可能被偷了。",
+              "SLA：必须回复的时限，通常在 24 小时以内。"
+            ]
+          },
+          {
+            type: "banner",
+            tone: "info",
+            text: "告诉经理您的姓名、路线编号、地址、发生了什么，以及发生的时间。请尽快回复。"
+          },
+          {
+            type: "step",
+            id: "missing-damaged",
+            photo: "破损的包裹",
+            text: "包裹破损，无论是在仓库里还是在路线上，当天告诉经理。"
+          },
+          {
+            type: "step",
+            id: "missing-wrong",
+            photo: "不是您的包裹",
+            text: "不是您的包裹交给经理。不要转给其他司机。"
+          },
+          {
+            type: "links",
+            items: [
+              { href: "support.html", title: "联系司机支持", sub: "电话、WhatsApp 和短信" },
+              { href: "pickup.html", title: "取货", sub: "装车前先报告少了的数量" }
+            ]
+          }
+        ]
+      },
+      "unable-to-finish": {
+        title: "路线做不完",
+        lede: "晚上 10 点前怎么做",
+        blocks: [
+          {
+            type: "banner",
+            tone: "call",
+            title: "晚上 10 点前",
+            text: "晚上 10 点前联系司机支持"
+          },
+          {
+            type: "prose",
+            text: "如果晚上 10:00 前做不完路线，请在晚上 10:00 前联系司机支持。"
+          },
+          { type: "contact" },
+          {
+            type: "links",
+            items: [
+              { href: "support.html", title: "联系司机支持", sub: "全部联系方式" },
+              { href: "returns.html", title: "退货", sub: "把没送出的包裹带回来" }
+            ]
+          }
+        ]
+      },
+      payment: {
+        title: "工资和排班",
+        lede: "发薪日和每周安排",
+        blocks: [
+          {
+            type: "pay",
+            text: "要领工资，每位司机都必须填写 DEL 银行直接转账表。",
+            note: "这个表格只有英文和西班牙文。页面是中文时，按钮打开的是英文表格。"
+          },
+          {
+            type: "banner",
+            tone: "info",
+            text: "对表格或工资有疑问，请问经理。提交前再检查一遍。"
+          },
+          {
+            type: "links",
+            items: [
+              { href: "support.html", title: "联系司机支持", sub: "如果联系不到经理" }
+            ]
+          }
+        ]
+      },
+      support: {
+        title: "联系司机支持",
+        lede: "电话、WhatsApp 和短信",
+        blocks: [
+          {
+            type: "prose",
+            text: "用下面的司机支持联系方式。如果号码还没写上，请在仓库问经理。"
+          },
+          { type: "contact" },
+          {
+            type: "list",
+            tone: "info",
+            title: "什么时候联系",
+            items: [
+              "路线做不完：晚上 10:00 前联系司机支持。",
+              "包裹破损、DNR、Suspect Stolen，或发生事故：马上告诉经理。",
+              "司机应用打不开：告诉经理。不要自己猜一票怎么送。"
+            ]
+          },
+          {
+            type: "links",
+            items: [
+              { href: "unable-to-finish.html", title: "路线做不完", sub: "晚上 10 点前" },
+              { href: "missing.html", title: "少件或拿错包裹", sub: "当天报告异常" }
+            ]
+          }
+        ]
+      },
+      signoff: {
+        title: "签字",
+        lede: "出门码和收工",
+        blocks: [
+          {
+            type: "step",
+            id: "signoff-exit",
+            photo: "签字台",
+            text: "完成取货并签字。签字之后才能拿到出门码，开始路线之前必须有这个码。"
+          },
+          {
+            type: "banner",
+            tone: "important",
+            text: "如果数量少了，把缺少的包裹写在司机分配表（Driver Assignment Sheet）上，并在装车**之前**签字。您报告的包裹**不会**计入丢失包裹罚款。"
+          },
+          {
+            type: "checks",
+            tone: "info",
+            title: "收工离开前",
+            items: [
+              "每个投递点都已在应用里标成已送达并附有 POD 照片，或标成未送达（Undelivered），原因是无法进入（No Access）。",
+              "没送出的包裹都在 24 小时内回到仓库，路线编号已划掉，并且仓库已经扫描。",
+              "货箱、座位和地板上没有留下任何包裹。",
+              "破损、DNR 或其他问题已经报告经理。",
+              "经理问起今天的派送，您已经回复。",
+              "手机正在充电，并且您知道明天的取货时间。"
+            ]
+          },
+          {
+            type: "links",
+            items: [
+              { href: "pickup.html", title: "取货", sub: "清点、签字，再领出门码" },
+              { href: "returns.html", title: "退货", sub: "退货超过时限每件 $65" }
+            ]
+          }
+        ]
+      },
+      reprint: {
+        title: "重印",
+        lede: "标签扫不出来，或编号写错了",
+        blocks: [
+          {
+            type: "step",
+            id: "reprint-stop",
+            photo: "重印处",
+            text: "停下来。不要猜，也不要扫描不属于您的包裹。到重印处问经理。"
+          },
+          {
+            type: "step",
+            id: "reprint-write",
+            photo: "包裹上清楚的路线编号",
+            text: "您扫描的每个包裹都要写清楚路线编号，例如 FAY007。"
+          },
+          {
+            type: "step",
+            id: "reprint-cross",
+            photo: "划掉的错误编号",
+            text: "如果编号写错了，划掉它，只留下一个编号。"
+          },
+          {
+            type: "banner",
+            tone: "info",
+            text: "不属于您路线的包裹交给经理，不要交给其他司机。"
+          },
+          {
+            type: "links",
+            items: [
+              { href: "pickup.html", title: "取货", sub: "只扫描自己的路线" }
+            ]
+          }
+        ]
+      },
+      onboarding: {
+        title: "新司机",
+        lede: "第一条路线之前的规矩",
+        blocks: [
+          {
+            type: "step",
+            id: "onboarding-welcome",
+            photo: "新人培训台",
+            text: "欢迎加入 Desert Express Logistics（DEL）。您在费耶特维尔（FAY）仓库为 SpeedX 派送，路线是 FAY001 到 FAY017。"
+          },
+          {
+            type: "ol",
+            tone: "info",
+            title: "开车前先读这些",
+            items: [
+              "下午取货：晚上 7:00 前到。晚上 7:00 以后，取货改到第二天早上。仓库早上 6:30 开门。上午 9:00 以后不能再取货。",
+              "路线按您的准时妥投记录分配，由 SpeedX 画线。当天不能更改。没有正当理由拒绝路线，可能会永久失去在本仓库配送的资格。",
+              "先点优化（Optimize），再只扫描自己的包裹。在每个包裹上写下路线编号，例如 FAY007。",
+              "扫描区太挤时，请经理用叉车移货，或帮您换到空地。",
+              "包裹按每列 10 个、从上往下摆放。如果待办清单（TO-DO list）数量对不上，先记下来，并把缺少的包裹写在司机分配表（Driver Assignment Sheet）上。打包或装车前签字。报告过的包裹不罚款。",
+              "完成取货并签字。开始路线前领取出门码。",
+              "不属于您路线的包裹交给经理。不要交给其他司机。",
+              "包裹一旦打包、扫出库并且路线已经开始，之后如果丢失，仓库不再负责。",
+              "POD 照片必须清楚、光线够。要拍到标签、门牌号或地址，以及包裹放在哪里。不要模糊、太暗，也不要拍到人脸。",
+              "退货：在应用里标成未送达（Undelivered），原因选无法进入（No Access），划掉路线编号，带回退货区。24 小时内未退回，每件罚款 $65。48 小时内交回，可以申诉。",
+              "商业地址要先看商家的二维码。没有二维码就把包裹带回仓库。",
+              "DNR、Suspect Stolen 或 SLA 时限：马上告诉经理。",
+              "仓库内禁止儿童进入。取货时禁止食物和饮料。取货和派送期间禁止酒后或药后驾驶。",
+              "填写直接转账表，才能领到工资。"
+            ]
+          },
+          {
+            type: "links",
+            title: "打开具体说明",
+            items: [
+              { href: "pickup.html", title: "取货", sub: "时间、扫描、清点、出门码" },
+              { href: "pod.html", title: "派送和 POD", sub: "拍照要求" },
+              { href: "returns.html", title: "退货", sub: "24 小时和每件 $65" },
+              { href: "missing.html", title: "少件或拿错包裹", sub: "当天告诉经理" },
+              { href: "payment.html", title: "工资和排班", sub: "直接转账表" },
+              { href: "support.html", title: "联系司机支持", sub: "电话、WhatsApp 和短信" }
             ]
           }
         ]
