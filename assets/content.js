@@ -14,6 +14,7 @@ window.DEL_CONTENT = {
     back: "Home",
     backBtn: "Back",
     nextBtn: "Next",
+    stepLabel: "Step {i} / {n}",
     pagerLabel: "Page navigation",
     photoSoon: "Photo coming soon",
     playVideo: "Play short video",
@@ -211,72 +212,41 @@ window.DEL_CONTENT = {
       },
       pod: {
         title: "Delivery & POD",
-        lede: "Photo requirements",
+        lede: "Three photos at every stop",
         blocks: [
           {
             type: "step",
-            id: "pod-overview",
-            photo: "a clear POD photo at the door",
-            text: "Take clear, well-lit photos that show the label, the house number or address, and where the package was placed."
-          },
-          {
-            type: "step",
             id: "pod-label",
+            mark: "good",
             photo: "a clear label photo",
-            text: "Label: the whole label is sharp, and the tracking number and barcode can be read."
+            text: "Take a clear photo of the whole label."
           },
           {
             type: "step",
             id: "pod-address",
+            mark: "good",
             photo: "a clear house-number photo",
-            text: "Address: the house number or unit number is easy to see."
+            text: "Take a photo where the house number or address is easy to see."
           },
           {
             type: "step",
             id: "pod-place",
+            mark: "good",
             photo: "where the package was placed",
-            text: "Placement: the package is at the door or the delivery spot, and you can tell where it sits."
+            text: "Take a photo that shows where you placed the package."
           },
           {
-            type: "step",
-            id: "pod-quality",
-            photo: "no blurry, dark, or face photos",
-            text: "No blurry photos, no dark photos, and no faces."
-          },
-          {
-            type: "ol",
-            tone: "info",
-            title: "How to take the photo",
+            type: "gallery",
+            title: "Not accepted",
+            note: "Do not send photos like these.",
             items: [
-              "Check that the address matches the package.",
-              "Put the package at the door or the assigned spot, out of the rain.",
-              "Step back so the package and the house number or door are both in the photo.",
-              "Hold the phone steady. If the photo is blurry or dark, take it again. At night, use the flash.",
-              "In the app, mark the stop before you leave."
+              { src: "assets/pod/no-blurry.jpg", text: "Blurry" },
+              { src: "assets/pod/no-dark.jpg", text: "Too dark" },
+              { src: "assets/pod/no-face.jpg", text: "A person or face is in the photo" },
+              { src: "assets/pod/no-mailbox.jpg", text: "Left in a mailbox" },
+              { src: "assets/pod/no-nonumber.jpg", text: "No house number" },
+              { src: "assets/pod/no-public.jpg", text: "Left in a public area" }
             ]
-          },
-          {
-            type: "list",
-            tone: "fine",
-            title: "Do not do this",
-            items: [
-              "Do not photograph the package in your vehicle, on the street, or at the wrong address.",
-              "Do not reuse an old photo, photograph a different package, or take the photo before you arrive.",
-              "Do not put a package in a USPS mailbox.",
-              "Do not make a person’s face or a pet the subject of the photo.",
-              "Do not leave the package in the rain just to take the photo."
-            ]
-          },
-          {
-            type: "banner",
-            tone: "info",
-            text: "A clear, real photo protects you and DEL. If the customer says they did not receive the package, SpeedX looks at this photo first."
-          },
-          {
-            type: "step",
-            id: "pod-business",
-            photo: "business QR code at delivery",
-            text: "At a business address, ask the business to show its QR code before you deliver. No QR code means bring the package back."
           },
           {
             type: "links",
@@ -534,6 +504,7 @@ window.DEL_CONTENT = {
     back: "Inicio",
     backBtn: "Atrás",
     nextBtn: "Siguiente",
+    stepLabel: "Paso {i} / {n}",
     pagerLabel: "Navegación",
     photoSoon: "Foto próximamente",
     playVideo: "Ver video corto",
@@ -731,72 +702,41 @@ window.DEL_CONTENT = {
       },
       pod: {
         title: "Entrega y POD",
-        lede: "Requisitos de las fotos",
+        lede: "Tres fotos en cada parada",
         blocks: [
           {
             type: "step",
-            id: "pod-overview",
-            photo: "una foto POD clara en la puerta",
-            text: "Tome fotos claras y con buena luz que muestren la etiqueta, el número de la casa o la dirección, y el lugar donde dejó el paquete."
-          },
-          {
-            type: "step",
             id: "pod-label",
+            mark: "good",
             photo: "una foto clara de la etiqueta",
-            text: "Etiqueta: la etiqueta completa se ve nítida, y se pueden leer el número de rastreo y el código de barras."
+            text: "Tome una foto clara de toda la etiqueta."
           },
           {
             type: "step",
             id: "pod-address",
+            mark: "good",
             photo: "una foto clara del número de la casa",
-            text: "Dirección: el número de la casa o del apartamento se ve con facilidad."
+            text: "Tome una foto donde se vea bien el número de la casa o la dirección."
           },
           {
             type: "step",
             id: "pod-place",
+            mark: "good",
             photo: "el lugar donde dejó el paquete",
-            text: "Lugar: el paquete está en la puerta o en el punto de entrega, y se ve dónde quedó."
+            text: "Tome una foto que muestre dónde dejó el paquete."
           },
           {
-            type: "step",
-            id: "pod-quality",
-            photo: "sin fotos borrosas, oscuras o de caras",
-            text: "No envíe fotos borrosas, fotos oscuras ni fotos de caras."
-          },
-          {
-            type: "ol",
-            tone: "info",
-            title: "Cómo tomar la foto",
+            type: "gallery",
+            title: "No se acepta",
+            note: "No envíe fotos como estas.",
             items: [
-              "Confirme que la dirección y el paquete coinciden.",
-              "Deje el paquete en la puerta o en el lugar indicado, protegido de la lluvia.",
-              "Retroceda para que el paquete y el número de la casa, o la puerta, salgan juntos.",
-              "Sostenga el teléfono firme. Si la foto sale borrosa o oscura, tómela otra vez. De noche, encienda el flash.",
-              "En la aplicación, marque la parada antes de irse."
+              { src: "assets/pod/no-blurry.jpg", text: "Borrosa" },
+              { src: "assets/pod/no-dark.jpg", text: "Demasiado oscura" },
+              { src: "assets/pod/no-face.jpg", text: "Hay una persona o una cara" },
+              { src: "assets/pod/no-mailbox.jpg", text: "Dejado en un buzón" },
+              { src: "assets/pod/no-nonumber.jpg", text: "No se ve el número de la casa" },
+              { src: "assets/pod/no-public.jpg", text: "Dejado en un lugar público" }
             ]
-          },
-          {
-            type: "list",
-            tone: "fine",
-            title: "No haga esto",
-            items: [
-              "No tome la foto dentro del vehículo, en la calle o en otra dirección.",
-              "No reutilice una foto vieja, no fotografíe otro paquete y no tome la foto antes de llegar.",
-              "No ponga un paquete en un buzón de USPS.",
-              "No haga de una cara o de una mascota el tema de la foto.",
-              "No deje el paquete bajo la lluvia solo para tomar la foto."
-            ]
-          },
-          {
-            type: "banner",
-            tone: "info",
-            text: "Una foto clara y real lo protege a usted y a DEL. Si el cliente dice que no recibió el paquete, SpeedX mira primero esa foto."
-          },
-          {
-            type: "step",
-            id: "pod-business",
-            photo: "código QR del negocio en la entrega",
-            text: "En una dirección de negocio, pida que le muestren su código QR antes de entregar. Si no hay código QR, lleve el paquete de vuelta."
           },
           {
             type: "links",
@@ -1054,6 +994,7 @@ zh: {
     back: "首页",
     backBtn: "返回",
     nextBtn: "下一步",
+    stepLabel: "第 {i} 步 / 共 {n} 步",
     pagerLabel: "翻页",
     photoSoon: "照片即将补上",
     playVideo: "播放短视频",
@@ -1251,72 +1192,41 @@ zh: {
       },
       pod: {
         title: "派送和 POD",
-        lede: "拍照要求",
+        lede: "每个投递点拍三张照片",
         blocks: [
           {
             type: "step",
-            id: "pod-overview",
-            photo: "门口一张清楚的 POD 照片",
-            text: "拍清楚、光线充足的照片，要能看到标签、门牌号或地址，以及包裹放在哪里。"
-          },
-          {
-            type: "step",
             id: "pod-label",
+            mark: "good",
             photo: "一张清楚的标签照片",
-            text: "标签：整张标签清楚，运单号和条码都能读出来。"
+            text: "拍一张整张标签都清楚的照片。"
           },
           {
             type: "step",
             id: "pod-address",
+            mark: "good",
             photo: "一张清楚的门牌号照片",
-            text: "地址：门牌号或单元号要容易看见。"
+            text: "拍一张能看清门牌号或地址的照片。"
           },
           {
             type: "step",
             id: "pod-place",
+            mark: "good",
             photo: "包裹放置的位置",
-            text: "位置：包裹在门口或指定投递点，并且能看出它放在哪里。"
+            text: "拍一张能看出包裹放在哪里的照片。"
           },
           {
-            type: "step",
-            id: "pod-quality",
-            photo: "不要模糊、太暗或拍到人脸",
-            text: "不要模糊的照片，不要太暗的照片，也不要拍到人脸。"
-          },
-          {
-            type: "ol",
-            tone: "info",
-            title: "怎么拍",
+            type: "gallery",
+            title: "不合格",
+            note: "不要发送这样的照片。",
             items: [
-              "核对地址和包裹是否一致。",
-              "把包裹放在门口或指定位置，并避开雨淋。",
-              "退后一步，让包裹和门牌号或门同时出现在照片里。",
-              "拿稳手机。如果照片模糊或太暗，再拍一张。晚上请开闪光灯。",
-              "离开之前，在应用里标记这个投递点。"
+              { src: "assets/pod/no-blurry.jpg", text: "模糊" },
+              { src: "assets/pod/no-dark.jpg", text: "太暗" },
+              { src: "assets/pod/no-face.jpg", text: "照片里有人或脸" },
+              { src: "assets/pod/no-mailbox.jpg", text: "放进了邮箱" },
+              { src: "assets/pod/no-nonumber.jpg", text: "没有门牌号" },
+              { src: "assets/pod/no-public.jpg", text: "放在公共区域" }
             ]
-          },
-          {
-            type: "list",
-            tone: "fine",
-            title: "不要这样做",
-            items: [
-              "不要在车里、马路上或错误的地址拍照。",
-              "不要重复使用旧照片，不要拍另一个包裹，也不要还没到地方就先拍。",
-              "不要把包裹放进 USPS 邮箱。",
-              "不要把人脸或宠物当作照片的主体。",
-              "不要为了拍照把包裹留在雨里。"
-            ]
-          },
-          {
-            type: "banner",
-            tone: "info",
-            text: "一张清楚、真实的照片既保护您，也保护 DEL。如果客户说没收到包裹，SpeedX 首先看的就是这张照片。"
-          },
-          {
-            type: "step",
-            id: "pod-business",
-            photo: "投递时的商家二维码",
-            text: "商业地址必须先请商家出示二维码，才能投递。没有二维码，就把包裹带回仓库。"
           },
           {
             type: "links",

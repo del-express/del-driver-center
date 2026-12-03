@@ -128,10 +128,14 @@
     return '<span class="icon"' + style + ">" + icon.svg + "</span>";
   }
 
-  function mediaHtml(id, label) {
+  function mediaHtml(id, label, mark) {
     var path = photoPath(id);
     if (!path) return "";
-    return '<img class="step-photo" src="' + esc(path) + '" alt="' + esc(label || "") + '">';
+    var img = '<img class="step-photo" src="' + esc(path) + '" alt="' + esc(label || "") + '">';
+    if (mark === "good") {
+      return '<div class="shot">' + img + '<span class="mark mark-good" aria-hidden="true">✓</span></div>';
+    }
+    return img;
   }
 
   function videoHtml(id) {
@@ -192,7 +196,15 @@
       '<p class="banner-text">' + rich(block.text) + "</p></aside>";
   }
 
-  function renderStep(block) {
+  function stepNumHtml(index, total) {
+    if (!index || !total || total < 2) return "";
+    var label = String(C().stepLabel || "Step {i} / {n}")
+      .replace("{i}", String(index))
+      .replace("{n}", String(total));
+    return '<p class="step-num">' + esc(label) + "</p>";
+  }
+
+  function renderStep(block, index, total) {
     var tone = block.tone || "";
     var cls = "step" + (tone ? " step-" + tone : "");
     var kick = tone ? kicker(block) : "";
@@ -203,15 +215,30 @@
       '<p class="step-text">' + rich(block.text) + "</p>" +
       (diagramFirst ? "" : diagram) +
       videoHtml(block.id);
-    var media = hasPhoto ? mediaHtml(block.id, block.photo || "") : "";
+    var media = hasPhoto ? mediaHtml(block.id, block.photo || "", block.mark) : "";
+    var num = stepNumHtml(index, total);
     var important = tone === "important" || tone === "fine";
     if (important) {
-      return '<article class="' + cls + '"><div class="step-body">' + body + "</div>" + media + "</article>";
+      return '<article class="' + cls + '">' + num + '<div class="step-body">' + body + "</div>" + media + "</article>";
     }
-    return '<article class="' + cls + '">' +
+    return '<article class="' + cls + '">' + num +
       (diagramFirst ? diagram : "") +
       media +
       '<div class="step-body">' + body + "</div></article>";
+  }
+
+  function renderGallery(block) {
+    var items = (block.items || []).map(function (item) {
+      return '<figure class="bad-shot">' +
+        '<div class="bad-frame">' +
+        '<img src="' + esc(item.src) + '" alt="' + esc(item.text) + '" loading="lazy">' +
+        '<span class="mark mark-bad" aria-hidden="true">✕</span></div>' +
+        "<figcaption>" + esc(item.text) + "</figcaption></figure>";
+    }).join("");
+    return '<section class="bad-grid">' +
+      "<h2>" + esc(block.title || "") + "</h2>" +
+      (block.note ? "<p>" + rich(block.note) + "</p>" : "") +
+      '<div class="bad-grid-items">' + items + "</div></section>";
   }
 
   function renderList(block, checks) {
@@ -317,7 +344,24 @@
     if (block.type === "contact") return contactBlock();
     if (block.type === "pay") return payBlock(block);
     if (block.type === "prose") return '<p class="prose">' + rich(block.text) + "</p>";
+    if (block.type === "gallery") return renderGallery(block);
     return "";
+  }
+
+  function renderBlocks(blocks) {
+    var list = blocks || [];
+    var total = 0;
+    list.forEach(function (block) {
+      if (block && block.type === "step") total += 1;
+    });
+    var index = 0;
+    return list.map(function (block) {
+      if (block && block.type === "step") {
+        index += 1;
+        return renderStep(block, index, total);
+      }
+      return renderBlock(block);
+    }).join("");
   }
 
   function langBar() {
@@ -359,7 +403,7 @@
   }
 
   function renderPage(page) {
-    var blocks = (page.blocks || []).map(renderBlock).join("");
+    var blocks = renderBlocks(page.blocks);
     return '<a class="back" href="index.html">‹ ' + esc(C().back) + "</a>" +
       '<div class="page-intro"><h1>' + esc(page.title) + "</h1>" +
       (page.lede ? '<p class="lede">' + esc(page.lede) + "</p>" : "") +

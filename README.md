@@ -47,7 +47,7 @@ node tools/check_content.js
 
 ## Swap a photo
 
-Real photos are not on the pages yet. A step stays text-only until you set a photo path. The counting diagram on the pickup page stays either way.
+The Delivery & POD page already shows the example photos in `assets/pod/`. Every other step stays text-only until you set a photo path. The counting diagram on the pickup page stays either way.
 
 1. Put the image file in `assets/photos/`. JPEG or PNG is fine. Keep it small (a phone photo under about 200 KB loads faster on a weak signal).
 2. Open [assets/config.js](assets/config.js).
