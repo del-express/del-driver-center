@@ -23,7 +23,9 @@ window.DEL_CONTENT = {
     fineLabel: "Fine",
     safetyLabel: "Safety",
     alsoSee: "Also see",
-    openForm: "Open the payment form",
+    openForm: "Submit / update your bank info",
+    bankStep: "Submit your bank info so you get paid.",
+    waFooter: "WhatsApp Driver Support",
     call: "Call",
     whatsapp: "WhatsApp",
     textMsg: "Text message",
@@ -36,7 +38,7 @@ window.DEL_CONTENT = {
       prompt: "What do you need help with?",
       support: "Contact Driver Support",
       cards: [
-        { href: "onboarding.html", icon: "start", prominent: true, title: "New driver? Start here", sub: "Your first day, in order" },
+        { href: "onboarding.html", icon: "start", prominent: true, bank: true, title: "New driver? Start here", sub: "Your first day, in order" },
         { href: "pickup.html", icon: "pickup", title: "Package Pickup", sub: "How to pick up packages" },
         { href: "signoff.html", icon: "signoff", title: "Sign-off", sub: "Sign and get the exit code" },
         { href: "pod.html", icon: "pod", title: "Delivery & POD", sub: "Three photos at every stop" },
@@ -283,6 +285,7 @@ window.DEL_CONTENT = {
             photo: "a package that is not yours",
             text: "A package that is not yours goes to the manager. Do not pass it to another driver."
           },
+          { type: "contact" },
           {
             type: "links",
             items: [
@@ -472,9 +475,12 @@ window.DEL_CONTENT = {
               "If the TO-DO list count does not match, record the missing packages on the Driver Assignment Sheet and sign before you load. Packages you report are not fined.",
               "Sign and get the exit code before you start the route.",
               "Deliver with three POD photos: the label, the house number or address, and where you placed the package.",
-              "Return every undelivered package within 24 hours after you leave the warehouse. After 24 hours the fine is $65 per package."
+              "Return every undelivered package within 24 hours after you leave the warehouse. After 24 hours the fine is $65 per package.",
+              "Submit your bank info so you get paid."
             ]
           },
+          { type: "bank" },
+          { type: "contact" },
           {
             type: "links",
             title: "Open a how-to",
@@ -509,7 +515,9 @@ window.DEL_CONTENT = {
     fineLabel: "Multa",
     safetyLabel: "Seguridad",
     alsoSee: "También vea",
-    openForm: "Abrir el formulario de pago",
+    openForm: "Envíe / actualice sus datos bancarios",
+    bankStep: "Envíe sus datos bancarios para que le paguen.",
+    waFooter: "WhatsApp Soporte para conductores (Driver Support)",
     call: "Llamar",
     whatsapp: "WhatsApp",
     textMsg: "Mensaje de texto",
@@ -522,7 +530,7 @@ window.DEL_CONTENT = {
       prompt: "¿En qué necesita ayuda?",
       support: "Soporte para conductores (Driver Support)",
       cards: [
-        { href: "onboarding.html", icon: "start", prominent: true, title: "¿Conductor nuevo? Empiece aquí", sub: "Su primer día, en orden" },
+        { href: "onboarding.html", icon: "start", prominent: true, bank: true, title: "¿Conductor nuevo? Empiece aquí", sub: "Su primer día, en orden" },
         { href: "pickup.html", icon: "pickup", title: "Recoger paquetes", sub: "Cómo recoger los paquetes" },
         { href: "signoff.html", icon: "signoff", title: "Firma", sub: "Firme y reciba el código de salida" },
         { href: "pod.html", icon: "pod", title: "Entrega y POD", sub: "Tres fotos en cada parada" },
@@ -769,6 +777,7 @@ window.DEL_CONTENT = {
             photo: "un paquete que no es suyo",
             text: "Un paquete que no es suyo se entrega al encargado. No se lo pase a otro conductor."
           },
+          { type: "contact" },
           {
             type: "links",
             items: [
@@ -958,9 +967,12 @@ window.DEL_CONTENT = {
               "Si la cantidad de la lista TO-DO no coincide, anote los paquetes que faltan en la Driver Assignment Sheet y firme antes de cargar. Los paquetes que reporte no llevan multa.",
               "Firme y reciba el código de salida antes de empezar la ruta.",
               "Entregue con tres fotos POD: la etiqueta, el número de la casa o la dirección, y dónde dejó el paquete.",
-              "Devuelva todo paquete no entregado dentro de las 24 horas después de salir del almacén. Después de 24 horas, la multa es de $65 por paquete."
+              "Devuelva todo paquete no entregado dentro de las 24 horas después de salir del almacén. Después de 24 horas, la multa es de $65 por paquete.",
+              "Envíe sus datos bancarios para que le paguen."
             ]
           },
+          { type: "bank" },
+          { type: "contact" },
           {
             type: "links",
             title: "Abrir una guía",
@@ -995,7 +1007,9 @@ zh: {
     fineLabel: "罚款",
     safetyLabel: "安全",
     alsoSee: "还可以看",
-    openForm: "打开工资表",
+    openForm: "提交或更新银行信息",
+    bankStep: "提交银行信息，才能领到工资。",
+    waFooter: "WhatsApp 司机支持",
     call: "打电话",
     whatsapp: "WhatsApp",
     textMsg: "发短信",
@@ -1008,7 +1022,7 @@ zh: {
       prompt: "您需要哪方面的帮助？",
       support: "联系司机支持",
       cards: [
-        { href: "onboarding.html", icon: "start", prominent: true, title: "新司机？从这里开始", sub: "第一天按这个顺序做" },
+        { href: "onboarding.html", icon: "start", prominent: true, bank: true, title: "新司机？从这里开始", sub: "第一天按这个顺序做" },
         { href: "pickup.html", icon: "pickup", title: "取货", sub: "怎么取包裹" },
         { href: "signoff.html", icon: "signoff", title: "签字", sub: "签字并领取出门码" },
         { href: "pod.html", icon: "pod", title: "派送和 POD", sub: "每个投递点拍三张照片" },
@@ -1255,6 +1269,7 @@ zh: {
             photo: "不是您的包裹",
             text: "不是您的包裹交给经理。不要转给其他司机。"
           },
+          { type: "contact" },
           {
             type: "links",
             items: [
@@ -1444,9 +1459,12 @@ zh: {
               "如果待办清单（TO-DO list）数量对不上，把缺少的包裹写在司机分配表上，装车前签字。报告过的包裹不罚款。",
               "签字并领取出门码，然后再开始路线。",
               "派送时拍三张 POD 照片：标签、门牌号或地址、包裹放置的位置。",
-              "离开仓库后 24 小时内，退回每一个未送达的包裹。超过 24 小时，每件罚款 $65。"
+              "离开仓库后 24 小时内，退回每一个未送达的包裹。超过 24 小时，每件罚款 $65。",
+              "提交银行信息，才能领到工资。"
             ]
           },
+          { type: "bank" },
+          { type: "contact" },
           {
             type: "links",
             title: "打开具体说明",

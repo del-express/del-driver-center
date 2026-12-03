@@ -251,7 +251,31 @@ button { -webkit-tap-highlight-color: transparent; }
   color: #9aa3ad;
   font-size: 0.8rem;
   line-height: 1.4;
-  padding: 8px 18px calc(18px + env(safe-area-inset-bottom));
+  padding: 4px 18px calc(14px + env(safe-area-inset-bottom));
+}
+
+.footer p { margin: 0; }
+
+.footer-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 4px 0 2px;
+  padding: 6px 12px;
+  color: #0b6ea8;
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.footer-wa:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.new-driver-block .bank-home {
+  margin-top: 0;
 }
 
 .footer-links { margin: 2px 0 0; text-align: center; }

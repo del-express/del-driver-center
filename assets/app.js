@@ -338,14 +338,28 @@
     return '<section class="panel panel-info"><h2>' + esc(C().paydayHeading) + "</h2><p>" + rich(text) + "</p></section>";
   }
 
+  function paymentUrl() {
+    return lang === "es" ? (cfg().paymentFormUrlEs || cfg().paymentFormUrl) : cfg().paymentFormUrl;
+  }
+
+  function bankButton(extraClass) {
+    var url = paymentUrl();
+    var cls = "btn" + (extraClass ? " " + extraClass : "");
+    return '<a class="' + cls + '" href="' + esc(url) + '">' + esc(C().openForm) + "</a>";
+  }
+
   function payBlock(block) {
-    var url = lang === "es" ? (cfg().paymentFormUrlEs || cfg().paymentFormUrl) : cfg().paymentFormUrl;
+    var url = paymentUrl();
     var pretty = esc(url).replace(/([/?])/g, "$1<wbr>");
     return '<p class="prose">' + rich(block.text) + "</p>" +
-      '<a class="btn" href="' + esc(url) + '">' + esc(C().openForm) + "</a>" +
+      bankButton() +
       '<p class="url-note">' + pretty + "</p>" +
       (block.note ? '<p class="prose">' + rich(block.note) + "</p>" : "") +
       paydayBlock();
+  }
+
+  function bankBlock() {
+    return '<p class="prose">' + esc(C().bankStep) + "</p>" + bankButton();
   }
 
   function renderBlock(block) {
@@ -358,6 +372,7 @@
     if (block.type === "pay") return payBlock(block);
     if (block.type === "prose") return '<p class="prose">' + rich(block.text) + "</p>";
     if (block.type === "gallery") return renderGallery(block);
+    if (block.type === "bank") return bankBlock();
     return "";
   }
 
@@ -404,11 +419,13 @@
     var home = C().home;
     var cards = (home.cards || []).map(function (card) {
       var prominent = card.prominent ? " home-card-prominent" : "";
-      return '<a class="home-card' + prominent + '" href="' + esc(card.href) + '">' +
+      var link = '<a class="home-card' + prominent + '" href="' + esc(card.href) + '">' +
         iconWrap(card.icon) +
         '<span class="home-card-text"><span class="home-card-title">' + esc(card.title) + "</span>" +
         '<span class="home-card-sub">' + esc(card.sub) + "</span></span>" +
         chevron() + "</a>";
+      if (!card.bank) return link;
+      return '<div class="new-driver-block">' + link + bankButton("bank-home") + "</div>";
     }).join("");
     return '<p class="prompt">' + esc(home.prompt) + "</p>" +
       '<nav class="home-list" aria-label="' + esc(home.prompt) + '">' + cards + "</nav>";
@@ -442,6 +459,14 @@
     return html + "</nav>";
   }
 
+  function footerHtml(dict) {
+    var href = waHref((cfg().support || {}).whatsapp);
+    var wa = href
+      ? '<a class="footer-wa" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(dict.waFooter) + "</a>"
+      : "";
+    return '<footer class="footer">' + wa + "<p>" + esc(dict.footer) + "</p></footer>";
+  }
+
   function render() {
     var y = window.scrollY || 0;
     var pageId = document.body.getAttribute("data-page") || "home";
@@ -460,8 +485,7 @@
       main = renderPage(page);
       document.title = page.title + " · DEL × SpeedX FAY";
     }
-    app.innerHTML = header(isHome) + langBar() + "<main>" + main + "</main>" +
-      '<footer class="footer">' + esc(dict.footer) + "</footer>";
+    app.innerHTML = header(isHome) + langBar() + "<main>" + main + "</main>" + footerHtml(dict);
     if (y) window.scrollTo(0, y);
   }
 
