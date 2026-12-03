@@ -1,0 +1,422 @@
+/* Renders every page from assets/content.js and assets/config.js. */
+(function () {
+  "use strict";
+
+  var app = document.getElementById("app");
+  var LANG_KEY = "del-driver-lang";
+
+  if (!app) return;
+
+  if (!window.DEL_CONFIG || !window.DEL_CONTENT) {
+    app.textContent = "Missing assets/config.js or assets/content.js";
+    return;
+  }
+
+  var lang = initLang();
+
+  function initLang() {
+    var params = new URLSearchParams(location.search);
+    var q = params.get("lang");
+    if (q) q = String(q).toLowerCase();
+    if (q === "es" || q === "en") {
+      saveLang(q);
+      return q;
+    }
+    try {
+      var saved = localStorage.getItem(LANG_KEY);
+      if (saved === "es" || saved === "en") return saved;
+    } catch (err) { /* private mode */ }
+    return "en";
+  }
+
+  function saveLang(value) {
+    try { localStorage.setItem(LANG_KEY, value); } catch (err) { /* ignore */ }
+  }
+
+  function setLang(next) {
+    if (next !== "en" && next !== "es") return;
+    lang = next;
+    saveLang(next);
+    var url = new URL(location.href);
+    url.searchParams.set("lang", next);
+    history.replaceState(null, "", url);
+    render();
+  }
+
+  function C() { return window.DEL_CONTENT[lang] || window.DEL_CONTENT.en; }
+  function cfg() { return window.DEL_CONFIG; }
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function rich(value) {
+    return esc(value).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  }
+
+  function trim(value) {
+    return String(value == null ? "" : value).trim();
+  }
+
+  function stepCfg(id) {
+    var steps = cfg().steps || {};
+    return steps[id] || {};
+  }
+
+  function youtubeId(url) {
+    var raw = trim(url);
+    if (!raw) return "";
+    var match = raw.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{6,})/);
+    if (match) return match[1];
+    var query = raw.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
+    return query ? query[1] : "";
+  }
+
+  function photoPath(id) {
+    return trim(stepCfg(id).photo);
+  }
+
+  var svgAttr = 'viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+
+  var ICONS = {
+    pickup: {
+      bg: "#1AA3FF",
+      fg: "#0D111C",
+      svg: '<svg ' + svgAttr + '><path d="M12 3.2 20 7.3v9.4L12 20.8 4 16.7V7.3L12 3.2Z"/><path d="M12 12.2 20 7.5M12 12.2 4 7.5M12 12.2v8.4"/></svg>'
+    },
+    returns: {
+      bg: "#C53636",
+      fg: "#ffffff",
+      svg: '<svg ' + svgAttr + '><path d="M8.2 6.2A5 5 0 0 1 16 7.2"/><path d="M15.2 3.6v3.6h-3.4"/><path d="M4.5 10.2h15v8.2l-7.5 2.2-7.5-2.2v-8.2Z"/><path d="M4.5 13.4h15"/></svg>'
+    },
+    pod: {
+      bg: "#16703D",
+      fg: "#ffffff",
+      svg: '<svg ' + svgAttr + '><path d="M4 8.2h3.1l1.5-2.2h6.8L16.9 8.2H20v9.6H4V8.2Z"/><circle cx="12" cy="13" r="2.7"/></svg>'
+    },
+    missing: {
+      bg: "#9A6414",
+      fg: "#ffffff",
+      svg: '<svg ' + svgAttr + '><path d="M3.8 8.2 12 4.2l8.2 4-8.2 4-8.2-4Z"/><path d="M3.8 8.2v7.6L12 19.8l8.2-4V8.2"/><path d="M12 12.2v7.6"/><path d="M16.2 6.2 19.5 4"/></svg>'
+    },
+    unable: {
+      bg: "#4E5D6C",
+      fg: "#ffffff",
+      svg: '<svg ' + svgAttr + '><path d="M3 8h10.5v7.2H3V8Z"/><path d="M13.5 11h3.4L20 13.6v1.6h-6.5"/><circle cx="6.6" cy="17.4" r="1.5"/><circle cx="16.4" cy="17.4" r="1.5"/></svg>'
+    },
+    payment: {
+      bg: "#4E5D6C",
+      fg: "#ffffff",
+      svg: '<svg ' + svgAttr + '><rect x="4" y="5.2" width="16" height="14.6" rx="2"/><path d="M4 9.6h16M8 3.6v3.2M16 3.6v3.2"/></svg>'
+    },
+    support: {
+      bg: "transparent",
+      fg: "#0D111C",
+      svg: '<svg ' + svgAttr + ' width="28" height="28"><path d="M4.5 13a7.5 7.5 0 0 1 15 0"/><rect x="3.2" y="12.5" width="3.6" height="6" rx="1.2"/><rect x="17.2" y="12.5" width="3.6" height="6" rx="1.2"/><path d="M19 18.6v.5a2.6 2.6 0 0 1-2.6 2.6H14"/></svg>'
+    }
+  };
+
+  function chevron() {
+    return '<span class="chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>';
+  }
+
+  function iconWrap(name) {
+    var icon = ICONS[name] || ICONS.pickup;
+    var style = icon.bg === "transparent" ? "" : ' style="background:' + icon.bg + ';color:' + icon.fg + '"';
+    return '<span class="icon"' + style + ">" + icon.svg + "</span>";
+  }
+
+  function placeholder(label) {
+    var text = C().photoSoon + ": " + label;
+    return '<div class="ph" role="img" aria-label="' + esc(text) + '">' +
+      '<span class="ph-icon">' + ICONS.pod.svg + "</span>" +
+      '<p class="ph-text">' + esc(text) + "</p></div>";
+  }
+
+  function mediaHtml(id, label) {
+    var path = photoPath(id);
+    if (path) {
+      var alt = label || C().photoSoon;
+      return '<img class="step-photo" src="' + esc(path) + '" alt="' + esc(alt) + '">';
+    }
+    if (label) return placeholder(label);
+    return "";
+  }
+
+  function videoHtml(id) {
+    var raw = trim(stepCfg(id).video);
+    if (!raw) return "";
+    var yt = youtubeId(raw);
+    if (!yt) return '<p class="video-bad">' + esc(C().videoBad) + "</p>";
+    return '<div class="video" data-yt="' + esc(yt) + '">' +
+      '<button type="button" class="video-play">' +
+      '<span class="play-tri" aria-hidden="true"></span>' +
+      "<span>" + esc(C().playVideo) + "</span></button></div>";
+  }
+
+  function diagramHtml() {
+    var cols = [
+      ["1–10", ["1", "2", "3", "10"]],
+      ["11–20", ["11", "12", "13", "20"]],
+      ["21–30", ["21", "22", "23", "30"]],
+      null,
+      ["91–100", ["91", "92", "93", "100"]]
+    ];
+    var html = '<figure class="diagram"><figcaption class="diagram-title">' + esc(C().diagramTitle) + "</figcaption>";
+    html += '<div class="cols" role="img" aria-label="' + esc(C().diagramAria) + '">';
+    cols.forEach(function (col) {
+      if (!col) {
+        html += '<div class="col-gap" aria-hidden="true">…</div>';
+        return;
+      }
+      html += '<div class="col" aria-hidden="true"><span class="col-range">' + col[0] + "</span>";
+      col[1].forEach(function (n, index) {
+        if (index === 3) {
+          html += '<div class="dots">⋮</div><div class="cell cell-last">' + n + "</div>";
+        } else {
+          html += '<div class="cell">' + n + "</div>";
+        }
+      });
+      html += "</div>";
+    });
+    html += "</div>";
+    html += '<p class="diagram-note">' + esc(C().diagramNote) + "</p></figure>";
+    return html;
+  }
+
+  function kicker(block) {
+    if (block.title) return block.title;
+    var tone = block.tone;
+    if (tone === "important") return C().mostImportant;
+    if (tone === "fine") return C().fineLabel;
+    if (tone === "safety") return C().safetyLabel;
+    return "";
+  }
+
+  function renderBanner(block) {
+    var tone = block.tone || "info";
+    var kick = kicker(block);
+    return '<aside class="banner banner-' + esc(tone) + '">' +
+      (kick ? '<p class="kicker">' + esc(kick) + "</p>" : "") +
+      '<p class="banner-text">' + rich(block.text) + "</p></aside>";
+  }
+
+  function renderStep(block) {
+    var tone = block.tone || "";
+    var cls = "step" + (tone ? " step-" + tone : "");
+    var kick = tone ? kicker(block) : "";
+    var diagram = block.diagram ? diagramHtml() : "";
+    var hasPhoto = !!photoPath(block.id);
+    var diagramFirst = diagram && !hasPhoto && !tone;
+    var body = (kick ? '<p class="kicker">' + esc(kick) + "</p>" : "") +
+      '<p class="step-text">' + rich(block.text) + "</p>" +
+      (diagramFirst ? "" : diagram) +
+      videoHtml(block.id);
+    var media = hasPhoto
+      ? mediaHtml(block.id, block.photo || "")
+      : (block.diagram || !block.photo ? "" : placeholder(block.photo));
+    var important = tone === "important" || tone === "fine";
+    if (important) {
+      return '<article class="' + cls + '"><div class="step-body">' + body + "</div>" + media + "</article>";
+    }
+    return '<article class="' + cls + '">' +
+      (diagramFirst ? diagram : "") +
+      media +
+      '<div class="step-body">' + body + "</div></article>";
+  }
+
+  function renderList(block, checks) {
+    var tone = block.tone || "info";
+    var items = block.items || [];
+    var lis = items.map(function (item, index) {
+      if (checks) {
+        return '<li class="check-row"><span class="tick" aria-hidden="true">✓</span><span>' + rich(item) + "</span></li>";
+      }
+      if (block.type === "ol") {
+        return '<li class="ol-row"><span class="num" aria-hidden="true">' + (index + 1) + "</span><span>" + rich(item) + "</span></li>";
+      }
+      return "<li>" + rich(item) + "</li>";
+    }).join("");
+    var tag = "ul";
+    return '<section class="panel panel-' + esc(tone) + '">' +
+      (block.title ? "<h2>" + esc(block.title) + "</h2>" : "") +
+      "<" + tag + ">" + lis + "</" + tag + "></section>";
+  }
+
+  function renderLinks(block) {
+    var cards = (block.items || []).map(function (item) {
+      return '<a class="home-card" href="' + esc(item.href) + '">' +
+        '<span class="home-card-text"><span class="home-card-title">' + esc(item.title) + "</span>" +
+        (item.sub ? '<span class="home-card-sub">' + esc(item.sub) + "</span>" : "") +
+        "</span>" + chevron() + "</a>";
+    }).join("");
+    return '<nav class="also" aria-label="' + esc(block.title || C().alsoSee) + '">' +
+      "<h2>" + esc(block.title || C().alsoSee) + "</h2>" +
+      '<div class="also-list">' + cards + "</div></nav>";
+  }
+
+  function phoneHref(value) {
+    var tel = trim(value).replace(/[^\d+]/g, "");
+    if (tel.replace(/\D/g, "").length < 7) return "";
+    return "tel:" + tel;
+  }
+
+  function smsHref(value) {
+    var tel = trim(value).replace(/[^\d+]/g, "");
+    if (tel.replace(/\D/g, "").length < 7) return "";
+    return "sms:" + tel;
+  }
+
+  function waHref(value) {
+    var digits = trim(value).replace(/\D/g, "");
+    if (digits.length < 8) return "";
+    return "https://wa.me/" + digits;
+  }
+
+  function contactButton(href, label, detail, external) {
+    var extra = external ? ' target="_blank" rel="noopener noreferrer"' : "";
+    return '<a class="contact-btn" href="' + esc(href) + '"' + extra + ">" +
+      '<span class="contact-ico" aria-hidden="true">' + ICONS.support.svg + "</span>" +
+      "<span><strong>" + esc(label) + "</strong><small>" + esc(detail) + "</small></span></a>";
+  }
+
+  function contactBlock() {
+    var support = cfg().support || {};
+    var phone = phoneHref(support.phone);
+    var wa = waHref(support.whatsapp);
+    var sms = smsHref(support.sms);
+    var html = "";
+    if (phone) html += contactButton(phone, C().call, trim(support.phone), false);
+    if (wa) html += contactButton(wa, C().whatsapp, trim(support.whatsapp), true);
+    if (sms) html += contactButton(sms, C().textMsg, trim(support.sms), false);
+    var missing = [];
+    if (!phone) missing.push("support.phone");
+    if (!wa) missing.push("support.whatsapp");
+    if (!sms) missing.push("support.sms");
+    if (missing.length) {
+      html += '<div class="todo"><span class="todo-badge">TODO</span><p>' +
+        esc(C().todoContact).replace("{keys}", esc(missing.join(", "))) + "</p></div>";
+    }
+    return html;
+  }
+
+  function paydayBlock() {
+    var payday = cfg().payday || {};
+    var text = trim(payday[lang]);
+    if (!text) {
+      return '<div class="todo"><span class="todo-badge">TODO</span><p>' + esc(C().todoPayday) + "</p></div>";
+    }
+    return '<section class="panel panel-info"><h2>' + esc(C().paydayHeading) + "</h2><p>" + rich(text) + "</p></section>";
+  }
+
+  function payBlock(block) {
+    var url = lang === "es" ? (cfg().paymentFormUrlEs || cfg().paymentFormUrl) : cfg().paymentFormUrl;
+    var pretty = esc(url).replace(/([/?])/g, "$1<wbr>");
+    return '<p class="prose">' + rich(block.text) + "</p>" +
+      '<a class="btn" href="' + esc(url) + '">' + esc(C().openForm) + "</a>" +
+      '<p class="url-note">' + pretty + "</p>" +
+      (block.note ? '<p class="prose">' + rich(block.note) + "</p>" : "") +
+      paydayBlock();
+  }
+
+  function renderBlock(block) {
+    if (!block || !block.type) return "";
+    if (block.type === "banner") return renderBanner(block);
+    if (block.type === "step") return renderStep(block);
+    if (block.type === "list" || block.type === "checks" || block.type === "ol") return renderList(block, block.type === "checks");
+    if (block.type === "links") return renderLinks(block);
+    if (block.type === "contact") return contactBlock();
+    if (block.type === "pay") return payBlock(block);
+    if (block.type === "prose") return '<p class="prose">' + rich(block.text) + "</p>";
+    return "";
+  }
+
+  function langBar() {
+    function btn(code, name) {
+      var on = lang === code;
+      return '<button type="button" class="lang' + (on ? " is-on" : "") + '" data-set-lang="' + code + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        '<span class="lang-code">' + (code === "es" ? "mx" : "us") + "</span>" + name + "</button>";
+    }
+    return '<div class="lang-bar" role="group" aria-label="' + esc(C().langLabel) + '">' +
+      btn("en", "English") + btn("es", "Español") + "</div>";
+  }
+
+  function header(isHome) {
+    var dict = C();
+    var inner = '<span class="brand-name">' + esc(dict.brandName) + "</span>" +
+      '<span class="brand-center">' + esc(dict.center) + "</span>" +
+      '<span class="brand-tag">' + esc(dict.tagline) + "</span>";
+    var brand = isHome
+      ? '<h1 class="brand">' + inner + "</h1>"
+      : '<a class="brand" href="index.html">' + inner + "</a>";
+    return '<header class="site-header">' + brand + "</header>";
+  }
+
+  function renderHome() {
+    var home = C().home;
+    var cards = (home.cards || []).map(function (card) {
+      return '<a class="home-card" href="' + esc(card.href) + '">' +
+        iconWrap(card.icon) +
+        '<span class="home-card-text"><span class="home-card-title">' + esc(card.title) + "</span>" +
+        '<span class="home-card-sub">' + esc(card.sub) + "</span></span>" +
+        chevron() + "</a>";
+    }).join("");
+    return '<p class="prompt">' + esc(home.prompt) + "</p>" +
+      '<nav class="home-list" aria-label="' + esc(home.prompt) + '">' + cards + "</nav>" +
+      '<a class="support-cta" href="support.html">' + ICONS.support.svg + esc(home.support) + "</a>" +
+      '<p class="footer-links"><a href="onboarding.html">' + esc(C().newDriver) + "</a></p>";
+  }
+
+  function renderPage(page) {
+    var blocks = (page.blocks || []).map(renderBlock).join("");
+    return '<a class="back" href="index.html">‹ ' + esc(C().back) + "</a>" +
+      '<div class="page-intro"><h1>' + esc(page.title) + "</h1>" +
+      (page.lede ? '<p class="lede">' + esc(page.lede) + "</p>" : "") +
+      "</div>" + blocks;
+  }
+
+  function render() {
+    var y = window.scrollY || 0;
+    var pageId = document.body.getAttribute("data-page") || "home";
+    var dict = C();
+    document.documentElement.lang = lang === "es" ? "es" : "en";
+    var isHome = pageId === "home";
+    var page = isHome ? dict.home : (dict.pages && dict.pages[pageId]);
+    var main;
+    if (!page) {
+      main = '<p class="prose">This page is missing from assets/content.js (' + esc(pageId) + ").</p>";
+      document.title = "DEL × SpeedX FAY";
+    } else if (isHome) {
+      main = renderHome();
+      document.title = dict.center + " · DEL × SpeedX";
+    } else {
+      main = renderPage(page);
+      document.title = page.title + " · DEL × SpeedX FAY";
+    }
+    app.innerHTML = header(isHome) + langBar() + "<main>" + main + "</main>" +
+      '<footer class="footer">' + esc(dict.footer) + "</footer>";
+    if (y) window.scrollTo(0, y);
+  }
+
+  app.addEventListener("click", function (event) {
+    var langBtn = event.target.closest("[data-set-lang]");
+    if (langBtn) {
+      event.preventDefault();
+      setLang(langBtn.getAttribute("data-set-lang"));
+      return;
+    }
+    var play = event.target.closest(".video-play");
+    if (!play) return;
+    var box = play.closest(".video");
+    if (!box) return;
+    var id = box.getAttribute("data-yt");
+    if (!id || !/^[A-Za-z0-9_-]{6,}$/.test(id)) return;
+    box.innerHTML = '<div class="video-frame"><iframe title="' + esc(C().playVideo) +
+      '" src="https://www.youtube-nocookie.com/embed/' + id +
+      '?rel=0&modestbranding=1&playsinline=1&autoplay=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+  });
+
+  render();
+})();
