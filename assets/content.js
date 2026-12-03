@@ -342,9 +342,22 @@ window.DEL_CONTENT = {
             note: "The form is in English and Spanish. This button opens the Spanish form when the page is in Spanish."
           },
           {
+            type: "list",
+            tone: "info",
+            title: "How you get paid: NET 7",
+            items: [
+              "Pay is sent by direct deposit. Here is when to expect your money.",
+              "Step 1. Work week. Sat – Fri. You deliver during this billing week. e.g. Sat 11/28 – Fri 12/4",
+              "Step 2. Payment initiated. Following Friday. DEL Finance sends your payment. e.g. Fri 12/11",
+              "Step 3. Money in your bank. Mon – Wed next week. Direct deposit lands in your account. e.g. Mon 12/14 – Wed 12/16",
+              "Example: work Sat 11/28 – Fri 12/4 → payment sent Fri 12/11 → arrives ~Mon 12/14 – Wed 12/16.",
+              "When will I be paid? (NET 7) You are paid for each Saturday–Friday work week. DEL Finance initiates payment the following Friday, and funds usually arrive Monday–Wednesday of the week after, by direct deposit."
+            ]
+          },
+          {
             type: "banner",
             tone: "info",
-            text: "Questions about the form or your pay: ask your manager. Check the form again before you submit it."
+            text: "Check the form again before you submit it."
           },
           {
             type: "links",
@@ -838,9 +851,22 @@ window.DEL_CONTENT = {
             note: "El formulario está en inglés y en español. Este botón abre el formulario en español cuando la página está en español."
           },
           {
+            type: "list",
+            tone: "info",
+            title: "Cómo te pagamos: NET 7",
+            items: [
+              "El pago se envía por depósito directo. Aquí te mostramos cuándo esperar tu dinero.",
+              "Paso 1. Semana de trabajo. sáb. – vie. Entregas durante esta semana de facturación. ej. sáb. 28/11 – vie. 4/12",
+              "Paso 2. Se inicia el pago. El viernes siguiente. Finanzas de DEL envía tu pago. ej. vie. 11/12",
+              "Paso 3. El dinero llega a tu banco. lun. – mié. de la semana siguiente. El depósito directo llega a tu cuenta. ej. lun. 14/12 – mié. 16/12",
+              "Ejemplo: trabajas sáb. 28/11 – vie. 4/12 → el pago se envía el vie. 11/12 → llega aprox. lun. 14/12 – mié. 16/12.",
+              "¿Cuándo me pagan? (NET 7) Te pagamos por cada semana de trabajo de sábado a viernes. Finanzas de DEL inicia el pago el viernes siguiente, y el dinero suele llegar de lunes a miércoles de la semana posterior, por depósito directo."
+            ]
+          },
+          {
             type: "banner",
             tone: "info",
-            text: "Preguntas sobre el formulario o su pago: pregunte al encargado. Revise el formulario otra vez antes de enviarlo."
+            text: "Revise el formulario otra vez antes de enviarlo."
           },
           {
             type: "links",
@@ -1334,9 +1360,22 @@ zh: {
             note: "这个表格只有英文和西班牙文。页面是中文时，按钮打开的是英文表格。"
           },
           {
+            type: "list",
+            tone: "info",
+            title: "发薪方式：NET 7",
+            items: [
+              "工资通过直接存款发放。下面是到账时间。",
+              "第 1 步。工作周。周六至周五。您在这个结算周内派送。例如：11/28 周六至 12/4 周五",
+              "第 2 步。开始打款。下一个周五。DEL 财务发出您的工资。例如：12/11 周五",
+              "第 3 步。钱到银行。下一周周一至周三。直接存款到账。例如：12/14 周一至 12/16 周三",
+              "例如：11/28 周六至 12/4 周五工作 → 12/11 周五打款 → 大约 12/14 周一至 12/16 周三到账。",
+              "什么时候发工资？（NET 7）按每个周六到周五的工作周计薪。DEL 财务在接下来的周五发起付款，钱通常在再下一周的周一到周三通过直接存款到账。"
+            ]
+          },
+          {
             type: "banner",
             tone: "info",
-            text: "对表格或工资有疑问，请问经理。提交前再检查一遍。"
+            text: "提交前再检查一遍表格。"
           },
           {
             type: "links",

@@ -112,9 +112,24 @@
       svg: '<svg ' + svgAttr + '><rect x="4" y="5.2" width="16" height="14.6" rx="2"/><path d="M4 9.6h16M8 3.6v3.2M16 3.6v3.2"/></svg>'
     },
     support: {
-      bg: "transparent",
+      bg: "#0D111C",
+      fg: "#1AA3FF",
+      svg: '<svg ' + svgAttr + '><path d="M4.5 13a7.5 7.5 0 0 1 15 0"/><rect x="3.2" y="12.5" width="3.6" height="6" rx="1.2"/><rect x="17.2" y="12.5" width="3.6" height="6" rx="1.2"/><path d="M19 18.6v.5a2.6 2.6 0 0 1-2.6 2.6H14"/></svg>'
+    },
+    start: {
+      bg: "#1AA3FF",
       fg: "#0D111C",
-      svg: '<svg ' + svgAttr + ' width="28" height="28"><path d="M4.5 13a7.5 7.5 0 0 1 15 0"/><rect x="3.2" y="12.5" width="3.6" height="6" rx="1.2"/><rect x="17.2" y="12.5" width="3.6" height="6" rx="1.2"/><path d="M19 18.6v.5a2.6 2.6 0 0 1-2.6 2.6H14"/></svg>'
+      svg: '<svg ' + svgAttr + '><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.2c.8-2.8 3.2-4.2 6.5-4.2s5.7 1.4 6.5 4.2"/></svg>'
+    },
+    signoff: {
+      bg: "#4E5D6C",
+      fg: "#ffffff",
+      svg: '<svg ' + svgAttr + '><path d="M7 4.5h8.2L19 8.2V19.5H7z"/><path d="M15 4.6V8.4h3.6"/><path d="M9 13.2h6M9 16.2h4"/></svg>'
+    },
+    reprint: {
+      bg: "#4E5D6C",
+      fg: "#ffffff",
+      svg: '<svg ' + svgAttr + '><path d="M7.2 8.2V4.8h9.6v3.4"/><path d="M6 8.2h12v5.2H6z"/><path d="M8 13.4h8V19.2H8z"/><path d="M9.2 16h5.6"/></svg>'
     }
   };
 
@@ -286,7 +301,10 @@
   }
 
   function waHref(value) {
-    var digits = trim(value).replace(/\D/g, "");
+    var raw = trim(value);
+    if (!raw) return "";
+    if (/^https?:\/\//i.test(raw)) return raw;
+    var digits = raw.replace(/\D/g, "");
     if (digits.length < 8) return "";
     return "https://wa.me/" + digits;
   }
@@ -305,15 +323,10 @@
     var sms = smsHref(support.sms);
     var html = "";
     if (phone) html += contactButton(phone, C().call, trim(support.phone), false);
-    if (wa) html += contactButton(wa, C().whatsapp, trim(support.whatsapp), true);
+    if (wa) html += contactButton(wa, C().whatsapp, "wa.me/15558754974", true);
     if (sms) html += contactButton(sms, C().textMsg, trim(support.sms), false);
-    var missing = [];
-    if (!phone) missing.push("support.phone");
-    if (!wa) missing.push("support.whatsapp");
-    if (!sms) missing.push("support.sms");
-    if (missing.length) {
-      html += '<div class="todo"><span class="todo-badge">TODO</span><p>' +
-        esc(C().todoContact).replace("{keys}", esc(missing.join(", "))) + "</p></div>";
+    if (!html) {
+      return '<section class="panel panel-info"><p>' + esc(C().askManager) + "</p></section>";
     }
     return html;
   }
@@ -321,9 +334,7 @@
   function paydayBlock() {
     var payday = cfg().payday || {};
     var text = trim(payday[lang]);
-    if (!text) {
-      return '<div class="todo"><span class="todo-badge">TODO</span><p>' + esc(C().todoPayday) + "</p></div>";
-    }
+    if (!text) return "";
     return '<section class="panel panel-info"><h2>' + esc(C().paydayHeading) + "</h2><p>" + rich(text) + "</p></section>";
   }
 
@@ -392,16 +403,15 @@
   function renderHome() {
     var home = C().home;
     var cards = (home.cards || []).map(function (card) {
-      return '<a class="home-card" href="' + esc(card.href) + '">' +
+      var prominent = card.prominent ? " home-card-prominent" : "";
+      return '<a class="home-card' + prominent + '" href="' + esc(card.href) + '">' +
         iconWrap(card.icon) +
         '<span class="home-card-text"><span class="home-card-title">' + esc(card.title) + "</span>" +
         '<span class="home-card-sub">' + esc(card.sub) + "</span></span>" +
         chevron() + "</a>";
     }).join("");
     return '<p class="prompt">' + esc(home.prompt) + "</p>" +
-      '<nav class="home-list" aria-label="' + esc(home.prompt) + '">' + cards + "</nav>" +
-      '<a class="support-cta" href="support.html">' + ICONS.support.svg + esc(home.support) + "</a>" +
-      '<p class="footer-links"><a href="onboarding.html">' + esc(C().newDriver) + "</a></p>";
+      '<nav class="home-list" aria-label="' + esc(home.prompt) + '">' + cards + "</nav>";
   }
 
   function renderPage(page) {
@@ -413,17 +423,23 @@
   }
 
   function pager() {
+    var flow = ["pickup", "signoff", "pod", "unable-to-finish", "returns", "missing", "payment", "support"];
     var pageId = document.body.getAttribute("data-page") || "";
-    var order = ((window.DEL_CONTENT.en.home && window.DEL_CONTENT.en.home.cards) || []).map(function (card) {
-      return String(card.href || "");
-    });
-    var here = pageId + ".html";
-    var index = order.indexOf(here);
-    var next = "index.html";
-    if (index >= 0 && index < order.length - 1) next = order[index + 1];
-    return '<nav class="pager" aria-label="' + esc(C().pagerLabel) + '">' +
-      '<a class="pager-btn pager-back" href="index.html">' + esc(C().backBtn) + "</a>" +
-      '<a class="pager-btn pager-next" href="' + esc(next) + '">' + esc(C().nextBtn) + "</a></nav>";
+    var index = flow.indexOf(pageId);
+    var label = esc(C().pagerLabel);
+    if (index < 0) {
+      return '<nav class="pager" aria-label="' + label + '">' +
+        '<a class="pager-btn pager-next" href="index.html">' + esc(C().back) + "</a></nav>";
+    }
+    var prev = index === 0 ? "index.html" : flow[index - 1] + ".html";
+    var html = '<nav class="pager" aria-label="' + label + '">' +
+      '<a class="pager-btn pager-back" href="' + esc(prev) + '">' + esc(C().backBtn) + "</a>";
+    if (index < flow.length - 1) {
+      html += '<a class="pager-btn pager-next" href="' + esc(flow[index + 1] + ".html") + '">' + esc(C().nextBtn) + "</a>";
+    } else {
+      html += '<a class="pager-btn pager-next" href="index.html">' + esc(C().back) + "</a>";
+    }
+    return html + "</nav>";
   }
 
   function render() {

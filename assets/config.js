@@ -9,23 +9,17 @@ window.DEL_CONFIG = {
   paymentFormUrl: "https://del-express.github.io/del-driver-payment-info/",
   paymentFormUrlEs: "https://del-express.github.io/del-driver-payment-info/?lang=es",
 
-  /* TODO: real Driver Support contacts from DEL. Leave these blank until then.
-     phone: plus sign, country code, and number (drivers see this and tap to call)
-     whatsapp: country code and number, digits only
-     sms: same shape as phone
-     Do not invent a number.
-  */
+  /* WhatsApp is the link already used on DEL's payment / onboarding page:
+     del-express/del-driver-payment-info index.html
+     Phone and SMS stay blank until DEL provides them. Blank fields are hidden. */
   support: {
     phone: "",
-    whatsapp: "",
+    whatsapp: "https://wa.me/15558754974?text=SpeedX-FAY%20driver%0AMy%20full%20name%20is%20%3A",
     sms: ""
   },
 
-  /* TODO: payday and weekly schedule, in the driver's language.
-     en: "Paid every Friday. The weekly schedule is posted at the desk."
-     es: "El pago es los viernes. El horario de la semana está en el escritorio."
-     zh: "每周五发薪。每周排班贴在桌上。"
-  */
+  /* Optional override. Leave blank to use the pay schedule written on the Payment page,
+     copied from del-express/del-driver-payment-info index.html. */
   payday: {
     en: "",
     es: "",
