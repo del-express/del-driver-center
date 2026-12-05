@@ -3,12 +3,9 @@
    ../assets/content.js (the live Package Pickup page). This file only holds
    the new step titles, one-line summaries, labels, and the explanations Caker
    gave in chat (TO-DO 147/155, the Start Route approve_code alert, and the
-   sign-out sheet columns). App button and screen names stay in English.
-   Anything marked "pending" is not a rule yet and waits for Caker. */
+   Assignment Sheet columns). App button and screen names stay in English. */
 window.DEL_PICKUP = {
-  address: "100 Ivan Dr",
-  /* The street is from DEL's notes (2026-11-28). City and state in this map
-     link are an assumption (Fayetteville, NC) and wait for confirmation. */
+  address: "100 Ivan Dr, Fayetteville, NC",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=100+Ivan+Dr+Fayetteville+NC",
   en: {
     mark: "Pickup Preview",
@@ -22,7 +19,6 @@ window.DEL_PICKUP = {
     stepsTitle: "6 Pickup Steps",
     stepsHint: "Tap any step to view instructions.",
     open: "Show details",
-    pending: "Pending Caker's confirmation",
     photoSlot: "Real photo to be added",
     shotSlot: "Real app screenshot to be added",
     sheetSlot: "Real Driver Assignment Sheet photo to be added",
@@ -30,7 +26,7 @@ window.DEL_PICKUP = {
     fromSite: "Rule from the current site",
     steps: [
       { title: "Accept Your Route", short: "Tap Accept only after you arrive at the warehouse." },
-      { title: "Find Your Packages", short: "Find the packages for your route in the pickup area." },
+      { title: "Find Your Packages", short: "Find your route's bin, then scan one package to confirm the number series." },
       { title: "Scan & Mark", short: "Scan only your own packages and write your route number on each one." },
       { title: "Count Your Packages", short: "Number each package as you scan. Lay them out 10 per column." },
       { title: "Report Missing Packages", short: "Fewer packages than your TO-DO number? Report it before you load." },
@@ -43,25 +39,24 @@ window.DEL_PICKUP = {
       why: "How routes are assigned"
     },
     s2: {
-      how: "How to find your route's spot in the pickup area is not written on the site yet."
+      how: "The warehouse has fixed areas for each route. Find the bin for your route first, then scan one package to confirm it is your number series. For example, in bin **7B** every package should be marked **B-** plus a number."
     },
     s3: {
-      screen: "You scan on the **Loading Scan** screen. It has three tabs: **Not scanned**, **Scanned**, and **Mis-sort**.",
-      ask: "Not sure what number to write today? Ask the warehouse manager.",
-      optNote: "Optimize: this is the current site's wording, kept as is. Caker will confirm the latest Optimize policy."
+      screen: "You scan on the **Loading Scan** screen. Look at the **Not scanned** and **Scanned** tabs.",
+      ask: "Not sure what number to write today? Ask the warehouse manager."
     },
     s4: {
       then: "When you finish, count how many packages you have."
     },
     s5: {
       read: "Open **Loading Scan** and look at the **Scanned** tab. In **Scanned (147/155)**, the first number, **147**, is your TO-DO number: how many packages you should have today.",
-      rule: "Count the packages you actually have. If you have fewer than your TO-DO number, packages are missing. Report how many are missing before you leave.",
+      rule: "Count the packages you actually have. If you have fewer than your TO-DO number, packages are missing. Before you leave, report them in **Miss packages#** on the Assignment Sheet.",
       exH: "Example",
       exTodo: "TO-DO number",
       exCount: "You counted",
       exMiss: "Missing",
-      exDo: "Report 2 missing packages before you leave.",
-      toSheet: "Write the missing packages on the Driver Assignment Sheet in Step 6.",
+      exDo: "Report the 2 missing packages on the Assignment Sheet before you leave. In **Miss packages#**, write the handwritten numbers (for example, 29/64).",
+      toSheet: "In **Miss packages#**, write the handwritten number from each missing package. If your route is B and a package is marked **B-29**, write **29**. For example, 29/64.",
       callout: "147 = your TO-DO number"
     },
     s6: {
@@ -71,7 +66,7 @@ window.DEL_PICKUP = {
         "Find the row with your **route** and **SUB** (for example 15 and C).",
         "**NAME**: write your name.",
         "**SCAN-VOLUME**: write your TO-DO number. This is the **Scanned** number in Loading Scan, for example 147.",
-        "**Miss packages#**: write the missing package numbers, for example 29/64. No missing packages? Leave it blank.",
+        "**Miss packages#**: write the handwritten number from each missing package. If your route is B and a package is marked **B-29**, write **29**. For example, 29/64. No missing packages? Leave it blank.",
         "**SIGN**: sign your name."
       ],
       codeH: "Get your exit code",
@@ -81,15 +76,15 @@ window.DEL_PICKUP = {
         "Type the code in the box and tap **Submit**."
       ],
       fill: "You fill in",
-      missNo: "Missing package numbers",
-      missPending: "Which number this is (the stop number or the number written on the package) is not decided yet.",
+      missHow: "In **Miss packages#**, write the handwritten number from each missing package. If your route is B and a package is marked **B-29**, write **29**. For example, 29/64. If nothing is missing, leave it blank.",
+      must: "You cannot start delivery without the exit code.",
       sample: "Alex Sample"
     },
     missingBtn: "Missing or Wrong Packages",
     leaveTitle: "Before You Leave",
     leave: [
       ["All packages counted", "Step 4"],
-      ["Missing packages reported", "Step 5 · Miss packages#"],
+      ["Missing packages reported", "Step 6 · Miss packages#: handwritten numbers, e.g. 29/64"],
       ["Assignment Sheet signed", "Step 6 · NAME, SCAN-VOLUME, SIGN"],
       ["Exit code received", "Step 6 · approve_code from the dispatcher"]
     ],
@@ -105,10 +100,9 @@ window.DEL_PICKUP = {
       exitcode: "Exit code problem"
     },
     noroute: "Drivers without a route who want to deliver can contact WhatsApp Support or come to the warehouse after 8:00 AM to check for remaining routes (first come, first served).",
-    notfound: "What to do when you cannot find your packages is not written on the site yet.",
-    notfoundStep: "Still missing after you count? Report them as missing packages (Step 5).",
-    exitcode: "You get the exit code (approve_code) only after you sign the sheet. Ask the local dispatcher for it, type it in the Start Route alert, and tap Submit.",
-    exitPending: "What to do if the dispatcher is not there or the code does not work is not written on the site yet.",
+    notfound: "Write down the packages you cannot find. When you check out, report them in **Miss packages#** on the Assignment Sheet.",
+    notfoundStep: "In **Miss packages#**, write the handwritten number from each missing package. If your route is B and a package is marked **B-29**, write **29**. For example, 29/64.",
+    exitcode: "You get the exit code (**approve_code**) only after you sign the Assignment Sheet. Ask the local dispatcher for it, type it in the **Start Route** alert, and tap **Submit**. **You cannot start delivery without the exit code.**",
     goStep: "Go to Step {n}",
     morePages: "More",
     policiesLink: ["Policies & Safety", "Route assignment, attendance, fines"],
@@ -128,7 +122,6 @@ window.DEL_PICKUP = {
     stepsTitle: "6 pasos de recogida",
     stepsHint: "Toque un paso para ver las instrucciones.",
     open: "Ver detalles",
-    pending: "Pendiente de confirmación de Caker",
     photoSlot: "Foto real pendiente",
     shotSlot: "Captura real de la app pendiente",
     sheetSlot: "Foto real de la hoja de asignación pendiente",
@@ -136,7 +129,7 @@ window.DEL_PICKUP = {
     fromSite: "Regla del sitio actual",
     steps: [
       { title: "Acepte su ruta", short: "Toque Accept solo cuando llegue al almacén." },
-      { title: "Encuentre sus paquetes", short: "Busque los paquetes de su ruta en el área de recogida." },
+      { title: "Encuentre sus paquetes", short: "Encuentre la zona de su ruta y escanee un paquete para confirmar la serie." },
       { title: "Escanee y marque", short: "Escanee solo sus paquetes y escriba su número de ruta en cada uno." },
       { title: "Cuente sus paquetes", short: "Numere cada paquete al escanearlo. Póngalos en columnas de 10." },
       { title: "Reporte los paquetes que faltan", short: "¿Tiene menos paquetes que su número TO-DO? Repórtelo antes de cargar." },
@@ -149,25 +142,24 @@ window.DEL_PICKUP = {
       why: "Cómo se asignan las rutas"
     },
     s2: {
-      how: "El sitio todavía no explica cómo encontrar el lugar de su ruta en el área de recogida."
+      how: "El almacén tiene zonas fijas para cada ruta. Primero encuentre la zona de su ruta, luego escanee un paquete para confirmar que es su serie de números. Por ejemplo, en la zona **7B** todos los paquetes deben estar marcados **B-** más un número."
     },
     s3: {
-      screen: "Se escanea en la pantalla **Loading Scan**. Tiene tres pestañas: **Not scanned**, **Scanned** y **Mis-sort**.",
-      ask: "¿No sabe qué número escribir hoy? Pregunte al encargado del almacén.",
-      optNote: "Optimize: este es el texto actual del sitio, sin cambios. Caker confirmará la política más reciente sobre Optimize."
+      screen: "Se escanea en la pantalla **Loading Scan**. Mire las pestañas **Not scanned** y **Scanned**.",
+      ask: "¿No sabe qué número escribir hoy? Pregunte al encargado del almacén."
     },
     s4: {
       then: "Al terminar, cuente cuántos paquetes tiene."
     },
     s5: {
       read: "Abra **Loading Scan** y mire la pestaña **Scanned**. En **Scanned (147/155)**, el primer número, **147**, es su número TO-DO: los paquetes que debe tener hoy.",
-      rule: "Cuente los paquetes que tiene de verdad. Si tiene menos que su número TO-DO, faltan paquetes. Reporte cuántos faltan antes de salir.",
+      rule: "Cuente los paquetes que tiene de verdad. Si tiene menos que su número TO-DO, faltan paquetes. Antes de salir, repórtelos en **Miss packages#** de la Assignment Sheet.",
       exH: "Ejemplo",
       exTodo: "Número TO-DO",
       exCount: "Usted contó",
       exMiss: "Faltan",
-      exDo: "Reporte 2 paquetes que faltan antes de salir.",
-      toSheet: "Escriba los paquetes que faltan en la hoja de asignación del paso 6.",
+      exDo: "Antes de salir, reporte los 2 paquetes que faltan en la Assignment Sheet. En **Miss packages#**, escriba los números escritos a mano (por ejemplo, 29/64).",
+      toSheet: "En **Miss packages#**, escriba el número escrito a mano en cada paquete que falta. Si su ruta es B y el paquete tiene escrito **B-29**, escriba **29**. Por ejemplo, 29/64.",
       callout: "147 = su número TO-DO"
     },
     s6: {
@@ -177,7 +169,7 @@ window.DEL_PICKUP = {
         "Busque la fila de su **route** y **SUB** (por ejemplo 15 y C).",
         "**NAME**: escriba su nombre.",
         "**SCAN-VOLUME**: escriba su número TO-DO. Es el número de **Scanned** en Loading Scan, por ejemplo 147.",
-        "**Miss packages#**: escriba los números de los paquetes que faltan, por ejemplo 29/64. ¿No falta ninguno? Déjelo en blanco.",
+        "**Miss packages#**: escriba el número escrito a mano en cada paquete que falta. Si su ruta es B y el paquete tiene escrito **B-29**, escriba **29**. Por ejemplo, 29/64. ¿No falta ninguno? Déjelo en blanco.",
         "**SIGN**: firme."
       ],
       codeH: "Pida su código de salida",
@@ -187,15 +179,15 @@ window.DEL_PICKUP = {
         "Escriba el código en la casilla y toque **Submit**."
       ],
       fill: "Lo llena usted",
-      missNo: "Números de los paquetes que faltan",
-      missPending: "Todavía no está definido qué número es (el número de parada o el número escrito en el paquete).",
+      missHow: "En **Miss packages#**, escriba el número escrito a mano en cada paquete que falta. Si su ruta es B y el paquete tiene escrito **B-29**, escriba **29**. Por ejemplo, 29/64. Si no falta ninguno, déjelo en blanco.",
+      must: "Sin el código de salida no puede empezar a repartir.",
       sample: "Alex Sample"
     },
     missingBtn: "Paquetes que faltan o equivocados",
     leaveTitle: "Antes de salir",
     leave: [
       ["Todos los paquetes contados", "Paso 4"],
-      ["Paquetes que faltan reportados", "Paso 5 · Miss packages#"],
+      ["Paquetes que faltan reportados", "Paso 6 · Miss packages#: números escritos a mano, p. ej. 29/64"],
       ["Hoja de asignación firmada", "Paso 6 · NAME, SCAN-VOLUME, SIGN"],
       ["Código de salida recibido", "Paso 6 · approve_code del despachador"]
     ],
@@ -211,10 +203,9 @@ window.DEL_PICKUP = {
       exitcode: "Problema con el código de salida"
     },
     noroute: "Los conductores sin ruta que quieran repartir pueden contactar al Soporte de WhatsApp o venir al almacén después de las 8:00 AM para ver si quedan rutas disponibles (por orden de llegada).",
-    notfound: "El sitio todavía no explica qué hacer si no encuentra sus paquetes.",
-    notfoundStep: "¿Siguen faltando después de contar? Repórtelos como paquetes que faltan (paso 5).",
-    exitcode: "El código de salida (approve_code) se entrega solo después de firmar la hoja. Pídalo al despachador local, escríbalo en el aviso de Start Route y toque Submit.",
-    exitPending: "El sitio todavía no explica qué hacer si el despachador no está o el código no funciona.",
+    notfound: "Anote los paquetes que no encuentre. Al salir, repórtelos en **Miss packages#** de la Assignment Sheet.",
+    notfoundStep: "En **Miss packages#**, escriba el número escrito a mano en cada paquete que falta. Si su ruta es B y el paquete tiene escrito **B-29**, escriba **29**. Por ejemplo, 29/64.",
+    exitcode: "El código de salida (**approve_code**) se entrega solo después de firmar la Assignment Sheet. Pídalo al despachador local, escríbalo en el aviso de **Start Route** y toque **Submit**. **Sin el código de salida no puede empezar a repartir.**",
     goStep: "Ir al paso {n}",
     morePages: "Más",
     policiesLink: ["Políticas y seguridad", "Asignación de rutas, asistencia, multas"],
@@ -234,7 +225,6 @@ window.DEL_PICKUP = {
     stepsTitle: "取货 6 步",
     stepsHint: "点任意一步查看说明。",
     open: "展开说明",
-    pending: "待 Caker 确认",
     photoSlot: "真实照片待放入",
     shotSlot: "真实 App 截图待放入",
     sheetSlot: "真实签字表照片待放入",
@@ -242,7 +232,7 @@ window.DEL_PICKUP = {
     fromSite: "现有网站规定",
     steps: [
       { title: "接受线路", short: "到了仓库再点 Accept。" },
-      { title: "找到你的包裹", short: "在取货区找到你这条线路的包裹。" },
+      { title: "找到你的包裹", short: "先找到自己线路的框，再扫一个包裹确认号段。" },
       { title: "扫描并写编号", short: "只扫自己的包裹，每个包裹写上线路编号。" },
       { title: "清点包裹", short: "边扫边给包裹编号，每列 10 个摆好。" },
       { title: "报告缺件", short: "包裹比 TO-DO 数少？装车前就要报告。" },
@@ -255,25 +245,24 @@ window.DEL_PICKUP = {
       why: "线路是怎么分配的"
     },
     s2: {
-      how: "怎么在取货区找到自己线路的位置，网站上还没有写。"
+      how: "仓库按线路分好了固定区域。先找到自己线路的框，再扫一个包裹确认是自己的号段。例如 **7B** 这个框里，应该都是 **B-** 加数字。"
     },
     s3: {
-      screen: "扫描在 **Loading Scan** 页面进行。页面上有三个标签：**Not scanned**（未扫）、**Scanned**（已扫）和 **Mis-sort**。",
-      ask: "不确定今天写什么编号？问仓库经理。",
-      optNote: "Optimize：这是现有网站的原话，没有改动。最新的 Optimize 操作政策由 Caker 确认。"
+      screen: "扫描在 **Loading Scan** 页面进行。看 **Not scanned**（未扫）和 **Scanned**（已扫）这两个标签。",
+      ask: "不确定今天写什么编号？问仓库经理。"
     },
     s4: {
       then: "摆完以后，数一下你一共有多少件。"
     },
     s5: {
       read: "打开 **Loading Scan**，看 **Scanned** 那个标签。比如 **Scanned (147/155)**，前面的 **147** 就是你的 TO-DO 数，也就是你今天应该拿到的包裹数。",
-      rule: "数一下你手上实际有多少件。比 TO-DO 数少，就是缺件。出发前必须报告缺了几件。",
+      rule: "数一下你手上实际有多少件。比 TO-DO 数少，就是缺件。出发前要在 Assignment Sheet 的 **Miss packages#** 里报备。",
       exH: "举例",
       exTodo: "TO-DO 数",
       exCount: "你数出来",
       exMiss: "缺件",
-      exDo: "出发前报告缺 2 件。",
-      toSheet: "缺的包裹写在第 6 步的签字表上。",
+      exDo: "出发前在 Assignment Sheet 上报备缺的 2 件。**Miss packages#** 里写包裹上手写的号（例如 29/64）。",
+      toSheet: "**Miss packages#** 里写缺件包裹上手写的号。比如你的线路是 B，包裹上手写 **B-29**，就填 **29**。例如 29/64。",
       callout: "147 = 你的 TO-DO 数"
     },
     s6: {
@@ -283,7 +272,7 @@ window.DEL_PICKUP = {
         "找到你的 **route** 和 **SUB** 那一行（例如 15 和 C）。",
         "**NAME**：写你的名字。",
         "**SCAN-VOLUME**：写你的 TO-DO 数，也就是 Loading Scan 里 **Scanned** 的数字，例如 147。",
-        "**Miss packages#**：写缺件编号，例如 29/64。没有缺件就留空。",
+        "**Miss packages#**：写缺件包裹上手写的号。比如你的线路是 B，包裹上手写 **B-29**，就填 **29**。例如 29/64。没有缺件就留空。",
         "**SIGN**：签名。"
       ],
       codeH: "领取出门码",
@@ -293,15 +282,15 @@ window.DEL_PICKUP = {
         "把码填进输入框，点 **Submit**。"
       ],
       fill: "司机填写",
-      missNo: "缺件编号",
-      missPending: "缺件编号具体指什么号（站号，还是包裹上手写的号），还没有确定。",
+      missHow: "**Miss packages#** 里写缺件包裹上手写的号。比如你的线路是 B，包裹上手写 **B-29**，就填 **29**。例如 29/64。没有缺件就留空。",
+      must: "没有出门码就不能出发配送。",
       sample: "Alex Sample"
     },
     missingBtn: "缺件或错件",
     leaveTitle: "离开前核对",
     leave: [
       ["所有包裹已清点", "第 4 步"],
-      ["缺件已报告", "第 5 步 · Miss packages#"],
+      ["缺件已报告", "第 6 步 · Miss packages#：包裹上手写的号，例如 29/64"],
       ["签字表已签字", "第 6 步 · NAME、SCAN-VOLUME、SIGN"],
       ["已拿到出门码", "第 6 步 · 向调度员要 approve_code"]
     ],
@@ -317,10 +306,9 @@ window.DEL_PICKUP = {
       exitcode: "出门码问题"
     },
     noroute: "没有线路但想派送的司机，可以联系 WhatsApp 客服，或 8:00 后到仓库看是否还有剩余线路（先到先得）。",
-    notfound: "找不到包裹该怎么办，网站上还没有写。",
-    notfoundStep: "清点后还是少？按缺件报告（第 5 步）。",
-    exitcode: "签完字才能拿到出门码（approve_code）。找当地调度员要码，在 Start Route 弹框里填进去，再点 Submit。",
-    exitPending: "调度员不在、或者码用不了怎么办，网站上还没有写。",
+    notfound: "先把找不到的包裹记下来。出库时，在 Assignment Sheet 的 **Miss packages#** 写上报备。",
+    notfoundStep: "**Miss packages#** 里写缺件包裹上手写的号。比如你的线路是 B，包裹上手写 **B-29**，就填 **29**。例如 29/64。",
+    exitcode: "签完字才能拿到出门码（**approve_code**）。找当地调度员要码，在 **Start Route** 弹框里填进去，再点 **Submit**。**没有出门码就不能出发配送。**",
     goStep: "去第 {n} 步",
     morePages: "更多",
     policiesLink: ["规章与安全", "线路分配、出勤、罚款"],

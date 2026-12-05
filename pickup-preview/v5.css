@@ -661,7 +661,7 @@ body.lb-open { overflow: hidden; }
 .pk-ls-route { color: var(--muted); flex: 1 1 100%; }
 .pk-ls-title { font-weight: 800; font-size: 14px; flex: 1; }
 .pk-ls-start { border: 1px dashed #98A2B3; border-radius: 6px; padding: 2px 6px; font-weight: 700; color: var(--text); }
-.pk-ls-tabs { display: grid; grid-template-columns: 1fr 1.15fr .8fr; gap: 4px; margin-top: 6px; font-size: 11.5px; text-align: center; }
+.pk-ls-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 6px; font-size: 11.5px; text-align: center; }
 .pk-ls-tabs span { padding: 6px 2px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); }
 .pk-ls-tabs .is-hit { border: 2px solid var(--danger); color: var(--text); font-weight: 700; background: #FEF2F2; }
 .pk-ls-tabs .is-hit b { color: var(--danger); font-size: 14px; }

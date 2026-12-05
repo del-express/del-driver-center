@@ -53,7 +53,7 @@
     function loadingDiagram() {
       var t = T();
       return diag('<div class="pk-ls"><div class="pk-ls-top"><span class="pk-ls-route">1204-FAY008-batch15221:B</span><span class="pk-ls-title">Loading Scan</span><span class="pk-ls-start">Start Route</span></div>' +
-        '<div class="pk-ls-tabs"><span>Not scanned (8/155)</span><span class="is-hit">Scanned (<b>147</b>/155)</span><span>Mis-sort (0)</span></div>' +
+        '<div class="pk-ls-tabs"><span>Not scanned (8/155)</span><span class="is-hit">Scanned (<b>147</b>/155)</span></div>' +
         '<div class="pk-ls-call">↑ ' + esc(t.s5.callout) + "</div></div>", "is-ls");
     }
     function alertDiagram() {
@@ -70,7 +70,7 @@
     }
     function countExample() {
       var t = T().s5;
-      return '<div class="pk-ex"><h4>' + esc(t.exH) + '</h4><div class="pk-ex-row"><div><span>' + esc(t.exTodo) + '</span><b>147</b></div><div class="pk-op">−</div><div><span>' + esc(t.exCount) + '</span><b>145</b></div><div class="pk-op">=</div><div class="is-miss"><span>' + esc(t.exMiss) + "</span><b>2</b></div></div><p>" + esc(t.exDo) + "</p></div>";
+      return '<div class="pk-ex"><h4>' + esc(t.exH) + '</h4><div class="pk-ex-row"><div><span>' + esc(t.exTodo) + '</span><b>147</b></div><div class="pk-op">−</div><div><span>' + esc(t.exCount) + '</span><b>145</b></div><div class="pk-op">=</div><div class="is-miss"><span>' + esc(t.exMiss) + "</span><b>2</b></div></div><p>" + rich(t.exDo) + "</p></div>";
     }
     function mcard() {
       var cards = ((h.C().home || {}).cards) || [];
@@ -97,13 +97,13 @@
         '<p class="pk-key">' + esc(t.s1.dont) + "</p><p>" + rich(t.s1.screen) + "</p><p>" + esc(t.s1.fixed) + "</p>" + site(r.elig) +
           site(ready) +
           '<a class="btn2" href="policies.html#route">' + esc(t.s1.why) + " →</a>" + slot(t.shotSlot),
-        pending(t.s2.how) + site(r.step("pickup-crowd")) + slot(t.photoSlot),
-        "<p>" + rich(t.s3.screen) + "</p>" + site(r.step("pickup-optimize")) + pending(t.s3.optNote) + site(r.step("pickup-scan-own")) + "<p>" + esc(t.s3.ask) + "</p>" + slot(t.shotSlot),
+        '<p class="pk-key">' + rich(t.s2.how) + "</p>" + site(r.step("pickup-crowd")) + slot(t.photoSlot),
+        "<p>" + rich(t.s3.screen) + "</p>" + site(r.step("pickup-optimize")) + site(r.step("pickup-scan-own")) + "<p>" + esc(t.s3.ask) + "</p>" + slot(t.shotSlot),
         site(r.step("pickup-count")) + h.diagramHtml() + "<p>" + esc(t.s4.then) + "</p>" + slot(t.photoSlot),
-        "<p>" + rich(t.s5.read) + "</p>" + loadingDiagram() + '<p class="pk-key">' + esc(t.s5.rule) + "</p>" + countExample() + site(r.defs) + site(r.sheet) +
-          "<p>" + esc(t.s5.toSheet) + "</p>" + stepLink(6),
-        "<h4>" + esc(t.s6.sheetH) + "</h4><p>" + rich(t.s6.sheetName) + "</p>" + ol(t.s6.rows) + pending(t.s6.missPending) + sheetDiagram() + slot(t.sheetSlot) +
-          "<h4>" + esc(t.s6.codeH) + "</h4>" + ol(t.s6.code) + alertDiagram() + slot(t.shotSlot) + site(r.fine65)
+        "<p>" + rich(t.s5.read) + "</p>" + loadingDiagram() + '<p class="pk-key">' + rich(t.s5.rule) + "</p>" + countExample() + site(r.defs) + site(r.sheet) +
+          "<p>" + rich(t.s5.toSheet) + "</p>" + stepLink(6),
+        "<h4>" + esc(t.s6.sheetH) + "</h4><p>" + rich(t.s6.sheetName) + "</p>" + ol(t.s6.rows) + sheetDiagram() + slot(t.sheetSlot) +
+          "<h4>" + esc(t.s6.codeH) + "</h4>" + ol(t.s6.code) + '<p class="pk-key">' + esc(t.s6.must) + "</p>" + alertDiagram() + slot(t.shotSlot) + site(r.fine65)
       ];
     }
     function acc(id, numHtml, title, short, body) {
@@ -134,11 +134,11 @@
       var probs = [
         ["late", site(r.eight)],
         ["noroute", "<p>" + esc(t.noroute) + "</p>"],
-        ["notfound", pending(t.notfound) + "<p>" + esc(t.notfoundStep) + "</p>" + stepLink(5)],
-        ["missing", site(r.sheet) + stepLink(5)],
+        ["notfound", "<p>" + rich(t.notfound) + "</p><p>" + rich(t.notfoundStep) + "</p>" + stepLink(6)],
+        ["missing", site(r.sheet) + "<p>" + rich(t.s5.toSheet) + "</p>" + stepLink(6)],
         ["wrong", site(r.step("pickup-scan-own")) + missingRules() + '<a class="btn2" href="missing.html">' + esc(mcard().title || t.missingLink[0]) + " →</a>"],
         ["crowded", site(r.step("pickup-crowd"))],
-        ["exitcode", "<p>" + esc(t.exitcode) + "</p>" + pending(t.exitPending) + site(r.fine65) + stepLink(6)]
+        ["exitcode", "<p>" + rich(t.exitcode) + "</p>" + site(r.fine65) + stepLink(6)]
       ];
       html += '<section class="pk-prob" id="problems"><h2 class="pk-h2">' + ic("help") + esc(t.probTitle) + '</h2><p class="hint">' + esc(t.probHint) + '</p><div class="accs">' + probs.map(function (row) {
         return acc("problem-" + row[0], '<span class="pk-qi" aria-hidden="true">!</span>', p[row[0]], "", row[1] + h.contact());
