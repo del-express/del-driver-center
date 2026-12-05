@@ -387,9 +387,23 @@
     form.addEventListener("change", update);
     update();
   }
-  /* ---- Business & PUDO Delivery module (content: pudo-content.js) ---- */
+  /* ---- Business & PUDO Delivery module v2 (content: pudo-content.js) ---- */
+  var PUDO_ICONS = {
+    qr: '<rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>',
+    scan: '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 7v10"/><path d="M12 7v10"/><path d="M17 7v10"/>',
+    hand: '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
+    shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m14.5 9.5-5 5"/><path d="m9.5 9.5 5 5"/>',
+    xc: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+    down: '<path d="m6 9 6 6 6-6"/>',
+    zoom: '<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>',
+    left: '<path d="m15 18-6-6 6-6"/>'
+  };
+  function pi(name, cls) {
+    return '<svg class="ic' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (PUDO_ICONS[name] || PATHS[name] || "") + "</svg>";
+  }
   function P() { var d = window.DEL_PUDO || {}; return d[lang()] || d.en || {}; }
   function pudoHref() { return (window.DEL_PUDO || {}).href || "pudo.html"; }
+  function showPenalty() { return !!(window.DEL_PUDO || {}).SHOW_PENALTY; }
   function pudoEntry(where) {
     var t = P();
     if (!t.entryTitle) return "";
@@ -406,59 +420,153 @@
     if (!t.policyNote) return "";
     return "<p>" + rich(t.policyNote) + "</p>" + pudoEntry("policies");
   }
+  function pudoMode() { return /^#full\b/.test(location.hash) ? "full" : "quick"; }
+  function zoomImg(src, alt, group, idx, extra) {
+    return '<button type="button" class="zoom" data-zoom-group="' + esc(group) + '" data-zoom-idx="' + idx + '" data-src="' + esc(src) + '" data-alt="' + esc(alt) + '" aria-label="' + esc(P().zoom + ": " + alt) + '">' +
+      '<img loading="lazy" src="' + esc(src) + '" alt="' + esc(alt) + '"><span class="zoom-badge">' + pi("zoom") + "</span>" + (extra || "") + "</button>";
+  }
+  function podPhotos() {
+    var t = P();
+    return '<div class="pod3">' + t.pods.map(function (pd, i) {
+      return '<figure class="podx p-ok"><div class="podimg">' + zoomImg("media/" + pd[0] + "?v=2", pd[1], "pod", i, '<span class="badge p-ok">' + (i + 1) + "</span>") + "</div><figcaption>" + esc(pd[1]) + "</figcaption></figure>";
+    }).join("") + "</div>";
+  }
+  function exceptionsHtml() {
+    var t = P();
+    return t.ex.map(function (e) {
+      return '<div class="ex-card"><h3>' + icon("alert") + "<span>" + esc(e.title) + "</span></h3><ol>" + e.lines.map(function (x, i) { return '<li><span class="exn">' + (i + 1) + "</span><span>" + rich(x) + "</span></li>"; }).join("") + "</ol></div>";
+    }).join("") + '<a class="btn2 wide" href="returns.html">' + esc(t.returnsCta) + " →</a>";
+  }
+  function actionButtons() {
+    var t = P();
+    return '<button type="button" class="act act-danger" data-open="pudo-ex-panel" aria-expanded="false" aria-controls="pudo-ex-panel"><span>' + esc(t.exBtn) + '</span><span class="act-arrow">→</span></button>' +
+      '<button type="button" class="act act-plain" data-open="pudo-pod-panel" aria-expanded="false" aria-controls="pudo-pod-panel">' + pi("camera") + "<span>" + esc(t.podBtn) + '</span><span class="act-arrow">→</span></button>';
+  }
+  function panels() {
+    var t = P();
+    return '<section class="panel panel-ex" id="pudo-ex-panel" hidden tabindex="-1"><div class="panel-head"><h2>' + icon("alert") + "<span>" + esc(t.exTitle) + '</span></h2><button type="button" class="panel-x" data-close="pudo-ex-panel" aria-label="' + esc(t.close) + '">' + pi("x") + "</button></div>" + exceptionsHtml() + "</section>" +
+      '<section class="panel" id="pudo-pod-panel" hidden tabindex="-1"><div class="panel-head"><h2>' + pi("camera") + "<span>" + esc(t.podTitle) + '</span></h2><button type="button" class="panel-x" data-close="pudo-pod-panel" aria-label="' + esc(t.close) + '">' + pi("x") + '</button></div><p class="muted">' + esc(t.podSub) + " " + esc(t.tapZoom) + "</p>" + podPhotos() + "</section>";
+  }
+  function quickHtml() {
+    var t = P();
+    return '<section id="pudo-quick"><h2 class="qg-h">' + esc(t.mustTitle) + "</h2>" +
+      t.must.map(function (m) {
+        return '<div class="must"><span class="must-ic">' + pi(m[0]) + '</span><div><span class="must-k">' + esc(m[1]) + "</span><b>" + esc(m[2]) + "</b><span class=\"must-s\">" + esc(m[3]) + "</span></div></div>";
+      }).join("") +
+      '<div class="stopbox" role="note"><div class="stop-h">' + pi("shield") + "<b>" + esc(t.stopTitle) + "</b></div><ul>" +
+      t.stops.map(function (s) { return "<li>" + pi("xc") + "<span>" + esc(s) + "</span></li>"; }).join("") + "</ul></div>" +
+      actionButtons() +
+      '<a class="act act-solid" href="#full" data-mode="full" data-jump="pudo-video">' + icon("play") + "<span>" + esc(t.fullBtn) + '</span><span class="act-arrow">→</span></a></section>';
+  }
   function pudoVideo(vl) {
     var d = window.DEL_PUDO.media, t = P();
     return '<button type="button" class="vid-poster" id="pudo-play" data-vlang="' + vl + '" aria-label="' + esc(t.play) + '">' +
       '<img src="' + esc(d.posters[vl]) + '" alt="" width="544" height="960">' +
       '<span class="vid-play"><span class="vid-circle">' + icon("play") + '</span><span class="vid-label">' + esc(t.play) + " · " + esc(d.duration) + " · " + esc(d.sizeMb[vl]) + " MB</span></span></button>";
   }
-  function pudoPage() {
+  function fullHtml() {
     var t = P(), l = lang();
-    var html = '<h1 class="v4-title">' + esc(t.title) + '</h1><p class="v4-lede">' + esc(t.lede) + "</p>";
-    html += '<section class="pudo-warn" role="note" aria-label="' + esc(t.warnTitle) + '"><div class="pw-head">' + icon("alert") + "<b>" + esc(t.warnTitle) + "</b></div><ul>" +
-      t.warns.map(function (w) { return "<li>" + markX() + "<span>" + esc(w) + "</span></li>"; }).join("") +
-      '<li class="pw-fine">' + markX() + "<span>" + esc(t.fine) + "</span></li></ul>" +
-      '<p class="pw-note">' + esc(t.fineNote) + "</p></section>";
-    html += '<h2 class="sec-h">' + esc(t.whichTitle) + '</h2><div class="which">' +
-      '<div class="which-card is-pudo"><span class="which-tag">' + esc(t.pudoCard.tag) + "</span><h3>" + esc(t.pudoCard.title) + "</h3><ul>" + t.pudoCard.lines.map(function (x) { return "<li>" + rich(x) + "</li>"; }).join("") + "</ul></div>" +
-      '<div class="which-card"><span class="which-tag">' + esc(t.bizCard.tag) + "</span><h3>" + esc(t.bizCard.title) + "</h3><ul>" + t.bizCard.lines.map(function (x) { return "<li>" + rich(x) + "</li>"; }).join("") + '</ul><a class="btn2" href="pod.html">' + esc(t.bizCard.cta) + " →</a></div></div>";
-    html += '<section class="card" id="pudo-video"><h2>' + esc(t.videoTitle) + '</h2><div class="seg" role="group" aria-label="' + esc(t.videoLangLabel) + '">' +
+    var html = '<section id="pudo-full">';
+    html += '<div id="pudo-video"><button type="button" class="vcard" id="pudo-vcard" aria-expanded="false" aria-controls="pudo-vpanel"><span class="vcard-ic">' + icon("play") + '</span><span class="grow"><b>' + esc(t.videoCard) + "</b><span>" + esc(t.videoMeta) + '</span></span><span class="act-arrow">→</span></button>' +
+      '<div class="card vpanel" id="pudo-vpanel" hidden><div class="seg" role="group" aria-label="' + esc(t.videoLangLabel) + '">' +
       [["en", "English"], ["es", "Español"], ["zh", "中文"]].map(function (v) {
         return '<button type="button" data-vl="' + v[0] + '" aria-pressed="' + (v[0] === l) + '">' + v[1] + "</button>";
-      }).join("") + '</div><div class="vid-box" id="pudo-vbox">' + pudoVideo(l) + '</div><p class="muted">' + esc(t.videoNote) + "</p></section>";
-    html += '<h2 class="sec-h">' + esc(t.stepsTitle) + '</h2><p class="hint">' + esc(t.stepsHint) + "</p>";
+      }).join("") + '</div><div class="vid-box" id="pudo-vbox">' + pudoVideo(l) + '</div><p class="muted">' + esc(t.videoNote) + "</p></div></div>";
+    html += '<h2 class="sec-h">' + esc(t.stepsTitle) + '</h2><p class="hint">' + esc(t.tapZoom) + "</p>";
     html += '<div class="accs">' + t.steps.map(function (st, i) {
-      var many = st.img.length > 1;
-      return '<div class="acc"><button type="button" class="acc-btn" id="pudo-step-' + (i + 1) + '-btn" aria-expanded="false" aria-controls="pudo-step-' + (i + 1) + '"><span class="num">' + (i + 1) + '</span><span class="grow">' + esc(st.title) + '</span><span class="acc-ic" aria-hidden="true">' + icon("plus") + "</span></button>" +
+      var n = st.img.length, group = "step" + (i + 1);
+      var shots = st.img.map(function (im, k) {
+        return '<figure class="pshot">' + zoomImg("media/" + im[0] + "?v=2", im[1], group, k) + "<figcaption>" + esc(im[1]) + "</figcaption></figure>";
+      }).join("");
+      var strip = n > 1 ? '<div class="strip-wrap"><div class="shots is-strip" data-strip="' + group + '">' + shots + '</div><div class="strip-foot"><span class="strip-count" data-count="' + group + '">1 / ' + n + '</span><span class="strip-hint">' + esc(t.swipe) + " →</span></div></div>" : '<div class="shots">' + shots + "</div>";
+      return '<div class="acc"><button type="button" class="acc-btn" id="pudo-step-' + (i + 1) + '-btn" aria-expanded="false" aria-controls="pudo-step-' + (i + 1) + '"><span class="num sq">' + (i + 1) + '</span><span class="grow">' + esc(st.title) + '</span><span class="acc-ic" aria-hidden="true">' + pi("down") + "</span></button>" +
         '<div class="acc-panel" id="pudo-step-' + (i + 1) + '" role="region" aria-labelledby="pudo-step-' + (i + 1) + '-btn" hidden>' + st.text.map(function (x) { return "<p>" + rich(x) + "</p>"; }).join("") +
-        '<div class="shots' + (many ? " is-strip" : "") + '">' + st.img.map(function (im) {
-          return '<figure class="pshot"><img loading="lazy" src="media/' + esc(im[0]) + '?v=2" alt="' + esc(im[1]) + '"><figcaption>' + esc(im[1]) + "</figcaption></figure>";
-        }).join("") + '</div><p class="legend">' + esc(t.legend) + "</p></div></div>";
+        strip + '<p class="legend">' + esc(t.legend) + "</p></div></div>";
     }).join("") + "</div>";
-    html += '<section class="card" id="pudo-pod"><h2>' + esc(t.podTitle) + '</h2><div class="pod3">' + t.pods.map(function (pd, i) {
-      return '<figure class="podx p-ok"><div class="podimg"><img loading="lazy" src="media/' + esc(pd[0]) + '?v=2" alt="' + esc(pd[1]) + '"><span class="badge p-ok">' + (i + 1) + "</span></div><figcaption>" + esc(pd[1]) + "</figcaption></figure>";
-    }).join("") + "</div></section>";
     html += '<section class="card" id="pudo-cw"><h2>' + esc(t.cwTitle) + '</h2><div class="cw">' +
-      '<figure class="podx p-ok"><div class="podimg"><img loading="lazy" src="media/' + esc(t.right.img) + '?v=2" alt=""><span class="badge p-ok">✓</span></div><figcaption><b class="tag p-ok">' + esc(t.right.tag) + "</b>" + esc(t.right.text) + "</figcaption></figure>" +
-      '<figure class="podx p-bad"><div class="podimg"><img loading="lazy" src="media/' + esc(t.wrong.img) + '?v=2" alt=""><span class="badge p-bad">✕</span></div><figcaption><b class="tag p-bad">' + esc(t.wrong.tag) + "</b>" + esc(t.wrong.text) + "</figcaption></figure></div>" +
-      '<div class="callout danger" style="margin:10px 0 0">' + markX() + " <strong>" + esc(t.fine) + "</strong><br>" + esc(t.fineNote) + "</div></section>";
-    html += '<section id="pudo-ex"><h2 class="sec-h">' + esc(t.exTitle) + "</h2>" + t.ex.map(function (e) {
-      return '<div class="ex-card"><h3>' + icon("alert") + "<span>" + esc(e.title) + "</span></h3><ol>" + e.lines.map(function (x, i) { return '<li><span class="exn">' + (i + 1) + "</span><span>" + rich(x) + "</span></li>"; }).join("") + "</ol></div>";
-    }).join("") + '<a class="btn2 wide" href="returns.html">' + esc(t.returnsCta) + " →</a></section>";
-    html += '<section class="card" id="pudo-sum"><h2>' + esc(t.sumTitle) + '</h2><ol class="sum">' + t.sum.map(function (s, i) {
-      return '<li><span class="num">' + (i + 1) + "</span><span><b>" + esc(s[0]) + "</b><br><span class=\"muted\">" + esc(s[1]) + "</span></span></li>";
-    }).join("") + "</ol></section>";
+      '<figure class="podx p-ok"><div class="podimg">' + zoomImg("media/" + t.right.img + "?v=2", t.right.text, "cw", 0, '<span class="badge p-ok">✓</span>') + '</div><figcaption><b class="tag p-ok">' + esc(t.right.tag) + "</b>" + esc(t.right.text) + "</figcaption></figure>" +
+      '<figure class="podx p-bad"><div class="podimg">' + zoomImg("media/" + t.wrong.img + "?v=2", t.wrong.text, "cw", 1, '<span class="badge p-bad">✕</span>') + '</div><figcaption><b class="tag p-bad">' + esc(t.wrong.tag) + "</b>" + esc(t.wrong.text) + "</figcaption></figure></div>" +
+      (showPenalty() ? '<div class="penalty" id="pudo-penalty"><span class="pen-tag">' + esc(t.penaltyTag) + "</span><b>" + esc(t.fine) + "</b><span>" + esc(t.fineNote) + "</span></div>" : "") + "</section>";
+    html += actionButtons() + "</section>";
+    return html;
+  }
+  function pudoPage() {
+    var t = P(), mode = pudoMode();
+    var html = '<h1 class="v4-title">' + esc(t.title) + '</h1><p class="v4-lede">' + esc(t.subtitle) + "</p>";
+    html += '<section class="check"><div class="check-row"><span class="entry-ic">' + icon("store") + '</span><div><b>' + esc(t.checkQ) + "</b><span>" + esc(t.checkSub) + '</span></div></div><a class="btn2 wide" href="pod.html">' + esc(t.noPudo) + " →</a></section>";
+    html += '<div class="modes" role="tablist" aria-label="' + esc(t.modeLabel) + '">' +
+      '<a role="tab" href="#quick" data-mode="quick" aria-selected="' + (mode === "quick") + '">' + esc(t.modeQuick) + "</a>" +
+      '<a role="tab" href="#full" data-mode="full" aria-selected="' + (mode === "full") + '">' + esc(t.modeFull) + "</a></div>";
+    html += mode === "full" ? fullHtml() : quickHtml();
+    html += panels();
     html += contact() + '<p class="muted src">' + esc(t.source) + "</p>";
+    html += '<div class="lb" id="pudo-lb" hidden role="dialog" aria-modal="true"><div class="lb-top"><span class="lb-count" id="pudo-lb-count"></span><button type="button" class="lb-btn" id="pudo-lb-close" aria-label="' + esc(t.close) + '">' + pi("x") + "<span>" + esc(t.close) + '</span></button></div>' +
+      '<div class="lb-stage"><img id="pudo-lb-img" alt=""></div><p class="lb-cap" id="pudo-lb-cap"></p>' +
+      '<div class="lb-nav"><button type="button" class="lb-btn" id="pudo-lb-prev">' + pi("left") + "<span>" + esc(t.prev) + '</span></button><button type="button" class="lb-btn" id="pudo-lb-next"><span>' + esc(t.next) + "</span>" + icon("chev") + "</button></div></div>";
     return html;
   }
   function bindPudo() {
-    document.querySelectorAll(".acc-btn").forEach(function (b) {
+    var root = document.getElementById("app");
+    function setMode(mode, jump) {
+      var u = new URL(location.href);
+      u.hash = mode === "full" ? "full" : "quick";
+      history.replaceState(null, "", u);
+      draw();
+      var target = jump && document.getElementById(jump);
+      if (target) {
+        if (jump === "pudo-video") { var vc = document.getElementById("pudo-vcard"); if (vc) vc.click(); }
+        target.scrollIntoView({ block: "start" }); window.scrollBy(0, -72);
+      } else {
+        var m = document.querySelector(".modes"); if (m) { m.scrollIntoView({ block: "start" }); window.scrollBy(0, -72); }
+      }
+    }
+    root.querySelectorAll("[data-mode]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        setMode(a.getAttribute("data-mode"), a.getAttribute("data-jump"));
+      });
+    });
+    function openPanel(id) {
+      var p = document.getElementById(id);
+      if (!p) return;
+      p.hidden = false;
+      root.querySelectorAll('[data-open="' + id + '"]').forEach(function (b) { b.setAttribute("aria-expanded", "true"); });
+      p.scrollIntoView({ block: "start" }); window.scrollBy(0, -72);
+      try { p.focus({ preventScroll: true }); } catch (e) {}
+    }
+    function closePanel(id) {
+      var p = document.getElementById(id);
+      if (!p) return;
+      p.hidden = true;
+      var btn = root.querySelector('[data-open="' + id + '"]');
+      root.querySelectorAll('[data-open="' + id + '"]').forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+      if (btn) { btn.scrollIntoView({ block: "center" }); try { btn.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    root.querySelectorAll("[data-open]").forEach(function (b) { b.addEventListener("click", function () { openPanel(b.getAttribute("data-open")); }); });
+    root.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", function () { closePanel(b.getAttribute("data-close")); }); });
+    root.querySelectorAll(".acc-btn").forEach(function (b) {
       b.addEventListener("click", function () {
         var open = b.getAttribute("aria-expanded") === "true";
         b.setAttribute("aria-expanded", String(!open));
         var panel = document.getElementById(b.getAttribute("aria-controls"));
         if (panel) panel.hidden = open;
       });
+    });
+    root.querySelectorAll("[data-strip]").forEach(function (s) {
+      var g = s.getAttribute("data-strip"), c = root.querySelector('[data-count="' + g + '"]'), n = s.children.length;
+      s.addEventListener("scroll", function () {
+        var w = s.children[0] ? s.children[0].getBoundingClientRect().width + 10 : 1;
+        var i = Math.min(n - 1, Math.round(s.scrollLeft / w));
+        if (s.scrollLeft + s.clientWidth >= s.scrollWidth - 4) i = n - 1;
+        if (c) c.textContent = (i + 1) + " / " + n;
+      }, { passive: true });
+    });
+    var vcard = document.getElementById("pudo-vcard");
+    if (vcard) vcard.addEventListener("click", function () {
+      var p = document.getElementById("pudo-vpanel");
+      var open = vcard.getAttribute("aria-expanded") === "true";
+      vcard.setAttribute("aria-expanded", String(!open));
+      if (p) p.hidden = open;
     });
     function wirePlay() {
       var btn = document.getElementById("pudo-play");
@@ -474,16 +582,64 @@
       });
     }
     wirePlay();
-    document.querySelectorAll("[data-vl]").forEach(function (b) {
+    root.querySelectorAll("[data-vl]").forEach(function (b) {
       b.addEventListener("click", function () {
         var vl = b.getAttribute("data-vl");
-        document.querySelectorAll("[data-vl]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        root.querySelectorAll("[data-vl]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
         var box = document.getElementById("pudo-vbox");
         var old = box.querySelector("video"); if (old) { try { old.pause(); old.removeAttribute("src"); old.load(); } catch (e) {} }
         box.innerHTML = pudoVideo(vl);
         wirePlay();
       });
     });
+    // Lightbox
+    var lb = document.getElementById("pudo-lb"), lbImg = document.getElementById("pudo-lb-img"), lbCap = document.getElementById("pudo-lb-cap"), lbCount = document.getElementById("pudo-lb-count");
+    var cur = { list: [], i: 0, opener: null };
+    function show(i) {
+      var n = cur.list.length; if (!n) return;
+      cur.i = (i + n) % n;
+      var b = cur.list[cur.i];
+      lbImg.src = b.getAttribute("data-src"); lbImg.alt = b.getAttribute("data-alt");
+      lbCap.textContent = b.getAttribute("data-alt");
+      lbCount.textContent = (cur.i + 1) + " / " + n;
+      var multi = n > 1;
+      document.getElementById("pudo-lb-prev").hidden = !multi;
+      document.getElementById("pudo-lb-next").hidden = !multi;
+    }
+    function openLb(btn) {
+      var g = btn.getAttribute("data-zoom-group");
+      cur.list = Array.prototype.slice.call(root.querySelectorAll('.zoom[data-zoom-group="' + g + '"]'));
+      cur.opener = btn;
+      lb.hidden = false; document.body.classList.add("lb-open");
+      show(cur.list.indexOf(btn));
+      document.getElementById("pudo-lb-close").focus();
+    }
+    function closeLb() {
+      lb.hidden = true; document.body.classList.remove("lb-open"); lbImg.removeAttribute("src");
+      if (cur.opener) try { cur.opener.focus({ preventScroll: true }); } catch (e) {}
+    }
+    root.querySelectorAll(".zoom").forEach(function (b) { b.addEventListener("click", function () { openLb(b); }); });
+    document.getElementById("pudo-lb-close").addEventListener("click", closeLb);
+    document.getElementById("pudo-lb-prev").addEventListener("click", function () { show(cur.i - 1); });
+    document.getElementById("pudo-lb-next").addEventListener("click", function () { show(cur.i + 1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("lb-stage")) closeLb(); });
+    var sx = null;
+    lb.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 50 && cur.list.length > 1) show(cur.i + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    if (!window.__pudoKeys) {
+      window.__pudoKeys = true;
+      document.addEventListener("keydown", function (e) {
+        var box = document.getElementById("pudo-lb");
+        if (!box || box.hidden) return;
+        if (e.key === "Escape") document.getElementById("pudo-lb-close").click();
+        if (e.key === "ArrowLeft") document.getElementById("pudo-lb-prev").click();
+        if (e.key === "ArrowRight") document.getElementById("pudo-lb-next").click();
+      });
+      window.addEventListener("hashchange", function () { if (pageId() === "pudo") draw(); });
+    }
   }
 
   function page() {
