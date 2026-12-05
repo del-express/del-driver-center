@@ -4,9 +4,9 @@
    SpeedX PUDO training video (EN / ES / ZH). Nothing here is a new rule.
    App button and screen names stay in English in every language. */
 
-/* $50 penalty switch. The $50 line appears once, in Full Training only,
-   tagged "policy to be confirmed". Set to false to hide it everywhere on the
-   PUDO page (for example if DEL decides not to publish it at launch). */
+/* $50 penalty switch. Caker confirmed the $50 fine. It appears once, in Full
+   Training only, under the correct vs wrong examples. Set to false to hide it
+   everywhere on the PUDO page. */
 var SHOW_PENALTY = true;
 
 window.DEL_PUDO = {
@@ -38,7 +38,7 @@ window.DEL_PUDO = {
     "faqA": "Every PUDO stop: 1 Scan the store (their QR, today's date). 2 Scan the parcels (Delivery Scan, as usual). 3 Hand it over (to a person, inside the store).",
     "policyNote": "PUDO stores have their own steps from the SpeedX training video: store QR scan, hand-over inside the store, closed store = Undeliverable.",
     "fine": "Leaving a PUDO package outside the store: $50 penalty",
-    "fineNote": "As shown in the SpeedX training video. Official DEL penalty policy to be confirmed.",
+    "fineNote": "As shown in the SpeedX training video.",
     "videoTitle": "Training video",
     "stepsTitle": "Six steps",
     "legend": "Red ring = where to tap.",
@@ -230,8 +230,7 @@ window.DEL_PUDO = {
     "swipe": "Swipe for more",
     "prev": "Previous",
     "next": "Next",
-    "zoom": "Enlarge picture",
-    "penaltyTag": "Policy to be confirmed"
+    "zoom": "Enlarge picture"
   },
   "es": {
     "sectionTitle": "Instrucciones de entregas especiales",
@@ -242,7 +241,7 @@ window.DEL_PUDO = {
     "faqA": "Cada parada PUDO: 1 Escanea la tienda (su QR, con la fecha de hoy). 2 Escanea los paquetes (Delivery Scan, como siempre). 3 Entrégalo (a una persona, dentro de la tienda).",
     "policyNote": "Las tiendas PUDO tienen sus propios pasos del video de capacitación de SpeedX: escaneo QR de la tienda, entrega dentro de la tienda, tienda cerrada = Undeliverable.",
     "fine": "Dejar un paquete PUDO fuera de la tienda: multa de $50",
-    "fineNote": "Según el video de capacitación de SpeedX. La política oficial de multas de DEL está por confirmar.",
+    "fineNote": "Según el video de capacitación de SpeedX.",
     "videoTitle": "Video de capacitación",
     "stepsTitle": "Seis pasos",
     "legend": "Círculo rojo = dónde tocar.",
@@ -434,8 +433,7 @@ window.DEL_PUDO = {
     "swipe": "Desliza para ver más",
     "prev": "Anterior",
     "next": "Siguiente",
-    "zoom": "Ampliar imagen",
-    "penaltyTag": "Política por confirmar"
+    "zoom": "Ampliar imagen"
   },
   "zh": {
     "sectionTitle": "特殊派送说明",
@@ -446,7 +444,7 @@ window.DEL_PUDO = {
     "faqA": "每一个 PUDO 站点：1 扫门店码（门店二维码，当天日期）。2 扫包裹（在 Delivery Scan 照常扫描）。3 交到人手上（交给店内的工作人员）。",
     "policyNote": "PUDO 门店有 SpeedX 培训视频里的专门步骤：先扫门店二维码、在店内交给店员、门店关门就标记 Undeliverable。",
     "fine": "把 PUDO 包裹留在店外：罚款 50 美元",
-    "fineNote": "按 SpeedX 培训视频的内容展示，DEL 正式处罚政策待确认。",
+    "fineNote": "按 SpeedX 培训视频的内容展示。",
     "videoTitle": "培训视频",
     "stepsTitle": "六个步骤",
     "legend": "红圈 = 要点的位置。",
@@ -638,8 +636,7 @@ window.DEL_PUDO = {
     "swipe": "左右滑动查看更多",
     "prev": "上一张",
     "next": "下一张",
-    "zoom": "放大图片",
-    "penaltyTag": "政策待确认"
+    "zoom": "放大图片"
   }
 };
 window.DEL_PUDO.SHOW_PENALTY = SHOW_PENALTY;

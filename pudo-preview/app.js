@@ -486,7 +486,7 @@
     html += '<section class="card" id="pudo-cw"><h2>' + esc(t.cwTitle) + '</h2><div class="cw">' +
       '<figure class="podx p-ok"><div class="podimg">' + zoomImg("media/" + t.right.img + "?v=2", t.right.text, "cw", 0, '<span class="badge p-ok">✓</span>') + '</div><figcaption><b class="tag p-ok">' + esc(t.right.tag) + "</b>" + esc(t.right.text) + "</figcaption></figure>" +
       '<figure class="podx p-bad"><div class="podimg">' + zoomImg("media/" + t.wrong.img + "?v=2", t.wrong.text, "cw", 1, '<span class="badge p-bad">✕</span>') + '</div><figcaption><b class="tag p-bad">' + esc(t.wrong.tag) + "</b>" + esc(t.wrong.text) + "</figcaption></figure></div>" +
-      (showPenalty() ? '<div class="penalty" id="pudo-penalty"><span class="pen-tag">' + esc(t.penaltyTag) + "</span><b>" + esc(t.fine) + "</b><span>" + esc(t.fineNote) + "</span></div>" : "") + "</section>";
+      (showPenalty() ? '<div class="penalty" id="pudo-penalty"><b>' + esc(t.fine) + "</b><span>" + esc(t.fineNote) + "</span></div>" : "") + "</section>";
     html += actionButtons() + "</section>";
     return html;
   }
