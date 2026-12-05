@@ -93,7 +93,7 @@ if (/\+1[\s.-]*\d{3}/.test(blob) || /\b\d{3}[-.\s]\d{3}[-.\s]\d{4}\b/.test(blob)
 }
 
 const pages = [
-  "index.html", "pickup.html", "returns.html", "pod.html", "missing.html",
+  "index.html", "schedule.html", "pickup.html", "returns.html", "pod.html", "missing.html",
   "unable-to-finish.html", "payment.html", "support.html", "signoff.html",
   "onboarding.html",
 ];

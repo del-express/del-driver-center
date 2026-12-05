@@ -120,6 +120,11 @@
       fg: "#ffffff",
       svg: '<svg ' + svgAttr + '><rect x="4" y="5.2" width="16" height="14.6" rx="2"/><path d="M4 9.6h16M8 3.6v3.2M16 3.6v3.2"/></svg>'
     },
+    schedule: {
+      bg: "#1AA3FF",
+      fg: "#0D111C",
+      svg: '<svg ' + svgAttr + '><rect x="4" y="5.2" width="16" height="14.6" rx="2"/><path d="M4 9.6h16M8 3.6v3.2M16 3.6v3.2M8 13h3.2M8 16h6"/></svg>'
+    },
     support: {
       bg: "#0D111C",
       fg: "#1AA3FF",
@@ -444,7 +449,7 @@
   }
 
   function pager() {
-    var flow = ["pickup", "signoff", "pod", "unable-to-finish", "returns", "missing", "payment", "support"];
+    var flow = ["schedule", "pickup", "signoff", "pod", "unable-to-finish", "returns", "missing", "payment", "support"];
     var pageId = document.body.getAttribute("data-page") || "";
     var index = flow.indexOf(pageId);
     var label = esc(C().pagerLabel);

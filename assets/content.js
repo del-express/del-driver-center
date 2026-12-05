@@ -39,6 +39,7 @@ window.DEL_CONTENT = {
       support: "Contact Driver Support",
       cards: [
         { href: "onboarding.html", icon: "start", prominent: true, bank: true, title: "New driver? Start here", sub: "Your first day, in order" },
+        { href: "schedule.html", icon: "schedule", title: "Schedule Your Pickup", sub: "Next week's delivery form" },
         { href: "pickup.html", icon: "pickup", title: "Package Pickup", sub: "How to pick up packages" },
         { href: "signoff.html", icon: "signoff", title: "Sign-off", sub: "Sign and get the exit code" },
         { href: "pod.html", icon: "pod", title: "Delivery & POD", sub: "Three photos at every stop" },
@@ -50,6 +51,24 @@ window.DEL_CONTENT = {
       ]
     },
     pages: {
+      schedule: {
+        title: "Schedule Your Pickup",
+        lede: "Next week's delivery form",
+        blocks: [
+          {
+            type: "ol",
+            tone: "info",
+            items: [
+              "Every week, mid-week, we send next week's delivery schedule form. If you don't receive it, contact WhatsApp Support.",
+              "Fill it in based on the days you can actually work.",
+              "The system assigns routes and package volume based on your attendance and delivery success rate.",
+              "Drivers who work weekends get first choice of the best routes. The more reliable your attendance, the higher your priority.",
+              "If you reject a route without a special reason and without telling us in advance, you may lose your delivery privileges."
+            ]
+          },
+          { type: "contact" }
+        ]
+      },
       pickup: {
         title: "Package Pickup",
         lede: "How to pick up packages",
@@ -502,6 +521,7 @@ window.DEL_CONTENT = {
       support: "Soporte para conductores (Driver Support)",
       cards: [
         { href: "onboarding.html", icon: "start", prominent: true, bank: true, title: "¿Conductor nuevo? Empiece aquí", sub: "Su primer día, en orden" },
+        { href: "schedule.html", icon: "schedule", title: "Programe su recolección", sub: "Formulario de la próxima semana" },
         { href: "pickup.html", icon: "pickup", title: "Recoger paquetes", sub: "Cómo recoger los paquetes" },
         { href: "signoff.html", icon: "signoff", title: "Firma", sub: "Firme y reciba el código de salida" },
         { href: "pod.html", icon: "pod", title: "Entrega y POD", sub: "Tres fotos en cada parada" },
@@ -513,6 +533,24 @@ window.DEL_CONTENT = {
       ]
     },
     pages: {
+      schedule: {
+        title: "Programe su recolección",
+        lede: "Formulario de la próxima semana",
+        blocks: [
+          {
+            type: "ol",
+            tone: "info",
+            items: [
+              "Cada semana, a mitad de semana, enviamos el formulario de horario de entregas de la próxima semana. Si no lo recibe, contacte al Soporte de WhatsApp.",
+              "Llénelo según los días que realmente puede trabajar.",
+              "El sistema asigna las rutas y la cantidad de paquetes según su asistencia y su tasa de entregas exitosas.",
+              "Los conductores que trabajan los fines de semana tienen prioridad para elegir las mejores rutas. Cuanto más constante sea su asistencia, mayor será su prioridad.",
+              "Si rechaza una ruta sin un motivo especial y sin avisarnos con anticipación, podría perder su derecho a repartir."
+            ]
+          },
+          { type: "contact" }
+        ]
+      },
       pickup: {
         title: "Recoger paquetes",
         lede: "Cómo recoger los paquetes",
@@ -965,6 +1003,7 @@ zh: {
       support: "联系司机支持",
       cards: [
         { href: "onboarding.html", icon: "start", prominent: true, bank: true, title: "新司机？从这里开始", sub: "第一天按这个顺序做" },
+        { href: "schedule.html", icon: "schedule", title: "预约取货", sub: "下周的送货统计表" },
         { href: "pickup.html", icon: "pickup", title: "取货", sub: "怎么取包裹" },
         { href: "signoff.html", icon: "signoff", title: "签字", sub: "签字并领取出门码" },
         { href: "pod.html", icon: "pod", title: "派送和 POD", sub: "每个投递点拍三张照片" },
@@ -976,6 +1015,24 @@ zh: {
       ]
     },
     pages: {
+      schedule: {
+        title: "预约取货",
+        lede: "下周的送货统计表",
+        blocks: [
+          {
+            type: "ol",
+            tone: "info",
+            items: [
+              "每周周中，我们会发送下周的送货统计表。如果没有收到，请联系 WhatsApp 客服。",
+              "请按自己的实际情况填写能出勤的日子。",
+              "路线和货量由系统根据你的出勤和妥投率安排。",
+              "周末出勤的司机优先选最好的路线，出勤越稳定，优先级越高。",
+              "拒绝线路的司机，如果没有特殊理由、也没有提前通知，可能失去配送资格。"
+            ]
+          },
+          { type: "contact" }
+        ]
+      },
       pickup: {
         title: "取货",
         lede: "怎么取包裹",
