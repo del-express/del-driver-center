@@ -69,6 +69,36 @@
     return String(value == null ? "" : value).trim();
   }
 
+  var V3_PAGES = {
+    "index.html": 1, "pickup.html": 1, "pod.html": 1, "returns.html": 1, "finish.html": 1,
+    "schedule.html": 1, "payment.html": 1, "support.html": 1, "onboarding.html": 1,
+    "unable-to-finish.html": 1, "missing.html": 1, "policies.html": 1, "faq.html": 1, "exception.html": 1
+  };
+
+  function assetSrc(path) {
+    return trim(path);
+  }
+
+  function localHref(href) {
+    return trim(href);
+  }
+
+  function weeklyName() {
+    return { en: "Weekly Schedule", es: "Horario semanal", zh: "每周排班" }[lang] || "Weekly Schedule";
+  }
+
+  function displayTitle(href, title) {
+    var file = trim(href).split("#")[0].split("?")[0];
+    if (file === "schedule.html") return weeklyName();
+    var map = {
+      en: { "Schedule Your Pickup": "Weekly Schedule" },
+      es: { "Programe su recolección": "Horario semanal" },
+      zh: { "预约取货": "每周排班" }
+    };
+    var table = map[lang] || {};
+    return table[title] || title;
+  }
+
   function stepCfg(id) {
     var steps = cfg().steps || {};
     return steps[id] || {};
@@ -163,7 +193,7 @@
   function mediaHtml(id, label, mark, badge) {
     var path = photoPath(id);
     if (!path) return "";
-    var img = '<img class="step-photo" src="' + esc(path) + '" alt="' + esc(label || "") + '">';
+    var img = '<img class="step-photo" src="' + esc(assetSrc(path)) + '" alt="' + esc(label || "") + '">';
     if (!mark && !badge) return img;
     var overlay = "";
     if (badge) overlay += '<span class="photo-badge">' + esc(badge) + "</span>";
@@ -261,7 +291,7 @@
     var items = (block.items || []).map(function (item) {
       return '<figure class="bad-shot">' +
         '<div class="bad-frame">' +
-        '<img src="' + esc(item.src) + '" alt="' + esc(item.text) + '" loading="lazy">' +
+        '<img src="' + esc(assetSrc(item.src)) + '" alt="' + esc(item.text) + '" loading="lazy">' +
         '<span class="mark mark-bad" aria-hidden="true">✕</span></div>' +
         "<figcaption>" + esc(item.text) + "</figcaption></figure>";
     }).join("");
@@ -302,8 +332,8 @@
 
   function renderLinks(block) {
     var cards = (block.items || []).map(function (item) {
-      return '<a class="home-card" href="' + esc(item.href) + '">' +
-        '<span class="home-card-text"><span class="home-card-title">' + esc(item.title) + "</span>" +
+      return '<a class="home-card" href="' + esc(localHref(item.href)) + '">' +
+        '<span class="home-card-text"><span class="home-card-title">' + esc(displayTitle(item.href, item.title)) + "</span>" +
         (item.sub ? '<span class="home-card-sub">' + esc(item.sub) + "</span>" : "") +
         "</span>" + chevron() + "</a>";
     }).join("");
@@ -474,32 +504,75 @@
 
   function tileHtml(card) {
     if (!card) return "";
-    return '<a class="quick-tile" href="' + esc(card.href) + '">' +
+    return '<a class="quick-tile" href="' + esc(localHref(card.href)) + '">' +
       iconWrap(card.icon) +
-      '<span class="quick-title">' + esc(card.title) + "</span>" +
+      '<span class="quick-title">' + esc(displayTitle(card.href, card.title)) + "</span>" +
       '<span class="quick-sub">' + esc(card.sub) + "</span></a>";
   }
 
   function listRow(card) {
     if (!card) return "";
     var waCard = card.icon === "support" ? " home-card-wa" : "";
-    return '<a class="home-card' + waCard + '" href="' + esc(card.href) + '">' +
+    return '<a class="home-card' + waCard + '" href="' + esc(localHref(card.href)) + '">' +
       iconWrap(card.icon) +
-      '<span class="home-card-text"><span class="home-card-title">' + esc(card.title) + "</span>" +
+      '<span class="home-card-text"><span class="home-card-title">' + esc(displayTitle(card.href, card.title)) + "</span>" +
       '<span class="home-card-sub">' + esc(card.sub) + "</span></span>" +
       chevron() + "</a>";
   }
 
+  function extraRow(href, title, sub) {
+    return '<a class="home-card" href="' + esc(localHref(href)) + '">' +
+      '<span class="home-card-text"><span class="home-card-title">' + esc(title) + "</span>" +
+      (sub ? '<span class="home-card-sub">' + esc(sub) + "</span>" : "") +
+      "</span>" + chevron() + "</a>";
+  }
+
+  function extraNav() {
+    var copy = {
+      en: [
+        ["policies.html", "Policies & Safety", "Rules already on this site"],
+        ["faq.html", "FAQ", "Answers from the current pages"],
+        ["exception.html", "Exception report", "Opens a WhatsApp message"]
+      ],
+      es: [
+        ["policies.html", "Políticas y seguridad", "Reglas que ya están en el sitio"],
+        ["faq.html", "Preguntas frecuentes", "Respuestas de las páginas actuales"],
+        ["exception.html", "Reporte de excepción", "Abre un mensaje de WhatsApp"]
+      ],
+      zh: [
+        ["policies.html", "规章与安全", "网站上已有的规矩"],
+        ["faq.html", "常见问题", "答案来自现有页面"],
+        ["exception.html", "异常上报", "打开一条 WhatsApp 消息"]
+      ]
+    };
+    return (copy[lang] || copy.en).map(function (row) {
+      return extraRow(row[0], row[1], row[2]);
+    }).join("");
+  }
+
+  function applyButton() {
+    var label = {
+      en: "Fill the onboarding application",
+      es: "Llenar la solicitud de ingreso",
+      zh: "填写入职申请表"
+    }[lang];
+    return '<a class="btn" href="https://is.gd/AKMsfH" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
+  }
+
   function renderHome() {
-    var quick = ["pickup.html", "schedule.html", "pod.html", "finish.html", "returns.html", "payment.html"];
-    var rest = ["onboarding.html", "unable-to-finish.html", "missing.html", "support.html"];
+    var quick = ["pickup.html", "pod.html", "returns.html", "finish.html"];
+    var rest = ["schedule.html", "onboarding.html", "unable-to-finish.html", "missing.html", "payment.html", "support.html"];
     var tiles = quick.map(function (href) { return tileHtml(cardByHref(href)); }).join("");
-    var rows = rest.map(function (href) { return listRow(cardByHref(href)); }).join("");
-    return waHomeCard() +
+    var rows = rest.map(function (href) {
+      var row = listRow(cardByHref(href));
+      if (href === "onboarding.html") row += applyButton();
+      return row;
+    }).join("") + extraNav();
+    return announcementsHtml("home") + waHomeCard() +
       hoursCard() +
       '<section class="home-block"><h2>' + esc(C().quickTitle) + "</h2>" +
       '<nav class="quick-grid" aria-label="' + esc(C().quickTitle) + '">' + tiles + "</nav></section>" +
-      '<nav class="home-list" aria-label="' + esc(C().home.prompt) + '">' + rows + "</nav>" +
+      '<nav class="home-list">' + rows + "</nav>" +
       '<section class="home-block"><h2 class="reminder-label">' + esc(C().reminderTitle) + "</h2>" +
       '<p class="reminder">' + esc(C().reminder) + "</p></section>" +
       bankQuietLink();
@@ -527,18 +600,26 @@
   function scheduleFormsHtml() {
     if ((document.body.getAttribute("data-page") || "") !== "schedule") return "";
     var links = window.DEL_SCHEDULE_LINKS || {};
-    return '<section class="week-forms" aria-label="' + esc(C().thisWeek + " / " + C().nextWeek) + '">' +
+    var deadline = scheduleDeadlineHtml();
+    return '<section class="week-forms" aria-label="' + esc(weeklyName()) + '">' +
+      deadline +
       weekButton(links.thisWeek, C().thisWeek) +
       weekButton(links.nextWeek, C().nextWeek) +
       "</section>";
   }
 
   function renderPage(page) {
+    var pageId = document.body.getAttribute("data-page") || "";
+    var title = pageId === "schedule" ? weeklyName() : page.title;
     var blocks = renderBlocks(page.blocks);
+    var lead = page.lede ? '<p class="lede">' + esc(page.lede) + "</p>" : "";
     return '<a class="back" href="index.html">‹ ' + esc(C().back) + "</a>" +
-      '<div class="page-intro"><h1>' + esc(page.title) + "</h1>" +
-      (page.lede ? '<p class="lede">' + esc(page.lede) + "</p>" : "") +
-      "</div>" + scheduleFormsHtml() + blocks + pager();
+      '<div class="page-intro"><h1>' + esc(title) + "</h1>" +
+      lead +
+      "</div>" + (pageId === "onboarding" ? applyButton() : "") +
+      (pageId === "pickup" ? announcementsHtml("pickup") : "") +
+      (pageId === "payment" ? payEstimateHtml() : "") +
+      scheduleFormsHtml() + blocks + pager();
   }
 
   function pager() {
@@ -552,9 +633,9 @@
     }
     var prev = index === 0 ? "index.html" : flow[index - 1] + ".html";
     var html = '<nav class="pager" aria-label="' + label + '">' +
-      '<a class="pager-btn pager-back" href="' + esc(prev) + '">' + esc(C().backBtn) + "</a>";
+      '<a class="pager-btn pager-back" href="' + esc(localHref(prev)) + '">' + esc(C().backBtn) + "</a>";
     if (index < flow.length - 1) {
-      html += '<a class="pager-btn pager-next" href="' + esc(flow[index + 1] + ".html") + '">' + esc(C().nextBtn) + "</a>";
+      html += '<a class="pager-btn pager-next" href="' + esc(localHref(flow[index + 1] + ".html")) + '">' + esc(C().nextBtn) + "</a>";
     } else {
       html += '<a class="pager-btn pager-next" href="index.html">' + esc(C().back) + "</a>";
     }
@@ -566,6 +647,7 @@
       home: '<path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-8.5Z"/>',
       guide: '<path d="M6 4.5h9.2L19 8.2V19.5H6z"/><path d="M15 4.6V8.4h3.6M8.5 12.5h7M8.5 16h5"/>',
       schedule: '<rect x="4" y="5.2" width="16" height="14.6" rx="2"/><path d="M4 9.6h16M8 3.6v3.2M16 3.6v3.2"/>',
+      payment: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>',
       support: '<path d="M4.5 13a7.5 7.5 0 0 1 15 0"/><path d="M4 13.2h3.2v5.2H4zM16.8 13.2H20v5.2h-3.2z"/>'
     };
     return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -573,19 +655,19 @@
   }
 
   function tabBar(pageId) {
-    var guide = { pickup: 1, pod: 1, finish: 1, "unable-to-finish": 1, returns: 1, missing: 1, onboarding: 1 };
     function tab(href, id, label, icon) {
-      var on = id === "home" ? pageId === "home" :
-        id === "guide" ? !!guide[pageId] :
-        id === "schedule" ? pageId === "schedule" :
-        pageId === "support";
+      var on = id === "schedule" ? pageId === "schedule" :
+        id === "payment" ? pageId === "payment" :
+        id === "support" ? pageId === "support" :
+        pageId !== "schedule" && pageId !== "payment" && pageId !== "support";
       return '<a class="tab' + (on ? " is-on" : "") + '" href="' + href + '">' +
         tabIcon(icon) + "<span>" + esc(label) + "</span></a>";
     }
+    var payLabel = { en: "Payment", es: "Pago", zh: "工资" }[lang] || "Payment";
     return '<nav class="tabbar" aria-label="' + esc(C().pagerLabel) + '">' +
       tab("index.html", "home", C().back, "home") +
-      tab("pickup.html", "guide", C().navGuide, "guide") +
-      tab("schedule.html", "schedule", C().navSchedule, "schedule") +
+      tab("schedule.html", "schedule", weeklyName(), "schedule") +
+      tab("payment.html", "payment", payLabel, "payment") +
       tab("support.html", "support", C().navSupport, "support") +
       "</nav>";
   }
@@ -598,6 +680,256 @@
     return '<footer class="footer">' + wa + "<p>" + esc(dict.footer) + "</p></footer>";
   }
 
+  function v3cfg() { return window.DEL_V3 || {}; }
+
+  function scheduleDeadlineHtml() {
+    var all = (v3cfg().scheduleDeadline) || {};
+    var text = trim(all[lang] || all.en || "");
+    if (!text) return "";
+    return '<p class="lede">' + rich(text) + "</p>";
+  }
+
+  function activeAnnouncements(where) {
+    var list = window.DEL_ANNOUNCEMENTS || [];
+    var now = Date.now();
+    return list.filter(function (item) {
+      if (!item || !item.startsAt || !item.expiresAt) return false;
+      var start = Date.parse(item.startsAt);
+      var end = Date.parse(item.expiresAt);
+      if (isNaN(start) || isNaN(end) || now < start || now >= end) return false;
+      if (where === "pickup") {
+        return item.type === "hours" || item.type === "truck-delay" || item.type === "pickup-cancelled";
+      }
+      return true;
+    });
+  }
+
+  function announcementsHtml(where) {
+    var items = activeAnnouncements(where);
+    if (!items.length) return "";
+    return items.map(function (item) {
+      var title = (item.title && (item.title[lang] || item.title.en)) || "";
+      var body = (item.body && (item.body[lang] || item.body.en)) || "";
+      if (!title && !body) return "";
+      return '<section class="panel panel-info v3-note"><h2>' + esc(title) + "</h2><p>" + rich(body) + "</p></section>";
+    }).join("");
+  }
+
+  function nyParts(date) {
+    var parts = {};
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      year: "numeric", month: "2-digit", day: "2-digit", weekday: "short"
+    }).formatToParts(date).forEach(function (part) { parts[part.type] = part.value; });
+    return { y: +parts.year, m: +parts.month, d: +parts.day, w: parts.weekday };
+  }
+
+  function addYmd(ymd, days) {
+    var dt = new Date(Date.UTC(ymd.y, ymd.m - 1, ymd.d, 17, 0, 0));
+    dt.setUTCDate(dt.getUTCDate() + days);
+    return nyParts(dt);
+  }
+
+  function fmtYmd(ymd) {
+    var dt = new Date(Date.UTC(ymd.y, ymd.m - 1, ymd.d, 17, 0, 0));
+    var loc = lang === "zh" ? "zh-CN" : (lang === "es" ? "es" : "en-US");
+    return new Intl.DateTimeFormat(loc, { timeZone: "UTC", month: "short", day: "numeric", weekday: "short" }).format(dt);
+  }
+
+  function payEstimateHtml() {
+    var weekMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    var today = nyParts(new Date());
+    var back = (weekMap[today.w] - 6 + 7) % 7;
+    var start = addYmd(today, -back);
+    var end = addYmd(start, 6);
+    var pay = addYmd(end, 7);
+    var depA = addYmd(pay, 3);
+    var depB = addYmd(pay, 5);
+    var copy = {
+      en: {
+        h: "Estimate from the NET 7 schedule",
+        w: "Current work week",
+        p: "Payment initiated",
+        d: "Expected deposit window",
+        note: "Estimate only, using the schedule already on this page: Saturday–Friday work week, DEL Finance initiates payment the following Friday, and the deposit usually arrives Monday–Wednesday after that. This is not your actual payment status."
+      },
+      es: {
+        h: "Estimación según el horario NET 7",
+        w: "Semana de trabajo actual",
+        p: "Inicio del pago",
+        d: "Ventana estimada del depósito",
+        note: "Solo una estimación, según el horario que ya está en esta página: semana de sábado a viernes, Finanzas de DEL inicia el pago el viernes siguiente, y el depósito suele llegar de lunes a miércoles después de eso. No es el estado real de su pago."
+      },
+      zh: {
+        h: "按 NET 7 规则估算",
+        w: "当前工作周",
+        p: "发起付款",
+        d: "预计到账区间",
+        note: "这只是估算，依据本页已有的规则：工作周为周六到周五，DEL 财务在接下来的周五发起付款，钱通常在那之后的周一到周三到账。这不是您的实际工资状态。"
+      }
+    };
+    var t = copy[lang] || copy.en;
+    return '<section class="panel panel-info v3-note"><h2>' + esc(t.h) + "</h2>" +
+      '<p><strong>' + esc(t.w) + "</strong><br>" + esc(fmtYmd(start) + " – " + fmtYmd(end)) + "</p>" +
+      '<p><strong>' + esc(t.p) + "</strong><br>" + esc(fmtYmd(pay)) + "</p>" +
+      '<p><strong>' + esc(t.d) + "</strong><br>" + esc(fmtYmd(depA) + " – " + fmtYmd(depB)) + "</p>" +
+      "<p>" + esc(t.note) + "</p></section>";
+  }
+
+  function policyMeta(id) {
+    var all = (v3cfg().policyMeta) || {};
+    var row = all[id] || {};
+    var missing = { en: "Not set", es: "Sin definir", zh: "未设置" }[lang];
+    var version = trim(row.version) || missing;
+    var effective = trim(row.effective) || missing;
+    var label = { en: "Version", es: "Versión", zh: "版本" }[lang];
+    var when = { en: "Effective date", es: "Fecha de vigencia", zh: "生效日期" }[lang];
+    return '<p class="policy-meta">' + esc(label) + ": " + esc(version) + ". " + esc(when) + ": " + esc(effective) + ".</p>";
+  }
+
+  function findBlocks(pageId, pred) {
+    var blocks = ((C().pages[pageId] || {}).blocks) || [];
+    return blocks.filter(pred);
+  }
+
+  function quoteBlock(block) {
+    if (!block) return "";
+    if (block.type === "banner" || block.type === "prose") return "<p>" + rich(block.text) + "</p>";
+    if (block.type === "hours") {
+      return (block.items || []).map(function (item) {
+        return "<p><strong>" + esc(item.label) + " · " + esc(item.time) + "</strong><br>" + rich(item.text) + "</p>";
+      }).join("");
+    }
+    if (block.items) {
+      return "<ul>" + block.items.map(function (item) {
+        if (typeof item === "string") return "<li>" + rich(item) + "</li>";
+        return "<li>" + esc(item.text || item.title || "") + "</li>";
+      }).join("") + "</ul>";
+    }
+    if (block.text) return "<p>" + rich(block.text) + "</p>";
+    return "";
+  }
+
+  function policySection(id, title, html) {
+    return '<section class="panel panel-info v3-note"><h2>' + esc(title) + "</h2>" + policyMeta(id) + html + "</section>";
+  }
+
+  function renderPolicies() {
+    var titles = {
+      en: ["Policies & Safety", "Warehouse Rules", "Attendance", "Delivery Standards", "Return Policies", "Penalties & Appeals", "Payment Terms"],
+      es: ["Políticas y seguridad", "Reglas del almacén", "Asistencia", "Normas de entrega", "Políticas de devolución", "Multas y apelaciones", "Condiciones de pago"],
+      zh: ["规章与安全", "仓库规则", "出勤", "派送标准", "退货规则", "罚款与申诉", "工资条款"]
+    };
+    var t = titles[lang] || titles.en;
+    var pickup = findBlocks("pickup", function () { return true; });
+    var safety = pickup.filter(function (b) { return b.type === "list" && b.tone === "safety"; })[0];
+    var hours = pickup.filter(function (b) { return b.type === "hours"; })[0];
+    var eight = pickup.filter(function (b) { return b.type === "banner" && b.tone === "important" && /8:00|8：00/.test(b.text || ""); })[0];
+    var fine65 = pickup.filter(function (b) { return b.type === "banner" && /\$65/.test(b.text || ""); })[0];
+    var eligibility = pickup.filter(function (b) { return b.type === "banner" && b.tone === "fine"; })[0];
+    var sheet = pickup.filter(function (b) { return b.type === "banner" && b.tone === "important" && !/\$65/.test(b.text || "") && !/8:00|8：00/.test(b.text || ""); })[0];
+    var schedule = ((C().pages.schedule || {}).blocks || [])[0];
+    var pod = findBlocks("pod", function (b) { return b.type === "step" || b.type === "banner" || b.type === "gallery"; });
+    var returns = findBlocks("returns", function (b) { return b.type === "step" || b.type === "banner"; });
+    var unable = findBlocks("unable-to-finish", function (b) { return b.type === "banner" || b.type === "step"; });
+    var finish = findBlocks("finish", function (b) { return b.type === "checks"; })[0];
+    var pay = findBlocks("payment", function (b) { return b.type === "pay" || b.type === "list"; });
+    function many(list) { return (list || []).map(quoteBlock).join(""); }
+    var html = '<a class="back" href="index.html">‹ ' + esc(C().back) + "</a>" +
+      '<div class="page-intro"><h1>' + esc(t[0]) + "</h1></div>" +
+      policySection("warehouse", t[1], quoteBlock(safety) + quoteBlock(findBlocks("onboarding", function (b) { return b.type === "step"; })[0])) +
+      policySection("attendance", t[2], quoteBlock(hours) + quoteBlock(eight) + quoteBlock(schedule)) +
+      policySection("delivery", t[3], many(pod)) +
+      policySection("returns", t[4], many(returns) + many(unable) + quoteBlock(finish)) +
+      policySection("penalties", t[5], quoteBlock(fine65) + quoteBlock(eligibility) + quoteBlock(sheet) + many(returns.filter(function (b) { return b.type === "banner"; }))) +
+      policySection("payment", t[6], many(pay));
+    return html;
+  }
+
+  function renderFaq() {
+    var headings = { en: "FAQ", es: "Preguntas frecuentes", zh: "常见问题" };
+    function blocksOf(id) { return ((C().pages[id] || {}).blocks) || []; }
+    var items = [
+      ["pickup.html", { en: "When does pickup stop in the morning?", es: "¿A qué hora termina la recolección de la mañana?", zh: "早上取货几点截止？" }, quoteBlock(blocksOf("pickup")[0])],
+      ["pickup.html", { en: "What are the evening pickup hours?", es: "¿Cuál es el horario de recolección de la tarde?", zh: "晚上取货是几点？" }, quoteBlock(blocksOf("pickup")[1])],
+      ["pickup.html", { en: "Do I tap Optimize?", es: "¿Debo tocar Optimize?", zh: "要不要点优化（Optimize）？" }, quoteBlock(blocksOf("pickup").filter(function (b) { return b && b.id === "pickup-optimize"; })[0])],
+      ["returns.html", { en: "How long do I have to return a package, and can I appeal?", es: "¿Cuánto tiempo tengo para devolver un paquete, y puedo apelar?", zh: "包裹要在多长时间内退回，可以申诉吗？" }, quoteBlock(blocksOf("returns").filter(function (b) { return b && b.type === "banner" && /\$65/.test(b.text || ""); })[0])],
+      ["unable-to-finish.html", { en: "What if I cannot finish by 10 PM?", es: "¿Qué hago si no termino antes de las 10 p. m.?", zh: "晚上 10 点前做不完怎么办？" }, quoteBlock(blocksOf("unable-to-finish")[0])],
+      ["payment.html", { en: "When do I get paid?", es: "¿Cuándo me pagan?", zh: "什么时候发工资？" }, quoteBlock(blocksOf("payment").filter(function (b) { return b && b.type === "list"; })[0])],
+      ["schedule.html", { en: "When is the weekly form sent?", es: "¿Cuándo envían el formulario semanal?", zh: "每周的表什么时候发？" }, quoteBlock(blocksOf("schedule")[0])]
+    ];
+    var html = items.map(function (row) {
+      if (!row[2]) return "";
+      var page = row[0].replace(".html", "");
+      return '<section class="panel panel-info v3-note"><h2>' + esc(row[1][lang] || row[1].en) + "</h2>" +
+        row[2] + '<p><a href="' + esc(localHref(row[0])) + '">' + esc(displayTitle(row[0], (C().pages[page] || {}).title || "")) + "</a></p></section>";
+    }).join("");
+    var unanswered = {
+      en: "Not answered here, because the site does not say: the weekly form deadline, a warehouse street address, an SMS number, or the exact day inside the Monday–Wednesday deposit window.",
+      es: "Aquí no se responde, porque el sitio no lo dice: la fecha límite del formulario semanal, la dirección del almacén, un número de SMS, ni el día exacto dentro de la ventana de lunes a miércoles.",
+      zh: "这里不回答，因为网站没有写：每周表格的截止时间、仓库街道地址、短信号码，以及周一到周三到账区间里的具体哪一天。"
+    };
+    return '<a class="back" href="index.html">‹ ' + esc(C().back) + "</a>" +
+      '<div class="page-intro"><h1>' + esc(headings[lang] || headings.en) + "</h1></div>" +
+      html + '<section class="panel panel-info v3-note"><p>' + esc(unanswered[lang] || unanswered.en) + "</p></section>";
+  }
+
+  function renderException() {
+    var copy = {
+      en: {
+        h: "Exception report",
+        name: "Driver name",
+        id: "Driver ID",
+        route: "Route",
+        count: "Remaining packages",
+        reason: "Reason",
+        other: "Other detail",
+        send: "Open WhatsApp",
+        reasons: ["I cannot finish by 10:00 PM", "No access", "Damaged package", "This package is not mine", "DNR", "Suspect stolen", "Other"]
+      },
+      es: {
+        h: "Reporte de excepción",
+        name: "Nombre del conductor",
+        id: "ID del conductor",
+        route: "Ruta",
+        count: "Paquetes que quedan",
+        reason: "Motivo",
+        other: "Otro detalle",
+        send: "Abrir WhatsApp",
+        reasons: ["No puedo terminar antes de las 10:00 p. m.", "Sin acceso", "Paquete dañado", "Este paquete no es mío", "DNR", "Suspect stolen", "Otro"]
+      },
+      zh: {
+        h: "异常上报",
+        name: "司机姓名",
+        id: "司机编号",
+        route: "路线",
+        count: "剩余包裹数量",
+        reason: "原因",
+        other: "其他说明",
+        send: "打开 WhatsApp",
+        reasons: ["晚上 10:00 前做不完", "无法进入", "包裹破损", "这个包裹不是我的", "DNR", "Suspect stolen", "其他"]
+      }
+    };
+    var t = copy[lang] || copy.en;
+    var options = t.reasons.map(function (reason) {
+      return '<option value="' + esc(reason) + '">' + esc(reason) + "</option>";
+    }).join("");
+    var href = waHref((cfg().support || {}).whatsapp);
+    var button = href
+      ? '<a class="btn" id="exception-send" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(t.send) + "</a>"
+      : "";
+    return '<a class="back" href="index.html">‹ ' + esc(C().back) + "</a>" +
+      '<div class="page-intro"><h1>' + esc(t.h) + "</h1></div>" +
+      '<form class="v3-form" id="exception-form">' +
+      "<label>" + esc(t.name) + '<input name="name" required></label>' +
+      "<label>" + esc(t.id) + '<input name="id" required></label>' +
+      "<label>" + esc(t.route) + '<input name="route" required></label>' +
+      "<label>" + esc(t.count) + '<input name="count" inputmode="numeric" required></label>' +
+      "<label>" + esc(t.reason) + '<select name="reason">' + options + "</select></label>" +
+      "<label>" + esc(t.other) + '<input name="other"></label>' +
+      button + "</form>";
+  }
+
   function render() {
     var y = window.scrollY || 0;
     var pageId = document.body.getAttribute("data-page") || "home";
@@ -606,7 +938,17 @@
     var isHome = pageId === "home";
     var page = isHome ? dict.home : (dict.pages && dict.pages[pageId]);
     var main;
-    if (!page) {
+    if (pageId === "policies") {
+      main = renderPolicies();
+      document.title = "Policies · DEL × SpeedX FAY";
+    } else if (pageId === "faq") {
+      main = renderFaq();
+      document.title = "FAQ · DEL × SpeedX FAY";
+    } else if (pageId === "exception") {
+      main = renderException();
+      document.title = "Exception · DEL × SpeedX FAY";
+      setTimeout(bindException, 0);
+    } else if (!page) {
       main = '<p class="prose">This page is missing from assets/content.js (' + esc(pageId) + ").</p>";
       document.title = "DEL × SpeedX FAY";
     } else if (isHome) {
@@ -614,10 +956,36 @@
       document.title = dict.center + " · DEL × SpeedX";
     } else {
       main = renderPage(page);
-      document.title = page.title + " · DEL × SpeedX FAY";
+      var shown = pageId === "schedule" ? weeklyName() : page.title;
+      document.title = shown + " · DEL × SpeedX FAY";
     }
     app.innerHTML = header(isHome) + "<main>" + main + "</main>" + footerHtml(dict) + tabBar(pageId);
     if (y) window.scrollTo(0, y);
+  }
+
+  function bindException() {
+    var form = document.getElementById("exception-form");
+    var link = document.getElementById("exception-send");
+    var base = waHref((cfg().support || {}).whatsapp);
+    if (!form || !link || !base) return;
+    function update() {
+      var data = new FormData(form);
+      var lines = [
+        "SpeedX-FAY driver",
+        "My full name is : " + (data.get("name") || ""),
+        "Driver ID: " + (data.get("id") || ""),
+        "Route: " + (data.get("route") || ""),
+        "Remaining packages: " + (data.get("count") || ""),
+        "Reason: " + (data.get("reason") || ""),
+        "Other: " + (data.get("other") || "")
+      ];
+      var url = new URL(base);
+      url.searchParams.set("text", lines.join("\n"));
+      link.href = url.toString();
+    }
+    form.addEventListener("input", update);
+    form.addEventListener("change", update);
+    update();
   }
 
   app.addEventListener("click", function (event) {
@@ -635,7 +1003,7 @@
     if (!id || !/^[A-Za-z0-9_-]{6,}$/.test(id)) return;
     box.innerHTML = '<div class="video-frame"><iframe title="' + esc(C().playVideo) +
       '" src="https://www.youtube-nocookie.com/embed/' + id +
-      '?rel=0&modestbranding=1&playsinline=1&autoplay=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+      '?rel=0&modestbranding=1&playsinline=1" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
   });
 
   render();
