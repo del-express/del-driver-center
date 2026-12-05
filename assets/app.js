@@ -461,7 +461,7 @@
   }
 
   function pager() {
-    var flow = ["schedule", "pickup", "signoff", "pod", "unable-to-finish", "returns", "missing", "payment", "support"];
+    var flow = ["schedule", "pickup", "pod", "finish", "unable-to-finish", "returns", "missing", "payment", "support"];
     var pageId = document.body.getAttribute("data-page") || "";
     var index = flow.indexOf(pageId);
     var label = esc(C().pagerLabel);

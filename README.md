@@ -22,7 +22,8 @@ Each QR points at a stable address. Editing the words does **not** change the ad
 | Unable to Finish Route | Dispatch Board | `/unable-to-finish.html` |
 | Payment & Schedule | Payment Desk | `/payment.html` |
 | Contact Driver Support | Support Board | `/support.html` |
-| Sign-off and exit code | Sign-off Desk | `/signoff.html` |
+| End of route | After delivery | `/finish.html` |
+| Sign-off desk (opens Pickup, where you count, sign, and get the exit code) | Sign-off Desk | `/signoff.html` |
 | New driver | Onboarding Desk | `/onboarding.html` |
 
 The printable sheet is [qr/print.html](qr/print.html). It lists the same spots in English and Chinese.

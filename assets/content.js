@@ -40,9 +40,9 @@ window.DEL_CONTENT = {
       cards: [
         { href: "onboarding.html", icon: "start", prominent: true, bank: true, title: "New driver? Start here", sub: "Your first day, in order" },
         { href: "schedule.html", icon: "schedule", title: "Schedule Your Pickup", sub: "Next week's delivery form" },
-        { href: "pickup.html", icon: "pickup", title: "Package Pickup", sub: "How to pick up packages" },
-        { href: "signoff.html", icon: "signoff", title: "Sign-off", sub: "Sign and get the exit code" },
+        { href: "pickup.html", icon: "pickup", title: "Package Pickup", sub: "Pick up, count, and sign" },
         { href: "pod.html", icon: "pod", title: "Delivery & POD", sub: "Three photos at every stop" },
+        { href: "finish.html", icon: "signoff", title: "End of route", sub: "Checklist when the deliveries are done" },
         { href: "unable-to-finish.html", icon: "unable", title: "Unable to Finish Route", sub: "What to do before 10 PM" },
         { href: "returns.html", icon: "returns", title: "Package Returns", sub: "Back within 24 hours of scan-out" },
         { href: "missing.html", icon: "missing", title: "Missing / Wrong Package", sub: "Package exceptions" },
@@ -158,7 +158,7 @@ window.DEL_CONTENT = {
           {
             type: "banner",
             tone: "important",
-            text: "⚠️ **Important: Before you leave the warehouse, count your packages and sign for them on the spot.** Once packages are loaded, scanned out, and your route has started, the warehouse is not responsible for any loss, and each lost package can cost you a fine of up to $65."
+            text: "⚠️ **Important: Before you leave the warehouse, count your packages and sign for them on the spot.** You get the exit code only after you sign, and you need that code before the route starts. Once packages are loaded, scanned out, and your route has started, the warehouse is not responsible for any loss, and each lost package can cost you a fine of up to $65."
           },
           {
             type: "list",
@@ -412,20 +412,10 @@ window.DEL_CONTENT = {
           }
         ]
       },
-      signoff: {
-        title: "Sign-off",
-        lede: "Exit code, then the end of the day",
+      finish: {
+        title: "End of route",
+        lede: "Checklist when the deliveries are done",
         blocks: [
-          {
-            type: "list",
-            tone: "info",
-            title: "Before you leave: sign and get the exit code",
-            items: [
-              "Finish pickup and sign.",
-              "You get the exit code only after you sign.",
-              "You need that code before the route starts."
-            ]
-          },
           {
             type: "checks",
             tone: "info",
@@ -478,7 +468,6 @@ window.DEL_CONTENT = {
               "Tap Optimize, then scan only your packages and write your route number on each one, for example B-27.",
               "Lay the packages in columns of 10, top to bottom.",
               "If the TO-DO list count does not match, record the missing packages on the Driver Assignment Sheet and sign before you load. Packages you report are not fined.",
-              "Sign and get the exit code before you start the route.",
               "Deliver with three POD photos: the label, the house number or address, and where you placed the package.",
               "Return every undelivered package within 24 hours after you leave the warehouse. After 24 hours the fine is $65 per package.",
               "Submit your bank info so you get paid."
@@ -492,6 +481,7 @@ window.DEL_CONTENT = {
             items: [
               { href: "pickup.html", title: "Package Pickup", sub: "Times, scan, count, exit code" },
               { href: "pod.html", title: "Delivery & POD", sub: "Photo requirements" },
+              { href: "finish.html", title: "End of route", sub: "Checklist when the deliveries are done" },
               { href: "returns.html", title: "Package Returns", sub: "24 hours and the $65 fine" },
               { href: "missing.html", title: "Missing / Wrong Package", sub: "Tell the manager the same day" },
               { href: "payment.html", title: "Payment & Schedule", sub: "Direct-deposit form" },
@@ -537,9 +527,9 @@ window.DEL_CONTENT = {
       cards: [
         { href: "onboarding.html", icon: "start", prominent: true, bank: true, title: "¿Conductor nuevo? Empiece aquí", sub: "Su primer día, en orden" },
         { href: "schedule.html", icon: "schedule", title: "Programe su recolección", sub: "Formulario de la próxima semana" },
-        { href: "pickup.html", icon: "pickup", title: "Recoger paquetes", sub: "Cómo recoger los paquetes" },
-        { href: "signoff.html", icon: "signoff", title: "Firma", sub: "Firme y reciba el código de salida" },
+        { href: "pickup.html", icon: "pickup", title: "Recoger paquetes", sub: "Recoja, cuente y firme" },
         { href: "pod.html", icon: "pod", title: "Entrega y POD", sub: "Tres fotos en cada parada" },
+        { href: "finish.html", icon: "signoff", title: "Fin de la ruta", sub: "Lista cuando terminan las entregas" },
         { href: "unable-to-finish.html", icon: "unable", title: "No puede terminar la ruta", sub: "Qué hacer antes de las 10 p. m." },
         { href: "returns.html", icon: "returns", title: "Devolución de paquetes", sub: "Dentro de 24 horas después de salir" },
         { href: "missing.html", icon: "missing", title: "Falta un paquete o es el equivocado", sub: "Excepciones" },
@@ -655,7 +645,7 @@ window.DEL_CONTENT = {
           {
             type: "banner",
             tone: "important",
-            text: "⚠️ **Importante: Antes de salir del almacén, cuente sus paquetes y firme en el momento.** Una vez que los paquetes están cargados, escaneados y su ruta ha comenzado, el almacén no se hace responsable de ninguna pérdida, y cada paquete perdido puede tener una multa de hasta $65."
+            text: "⚠️ **Importante: Antes de salir del almacén, cuente sus paquetes y firme en el momento.** El código de salida se entrega solo después de firmar, y lo necesita antes de que empiece la ruta. Una vez que los paquetes están cargados, escaneados y su ruta ha comenzado, el almacén no se hace responsable de ninguna pérdida, y cada paquete perdido puede tener una multa de hasta $65."
           },
           {
             type: "list",
@@ -909,20 +899,10 @@ window.DEL_CONTENT = {
           }
         ]
       },
-      signoff: {
-        title: "Firma",
-        lede: "Código de salida y fin del día",
+      finish: {
+        title: "Fin de la ruta",
+        lede: "Lista cuando terminan las entregas",
         blocks: [
-          {
-            type: "list",
-            tone: "info",
-            title: "Antes de salir: firme y reciba el código de salida",
-            items: [
-              "Termine la recolección y firme.",
-              "El código de salida se entrega solo después de firmar.",
-              "Lo necesita antes de que empiece la ruta."
-            ]
-          },
           {
             type: "checks",
             tone: "info",
@@ -975,7 +955,6 @@ window.DEL_CONTENT = {
               "Toque Optimize y luego escanee solo sus paquetes. Escriba su número de ruta en cada uno, por ejemplo B-27.",
               "Ponga los paquetes en columnas de 10, de arriba hacia abajo.",
               "Si la cantidad de la lista TO-DO no coincide, anote los paquetes que faltan en la Driver Assignment Sheet y firme antes de cargar. Los paquetes que reporte no llevan multa.",
-              "Firme y reciba el código de salida antes de empezar la ruta.",
               "Entregue con tres fotos POD: la etiqueta, el número de la casa o la dirección, y dónde dejó el paquete.",
               "Devuelva todo paquete no entregado dentro de las 24 horas después de salir del almacén. Después de 24 horas, la multa es de $65 por paquete.",
               "Envíe sus datos bancarios para que le paguen."
@@ -989,6 +968,7 @@ window.DEL_CONTENT = {
             items: [
               { href: "pickup.html", title: "Recoger paquetes", sub: "Horarios, escaneo, conteo, código de salida" },
               { href: "pod.html", title: "Entrega y POD", sub: "Requisitos de las fotos" },
+              { href: "finish.html", title: "Fin de la ruta", sub: "Lista cuando terminan las entregas" },
               { href: "returns.html", title: "Devolución de paquetes", sub: "24 horas y la multa de $65" },
               { href: "missing.html", title: "Falta un paquete o es el equivocado", sub: "Avise al encargado el mismo día" },
               { href: "payment.html", title: "Pago y horario", sub: "Formulario de depósito directo" },
@@ -1034,9 +1014,9 @@ zh: {
       cards: [
         { href: "onboarding.html", icon: "start", prominent: true, bank: true, title: "新司机？从这里开始", sub: "第一天按这个顺序做" },
         { href: "schedule.html", icon: "schedule", title: "预约取货", sub: "下周的送货统计表" },
-        { href: "pickup.html", icon: "pickup", title: "取货", sub: "怎么取包裹" },
-        { href: "signoff.html", icon: "signoff", title: "签字", sub: "签字并领取出门码" },
+        { href: "pickup.html", icon: "pickup", title: "取货", sub: "取货、清点并签字" },
         { href: "pod.html", icon: "pod", title: "派送和 POD", sub: "每个投递点拍三张照片" },
+        { href: "finish.html", icon: "signoff", title: "收工", sub: "派送结束后核对" },
         { href: "unable-to-finish.html", icon: "unable", title: "路线做不完", sub: "晚上 10 点前怎么做" },
         { href: "returns.html", icon: "returns", title: "退货", sub: "出库后 24 小时内退回" },
         { href: "missing.html", icon: "missing", title: "少件或拿错包裹", sub: "异常情况" },
@@ -1152,7 +1132,7 @@ zh: {
           {
             type: "banner",
             tone: "important",
-            text: "⚠️ **重要：离开仓库前，必须当场清点包裹数量并签字。** 一旦包裹装车、扫描出库、路线开始后，再有丢失仓库不负责，每个丢失包裹最高罚款 $65。"
+            text: "⚠️ **重要：离开仓库前，必须当场清点包裹数量并签字。** 签字之后才能拿到出门码，开始路线之前必须有这个码。一旦包裹装车、扫描出库、路线开始后，再有丢失仓库不负责，每个丢失包裹最高罚款 $65。"
           },
           {
             type: "list",
@@ -1406,20 +1386,10 @@ zh: {
           }
         ]
       },
-      signoff: {
-        title: "签字",
-        lede: "出门码和收工",
+      finish: {
+        title: "收工",
+        lede: "派送结束后核对",
         blocks: [
-          {
-            type: "list",
-            tone: "info",
-            title: "离开前：签字并领取出门码",
-            items: [
-              "完成取货并签字。",
-              "签字之后才能拿到出门码。",
-              "开始路线之前必须有这个码。"
-            ]
-          },
           {
             type: "checks",
             tone: "info",
@@ -1472,7 +1442,6 @@ zh: {
               "先点优化（Optimize），再只扫描自己的包裹，并在每个包裹上写下路线编号，例如 B-27。",
               "把包裹按每列 10 个、从上往下摆放。",
               "如果待办清单（TO-DO list）数量对不上，把缺少的包裹写在司机分配表上，装车前签字。报告过的包裹不罚款。",
-              "签字并领取出门码，然后再开始路线。",
               "派送时拍三张 POD 照片：标签、门牌号或地址、包裹放置的位置。",
               "离开仓库后 24 小时内，退回每一个未送达的包裹。超过 24 小时，每件罚款 $65。",
               "提交银行信息，才能领到工资。"
@@ -1486,6 +1455,7 @@ zh: {
             items: [
               { href: "pickup.html", title: "取货", sub: "时间、扫描、清点、出门码" },
               { href: "pod.html", title: "派送和 POD", sub: "拍照要求" },
+              { href: "finish.html", title: "收工", sub: "派送结束后核对" },
               { href: "returns.html", title: "退货", sub: "24 小时和每件 $65" },
               { href: "missing.html", title: "少件或拿错包裹", sub: "当天告诉经理" },
               { href: "payment.html", title: "工资和排班", sub: "直接转账表" },
