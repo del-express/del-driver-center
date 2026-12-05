@@ -110,13 +110,19 @@ window.DEL_CONTENT = {
             type: "step",
             id: "pickup-route",
             photo: "route on the driver app",
-            text: "SpeedX assigns your route from your on-time delivery record and draws the route. The day’s route cannot be changed."
+            text: "The system assigns routes and package volume based on your attendance and delivery success rate. Drivers who work weekends get first choice of the best routes. The more reliable your attendance, the higher your priority. The day’s route cannot be changed."
           },
           {
             type: "banner",
             tone: "fine",
             title: "Eligibility",
-            text: "Refusing a route without a valid reason may permanently end your eligibility to deliver from this warehouse."
+            text: "If you reject a route without a special reason and without telling WhatsApp Support in advance, you may lose your delivery privileges."
+          },
+          {
+            type: "links",
+            items: [
+              { href: "schedule.html", title: "Schedule Your Pickup", sub: "Next week's delivery form" }
+            ]
           },
           {
             type: "step",
@@ -592,13 +598,19 @@ window.DEL_CONTENT = {
             type: "step",
             id: "pickup-route",
             photo: "la ruta en la aplicación",
-            text: "SpeedX asigna su ruta según sus entregas a tiempo y traza la ruta. La ruta del día no se puede cambiar."
+            text: "El sistema asigna las rutas y la cantidad de paquetes según su asistencia y su tasa de entregas exitosas. Los conductores que trabajan los fines de semana tienen prioridad para elegir las mejores rutas. Cuanto más constante sea su asistencia, mayor será su prioridad. La ruta del día no se puede cambiar."
           },
           {
             type: "banner",
             tone: "fine",
             title: "Elegibilidad",
-            text: "Rechazar una ruta sin una razón válida puede hacer que pierda para siempre el derecho de entregar desde este almacén."
+            text: "Si rechaza una ruta sin un motivo especial y sin avisar al Soporte de WhatsApp con anticipación, podría perder su derecho a repartir."
+          },
+          {
+            type: "links",
+            items: [
+              { href: "schedule.html", title: "Programe su recolección", sub: "Formulario de la próxima semana" }
+            ]
           },
           {
             type: "step",
@@ -1074,13 +1086,19 @@ zh: {
             type: "step",
             id: "pickup-route",
             photo: "司机应用里的路线",
-            text: "SpeedX 按您的准时妥投记录分配路线，并由系统画线。当天的路线不能更改。"
+            text: "路线和货量由系统根据你的出勤和妥投率安排。周末出勤的司机优先选最好的路线，出勤越稳定，优先级越高。当天的路线不能更改。"
           },
           {
             type: "banner",
             tone: "fine",
             title: "配送资格",
-            text: "没有正当理由拒绝路线，可能会永久失去在本仓库配送的资格。"
+            text: "拒绝线路的司机，如果没有特殊理由、也没有提前通知 WhatsApp 客服，可能失去配送资格。"
+          },
+          {
+            type: "links",
+            items: [
+              { href: "schedule.html", title: "预约取货", sub: "下周的送货统计表" }
+            ]
           },
           {
             type: "step",
