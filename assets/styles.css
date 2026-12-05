@@ -1059,6 +1059,46 @@ main > .contact-btn-wa:first-child { margin-top: 12px; }
 
 .noscript p { font-size: 1.1rem; }
 
+.home-top-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin: 12px 12px 4px;
+}
+
+.home-top-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.home-top-btn svg { flex: none; }
+
+.home-top-wa {
+  background: #e7f8ee;
+  border: 1.5px solid #25d366;
+  color: #075e54;
+}
+
+.home-top-apply {
+  background: var(--blue);
+  color: #111;
+}
+
+.home-top-wa:active { background: #d8f3e4; }
+.home-top-apply:active { background: #4db6ff; }
+
 .home-block { margin: 6px 0 16px; }
 
 .home-block h2 {

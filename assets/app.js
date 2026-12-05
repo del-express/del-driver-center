@@ -469,10 +469,27 @@
     return '<header class="site-header">' + brand + langBar() + "</header>";
   }
 
-  function waHomeCard() {
+  function applyLabel() {
+    return {
+      en: "Fill the onboarding application",
+      es: "Llenar la solicitud de ingreso",
+      zh: "填写入职申请表"
+    }[lang];
+  }
+
+  function applyButton() {
+    return '<a class="btn" href="https://is.gd/AKMsfH" target="_blank" rel="noopener noreferrer">' + esc(applyLabel()) + "</a>";
+  }
+
+  function homeTopActions() {
     var href = waHref((cfg().support || {}).whatsapp);
-    if (!href) return "";
-    return contactButton(href, C().whatsapp, "wa.me/15558754974", true, true);
+    var wa = href
+      ? '<a class="home-top-btn home-top-wa" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
+        waSvg(22) + "<span>" + esc(C().whatsapp) + "</span></a>"
+      : "";
+    var apply = '<a class="home-top-btn home-top-apply" href="https://is.gd/AKMsfH" target="_blank" rel="noopener noreferrer"><span>' +
+      esc(applyLabel()) + "</span></a>";
+    return '<div class="home-top-actions">' + wa + apply + "</div>";
   }
 
   function bankQuietLink() {
@@ -550,21 +567,12 @@
     }).join("");
   }
 
-  function applyButton() {
-    var label = {
-      en: "Fill the onboarding application",
-      es: "Llenar la solicitud de ingreso",
-      zh: "填写入职申请表"
-    }[lang];
-    return '<a class="btn" href="https://is.gd/AKMsfH" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
-  }
-
   function renderHome() {
     var quick = ["pickup.html", "pod.html", "returns.html", "finish.html"];
     var rest = ["schedule.html", "onboarding.html", "unable-to-finish.html", "missing.html", "payment.html", "support.html"];
     var tiles = quick.map(function (href) { return tileHtml(cardByHref(href)); }).join("");
     var rows = rest.map(function (href) { return listRow(cardByHref(href)); }).join("") + extraNav();
-    return announcementsHtml("home") + waHomeCard() +
+    return announcementsHtml("home") + homeTopActions() +
       hoursCard() +
       '<section class="home-block"><h2>' + esc(C().quickTitle) + "</h2>" +
       '<nav class="quick-grid" aria-label="' + esc(C().quickTitle) + '">' + tiles + "</nav></section>" +
