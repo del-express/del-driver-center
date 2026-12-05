@@ -34,12 +34,12 @@ window.DEL_PUDO = {
     videoLangLabel: "Video language",
     stepsTitle: "Six steps",
     stepsHint: "Tap a step to open it.",
-    legend: "Red ring = where to tap. Grey boxes = private details hidden.",
+    legend: "Red ring = where to tap.",
     steps: [
       { title: "Identify the PUDO Code", text: ["The PUDO Code is shown on the parcel in the route list."], img: [["step1-route-list.jpg", "Route list: the PUDO Code chip on the parcel (circled)"]] },
       { title: "Tap Arrived", text: ["At the store, tap **Arrived** at the bottom of **Stop Information**."], img: [["step2-arrived.jpg", "Stop Information: tap Arrived"]] },
       { title: "Verify the Store First", text: ["**Verify the store first** appears, with this stop's PUDO code and today's date.", "Check it: the code is for this stop. The date is today. A store QR from yesterday will not pass."], img: [["step3-verify.jpg", "Verify the store first pop-up: PUDO code and date (yellow box). Cancel is circled for when there is no QR code."]] },
-      { title: "Scan the Store QR Code", text: ["On their device: ask staff to open **Driver QR code** in their app.", "On their device: they tap **Show QR code**. The code appears on their screen.", "On your phone: scan their screen with the window in the pop-up."], img: [["step4a-store-menu.jpg", "Store device: Driver QR code, tap Show QR code"], ["step4b-store-qr.jpg", "Store device shows the QR code (hidden here)"], ["step4c-scan.jpg", "Your phone: scan the store screen inside the pop-up window"]] },
+      { title: "Scan the Store QR Code", text: ["On their device: ask staff to open **Driver QR code** in their app.", "On their device: they tap **Show QR code**. The code appears on their screen.", "On your phone: scan their screen with the window in the pop-up."], img: [["step4a-store-menu.jpg", "Store device: Driver QR code, tap Show QR code"], ["step4b-store-qr.jpg", "Store device shows the QR code"], ["step4c-scan.jpg", "Your phone: scan the store screen inside the pop-up window"]] },
       { title: "Delivery Scan", text: ["Verification passes. The app moves to **Delivery Scan** on its own."], img: [["step5-delivery-scan.jpg", "Delivery Scan opens on its own"]] },
       { title: "Complete Stop", text: ["Then **Complete Stop**: three photos, then **Save**."], img: [["step6-complete-stop.jpg", "Complete Stop: three photos, then tap Save"]] }
     ],
@@ -57,7 +57,7 @@ window.DEL_PUDO = {
     returnsCta: "Package Returns",
     sumTitle: "Every PUDO stop",
     sum: [["Scan the store", "Their QR, today's date"], ["Scan the parcels", "Delivery Scan, as usual"], ["Hand it over", "To a person, inside the store"]],
-    source: "Source: the SpeedX PUDO training video (on-screen text). Customer names, addresses, codes and QR codes in the pictures are hidden."
+    source: "Source: the SpeedX PUDO training video (on-screen text)."
   },
   es: {
     sectionTitle: "Instrucciones de entregas especiales",
@@ -82,12 +82,12 @@ window.DEL_PUDO = {
     videoLangLabel: "Idioma del video",
     stepsTitle: "Seis pasos",
     stepsHint: "Toca un paso para abrirlo.",
-    legend: "Círculo rojo = dónde tocar. Recuadros grises = datos privados ocultos.",
+    legend: "Círculo rojo = dónde tocar.",
     steps: [
       { title: "Identifica el PUDO Code", text: ["El PUDO Code aparece en el paquete, en la lista de la ruta."], img: [["step1-route-list.jpg", "Lista de la ruta: el PUDO Code en el paquete (en círculo)"]] },
       { title: "Pulsa Arrived", text: ["En la tienda, pulsa **Arrived** al final de **Stop Information**."], img: [["step2-arrived.jpg", "Stop Information: pulsa Arrived"]] },
       { title: "Verify the store first", text: ["Aparece **Verify the store first**, con el código PUDO de esta parada y la fecha de hoy.", "Compruébalo: el código es de esta parada. La fecha es la de hoy. Un código QR de la tienda de ayer no sirve."], img: [["step3-verify.jpg", "Ventana Verify the store first: código PUDO y fecha (recuadro amarillo). Cancel en círculo, para cuando no hay código QR."]] },
-      { title: "Escanea el QR de la tienda", text: ["En su terminal: pide al personal que abra **Driver QR code** en su aplicación.", "En su terminal: pulsan **Show QR code** y el código aparece en su pantalla.", "En tu teléfono: escanea su pantalla con la ventana de la ventana emergente."], img: [["step4a-store-menu.jpg", "Terminal de la tienda: Driver QR code, pulsa Show QR code"], ["step4b-store-qr.jpg", "La terminal muestra el código QR (oculto aquí)"], ["step4c-scan.jpg", "Tu teléfono: escanea la pantalla de la tienda dentro de la ventana"]] },
+      { title: "Escanea el QR de la tienda", text: ["En su terminal: pide al personal que abra **Driver QR code** en su aplicación.", "En su terminal: pulsan **Show QR code** y el código aparece en su pantalla.", "En tu teléfono: escanea su pantalla con la ventana de la ventana emergente."], img: [["step4a-store-menu.jpg", "Terminal de la tienda: Driver QR code, pulsa Show QR code"], ["step4b-store-qr.jpg", "La terminal muestra el código QR"], ["step4c-scan.jpg", "Tu teléfono: escanea la pantalla de la tienda dentro de la ventana"]] },
       { title: "Delivery Scan", text: ["La verificación pasa. La app va sola a **Delivery Scan**."], img: [["step5-delivery-scan.jpg", "Delivery Scan se abre solo"]] },
       { title: "Complete Stop", text: ["Después **Complete Stop**: tres fotos y guardar (**Save**)."], img: [["step6-complete-stop.jpg", "Complete Stop: tres fotos y luego pulsa Save"]] }
     ],
@@ -105,7 +105,7 @@ window.DEL_PUDO = {
     returnsCta: "Devolución de paquetes",
     sumTitle: "Cada parada PUDO",
     sum: [["Escanea la tienda", "Su QR, con la fecha de hoy"], ["Escanea los paquetes", "Delivery Scan, como siempre"], ["Entrégalo", "A una persona, dentro de la tienda"]],
-    source: "Fuente: el video de capacitación PUDO de SpeedX (texto en pantalla). En las imágenes se ocultan nombres, direcciones, códigos y códigos QR."
+    source: "Fuente: el video de capacitación PUDO de SpeedX (texto en pantalla)."
   },
   zh: {
     sectionTitle: "特殊派送说明",
@@ -130,12 +130,12 @@ window.DEL_PUDO = {
     videoLangLabel: "视频语言",
     stepsTitle: "六个步骤",
     stepsHint: "点开每一步查看。",
-    legend: "红圈 = 要点的位置。灰色方块 = 已遮挡的隐私信息。",
+    legend: "红圈 = 要点的位置。",
     steps: [
       { title: "识别 PUDO Code", text: ["路线列表的包裹上会显示 PUDO Code。"], img: [["step1-route-list.jpg", "路线列表：包裹上的 PUDO Code（红圈处）"]] },
       { title: "点击 Arrived", text: ["到店后，在 **Stop Information** 页面底部点击 **Arrived**。"], img: [["step2-arrived.jpg", "Stop Information：点击 Arrived"]] },
       { title: "先验证门店 Verify the store first", text: ["弹出 **Verify the store first**，显示本单的 PUDO 码和当天日期。", "请核对：这个码对应本单，日期是当天。门店昨天的二维码无法通过校验。"], img: [["step3-verify.jpg", "Verify the store first 提示框：PUDO 码和日期（黄框）。没有二维码时点红圈处的 Cancel。"]] },
-      { title: "扫描门店二维码", text: ["门店设备：请店员在自己的 App 中打开 **Driver QR code**。", "门店设备：店员点击 **Show QR code**，二维码会显示在屏幕上。", "你的手机：用提示框里的扫描窗口对准门店屏幕扫描。"], img: [["step4a-store-menu.jpg", "门店设备：Driver QR code，点击 Show QR code"], ["step4b-store-qr.jpg", "门店设备显示二维码（此处已遮挡）"], ["step4c-scan.jpg", "你的手机：用提示框里的窗口扫门店屏幕"]] },
+      { title: "扫描门店二维码", text: ["门店设备：请店员在自己的 App 中打开 **Driver QR code**。", "门店设备：店员点击 **Show QR code**，二维码会显示在屏幕上。", "你的手机：用提示框里的扫描窗口对准门店屏幕扫描。"], img: [["step4a-store-menu.jpg", "门店设备：Driver QR code，点击 Show QR code"], ["step4b-store-qr.jpg", "门店设备显示二维码"], ["step4c-scan.jpg", "你的手机：用提示框里的窗口扫门店屏幕"]] },
       { title: "Delivery Scan", text: ["校验通过后，App 自动进入 **Delivery Scan**。"], img: [["step5-delivery-scan.jpg", "Delivery Scan 自动打开"]] },
       { title: "Complete Stop", text: ["然后进入 **Complete Stop**：拍三张照片，再保存（**Save**）。"], img: [["step6-complete-stop.jpg", "Complete Stop：拍三张照片，再点 Save"]] }
     ],
@@ -153,6 +153,6 @@ window.DEL_PUDO = {
     returnsCta: "包裹退回",
     sumTitle: "每一个 PUDO 站点",
     sum: [["扫门店码", "门店二维码，当天日期"], ["扫包裹", "在 Delivery Scan 照常扫描"], ["交到人手上", "交给店内的工作人员"]],
-    source: "来源：SpeedX PUDO 培训视频（画面文字）。图片里的客户姓名、地址、编码和二维码都已遮挡。"
+    source: "来源：SpeedX PUDO 培训视频（画面文字）。"
   }
 };

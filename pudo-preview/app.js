@@ -432,15 +432,15 @@
       return '<div class="acc"><button type="button" class="acc-btn" id="pudo-step-' + (i + 1) + '-btn" aria-expanded="false" aria-controls="pudo-step-' + (i + 1) + '"><span class="num">' + (i + 1) + '</span><span class="grow">' + esc(st.title) + '</span><span class="acc-ic" aria-hidden="true">' + icon("plus") + "</span></button>" +
         '<div class="acc-panel" id="pudo-step-' + (i + 1) + '" role="region" aria-labelledby="pudo-step-' + (i + 1) + '-btn" hidden>' + st.text.map(function (x) { return "<p>" + rich(x) + "</p>"; }).join("") +
         '<div class="shots' + (many ? " is-strip" : "") + '">' + st.img.map(function (im) {
-          return '<figure class="pshot"><img loading="lazy" src="media/' + esc(im[0]) + '" alt="' + esc(im[1]) + '"><figcaption>' + esc(im[1]) + "</figcaption></figure>";
+          return '<figure class="pshot"><img loading="lazy" src="media/' + esc(im[0]) + '?v=2" alt="' + esc(im[1]) + '"><figcaption>' + esc(im[1]) + "</figcaption></figure>";
         }).join("") + '</div><p class="legend">' + esc(t.legend) + "</p></div></div>";
     }).join("") + "</div>";
     html += '<section class="card" id="pudo-pod"><h2>' + esc(t.podTitle) + '</h2><div class="pod3">' + t.pods.map(function (pd, i) {
-      return '<figure class="podx p-ok"><div class="podimg"><img loading="lazy" src="media/' + esc(pd[0]) + '" alt="' + esc(pd[1]) + '"><span class="badge p-ok">' + (i + 1) + "</span></div><figcaption>" + esc(pd[1]) + "</figcaption></figure>";
+      return '<figure class="podx p-ok"><div class="podimg"><img loading="lazy" src="media/' + esc(pd[0]) + '?v=2" alt="' + esc(pd[1]) + '"><span class="badge p-ok">' + (i + 1) + "</span></div><figcaption>" + esc(pd[1]) + "</figcaption></figure>";
     }).join("") + "</div></section>";
     html += '<section class="card" id="pudo-cw"><h2>' + esc(t.cwTitle) + '</h2><div class="cw">' +
-      '<figure class="podx p-ok"><div class="podimg"><img loading="lazy" src="media/' + esc(t.right.img) + '" alt=""><span class="badge p-ok">✓</span></div><figcaption><b class="tag p-ok">' + esc(t.right.tag) + "</b>" + esc(t.right.text) + "</figcaption></figure>" +
-      '<figure class="podx p-bad"><div class="podimg"><img loading="lazy" src="media/' + esc(t.wrong.img) + '" alt=""><span class="badge p-bad">✕</span></div><figcaption><b class="tag p-bad">' + esc(t.wrong.tag) + "</b>" + esc(t.wrong.text) + "</figcaption></figure></div>" +
+      '<figure class="podx p-ok"><div class="podimg"><img loading="lazy" src="media/' + esc(t.right.img) + '?v=2" alt=""><span class="badge p-ok">✓</span></div><figcaption><b class="tag p-ok">' + esc(t.right.tag) + "</b>" + esc(t.right.text) + "</figcaption></figure>" +
+      '<figure class="podx p-bad"><div class="podimg"><img loading="lazy" src="media/' + esc(t.wrong.img) + '?v=2" alt=""><span class="badge p-bad">✕</span></div><figcaption><b class="tag p-bad">' + esc(t.wrong.tag) + "</b>" + esc(t.wrong.text) + "</figcaption></figure></div>" +
       '<div class="callout danger" style="margin:10px 0 0">' + markX() + " <strong>" + esc(t.fine) + "</strong><br>" + esc(t.fineNote) + "</div></section>";
     html += '<section id="pudo-ex"><h2 class="sec-h">' + esc(t.exTitle) + "</h2>" + t.ex.map(function (e) {
       return '<div class="ex-card"><h3>' + icon("alert") + "<span>" + esc(e.title) + "</span></h3><ol>" + e.lines.map(function (x, i) { return '<li><span class="exn">' + (i + 1) + "</span><span>" + rich(x) + "</span></li>"; }).join("") + "</ol></div>";
