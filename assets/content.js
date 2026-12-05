@@ -46,7 +46,6 @@ window.DEL_CONTENT = {
         { href: "returns.html", icon: "returns", title: "Package Returns", sub: "Back within 24 hours of scan-out" },
         { href: "missing.html", icon: "missing", title: "Missing / Wrong Package", sub: "Package exceptions" },
         { href: "payment.html", icon: "payment", title: "Payment & Schedule", sub: "How you get paid" },
-        { href: "reprint.html", icon: "reprint", title: "Reprint", sub: "Label will not scan" },
         { href: "support.html", icon: "support", title: "Contact Driver Support", sub: "WhatsApp" }
       ]
     },
@@ -424,41 +423,6 @@ window.DEL_CONTENT = {
           }
         ]
       },
-      reprint: {
-        title: "Reprint",
-        lede: "Label will not scan, or the number is wrong",
-        blocks: [
-          {
-            type: "step",
-            id: "reprint-stop",
-            photo: "reprint box",
-            text: "Stop. Do not guess, and do not scan a package that is not yours. Ask the manager at the Reprint Box."
-          },
-          {
-            type: "step",
-            id: "reprint-write",
-            photo: "a clear route number on a package",
-            text: "Write your route number clearly on every package you scan, for example B-27."
-          },
-          {
-            type: "step",
-            id: "reprint-cross",
-            photo: "a wrong number crossed out",
-            text: "If the number is wrong, cross it out so only one number is left."
-          },
-          {
-            type: "banner",
-            tone: "info",
-            text: "A package that is not on your route goes to the manager, not to another driver."
-          },
-          {
-            type: "links",
-            items: [
-              { href: "pickup.html", title: "Package Pickup", sub: "Scan only your route" }
-            ]
-          }
-        ]
-      },
       onboarding: {
         title: "New driver",
         lede: "Rules before your first route",
@@ -545,7 +509,6 @@ window.DEL_CONTENT = {
         { href: "returns.html", icon: "returns", title: "Devolución de paquetes", sub: "Dentro de 24 horas después de salir" },
         { href: "missing.html", icon: "missing", title: "Falta un paquete o es el equivocado", sub: "Excepciones" },
         { href: "payment.html", icon: "payment", title: "Pago y horario", sub: "Cómo le pagan" },
-        { href: "reprint.html", icon: "reprint", title: "Reimpresión", sub: "La etiqueta no escanea" },
         { href: "support.html", icon: "support", title: "Soporte para conductores (Driver Support)", sub: "WhatsApp" }
       ]
     },
@@ -923,41 +886,6 @@ window.DEL_CONTENT = {
           }
         ]
       },
-      reprint: {
-        title: "Reimpresión",
-        lede: "La etiqueta no escanea, o el número está mal",
-        blocks: [
-          {
-            type: "step",
-            id: "reprint-stop",
-            photo: "caja de reimpresión",
-            text: "Deténgase. No adivine y no escanee un paquete que no es suyo. Pregunte al encargado en la caja de reimpresión."
-          },
-          {
-            type: "step",
-            id: "reprint-write",
-            photo: "un número de ruta claro en el paquete",
-            text: "Escriba con claridad su número de ruta en cada paquete que escanee, por ejemplo B-27."
-          },
-          {
-            type: "step",
-            id: "reprint-cross",
-            photo: "un número incorrecto tachado",
-            text: "Si el número está mal, táchelo para que quede un solo número."
-          },
-          {
-            type: "banner",
-            tone: "info",
-            text: "Un paquete que no es de su ruta se entrega al encargado, no a otro conductor."
-          },
-          {
-            type: "links",
-            items: [
-              { href: "pickup.html", title: "Recoger paquetes", sub: "Escanee solo su ruta" }
-            ]
-          }
-        ]
-      },
       onboarding: {
         title: "Conductor nuevo",
         lede: "Reglas antes de su primera ruta",
@@ -1044,7 +972,6 @@ zh: {
         { href: "returns.html", icon: "returns", title: "退货", sub: "出库后 24 小时内退回" },
         { href: "missing.html", icon: "missing", title: "少件或拿错包裹", sub: "异常情况" },
         { href: "payment.html", icon: "payment", title: "工资和排班", sub: "怎么发工资" },
-        { href: "reprint.html", icon: "reprint", title: "重印", sub: "标签扫不出来" },
         { href: "support.html", icon: "support", title: "联系司机支持", sub: "WhatsApp" }
       ]
     },
@@ -1418,41 +1345,6 @@ zh: {
               "破损、DNR 或其他问题已经报告经理。",
               "经理问起今天的派送，您已经回复。",
               "手机正在充电，并且您知道明天的取货时间。"
-            ]
-          }
-        ]
-      },
-      reprint: {
-        title: "重印",
-        lede: "标签扫不出来，或编号写错了",
-        blocks: [
-          {
-            type: "step",
-            id: "reprint-stop",
-            photo: "重印处",
-            text: "停下来。不要猜，也不要扫描不属于您的包裹。到重印处问经理。"
-          },
-          {
-            type: "step",
-            id: "reprint-write",
-            photo: "包裹上清楚的路线编号",
-            text: "您扫描的每个包裹都要写清楚路线编号，例如 B-27。"
-          },
-          {
-            type: "step",
-            id: "reprint-cross",
-            photo: "划掉的错误编号",
-            text: "如果编号写错了，划掉它，只留下一个编号。"
-          },
-          {
-            type: "banner",
-            tone: "info",
-            text: "不属于您路线的包裹交给经理，不要交给其他司机。"
-          },
-          {
-            type: "links",
-            items: [
-              { href: "pickup.html", title: "取货", sub: "只扫描自己的路线" }
             ]
           }
         ]

@@ -95,7 +95,7 @@ if (/\+1[\s.-]*\d{3}/.test(blob) || /\b\d{3}[-.\s]\d{3}[-.\s]\d{4}\b/.test(blob)
 const pages = [
   "index.html", "pickup.html", "returns.html", "pod.html", "missing.html",
   "unable-to-finish.html", "payment.html", "support.html", "signoff.html",
-  "reprint.html", "onboarding.html",
+  "onboarding.html",
 ];
 pages.forEach((file) => {
   if (!fs.existsSync(path.join(root, file))) errors.push("missing " + file);

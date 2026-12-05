@@ -134,11 +134,6 @@
       bg: "#4E5D6C",
       fg: "#ffffff",
       svg: '<svg ' + svgAttr + '><path d="M7 4.5h8.2L19 8.2V19.5H7z"/><path d="M15 4.6V8.4h3.6"/><path d="M9 13.2h6M9 16.2h4"/></svg>'
-    },
-    reprint: {
-      bg: "#4E5D6C",
-      fg: "#ffffff",
-      svg: '<svg ' + svgAttr + '><path d="M7.2 8.2V4.8h9.6v3.4"/><path d="M6 8.2h12v5.2H6z"/><path d="M8 13.4h8V19.2H8z"/><path d="M9.2 16h5.6"/></svg>'
     }
   };
 

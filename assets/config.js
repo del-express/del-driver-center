@@ -51,9 +51,6 @@ window.DEL_CONFIG = {
     "missing-report": { photo: "", video: "" },
     "missing-damaged": { photo: "", video: "" },
     "missing-wrong": { photo: "", video: "" },
-    "reprint-stop": { photo: "", video: "" },
-    "reprint-write": { photo: "", video: "" },
-    "reprint-cross": { photo: "", video: "" },
     "onboarding-welcome": { photo: "", video: "" }
   }
 };

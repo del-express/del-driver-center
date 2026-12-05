@@ -32,7 +32,6 @@ PAGES = [
     ("payment.html", "payment.html", "Payment Desk", "工资处", "Payment & Schedule"),
     ("support.html", "support.html", "Support Board", "司机支持", "Contact Driver Support"),
     ("signoff.html", "signoff.html", "Sign-off Desk", "签字台", "Sign-off and exit code"),
-    ("reprint.html", "reprint.html", "Reprint Box", "重印处", "Reprint"),
     ("onboarding.html", "onboarding.html", "Onboarding Desk", "新人培训台", "New driver onboarding"),
 ]
 
