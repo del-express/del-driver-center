@@ -918,6 +918,49 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .btn-secondary:active { background: #f4f6f8; }
 
+.week-forms {
+  display: grid;
+  gap: 10px;
+  margin: 4px 12px 14px;
+}
+
+.week-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--blue);
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.week-range {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.week-btn.is-closed {
+  background: #e7ebef;
+  color: #24303a;
+  border: 1.5px solid #c5ced6;
+}
+
+.week-btn.is-closed strong { color: #5c6770; }
+
+.week-btn.is-closed p {
+  margin: 4px 0 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #24303a;
+}
+
 .contact-btn {
   justify-content: flex-start;
   gap: 12px;

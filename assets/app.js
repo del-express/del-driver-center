@@ -473,12 +473,40 @@
       bankQuietLink();
   }
 
+  function weekSlot(slot) {
+    slot = slot || {};
+    var url = String(slot.url || "").trim();
+    if (!/^https:\/\//i.test(url)) url = "";
+    return { url: url, label: String(slot.label || "").trim() };
+  }
+
+  function weekButton(slot, title) {
+    var data = weekSlot(slot);
+    var name = "<strong>" + esc(title) + "</strong>";
+    var range = data.label ? '<span class="week-range">' + esc(data.label) + "</span>" : "";
+    if (!data.url) {
+      return '<div class="week-btn is-closed">' + name + range +
+        "<p>" + rich(C().weekClosed) + "</p></div>";
+    }
+    return '<a class="week-btn" href="' + esc(data.url) + '" target="_blank" rel="noopener noreferrer">' +
+      name + range + "</a>";
+  }
+
+  function scheduleFormsHtml() {
+    if ((document.body.getAttribute("data-page") || "") !== "schedule") return "";
+    var links = window.DEL_SCHEDULE_LINKS || {};
+    return '<section class="week-forms" aria-label="' + esc(C().thisWeek + " / " + C().nextWeek) + '">' +
+      weekButton(links.thisWeek, C().thisWeek) +
+      weekButton(links.nextWeek, C().nextWeek) +
+      "</section>";
+  }
+
   function renderPage(page) {
     var blocks = renderBlocks(page.blocks);
     return '<a class="back" href="index.html">‹ ' + esc(C().back) + "</a>" +
       '<div class="page-intro"><h1>' + esc(page.title) + "</h1>" +
       (page.lede ? '<p class="lede">' + esc(page.lede) + "</p>" : "") +
-      "</div>" + blocks + pager();
+      "</div>" + scheduleFormsHtml() + blocks + pager();
   }
 
   function pager() {
