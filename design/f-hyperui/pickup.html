@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>取货 · DEL × SpeedX FAY 司机中心</title>
+  <style>
+@font-face {
+  font-family: "Noto Sans CJK SC";
+  src: url("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc") format("collection");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans CJK SC";
+  src: url("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc") format("collection");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Color Emoji";
+  src: url("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf") format("truetype");
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --wa: #25D366;
+  --wa-ink: #0b3d24;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: "Noto Sans CJK SC", "Noto Sans CJK KR", "Noto Color Emoji", sans-serif;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; }
+button { font: inherit; }
+img, svg { display: block; }
+
+.wa-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 12px 14px;
+  text-decoration: none;
+  background: #e9f9ef;
+  border: 2px solid #25D366;
+  color: #0b3d24;
+}
+.wa-icon {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+.wa-icon svg { width: 24px; height: 24px; }
+.wa-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wa-text strong { font-size: 16.5px; font-weight: 700; letter-spacing: 0.01em; }
+.wa-text span { font-size: 13.5px; font-weight: 400; color: #146b3a; }
+
+body { background: #fff7ed; color: #1c1917; font-size: 17px; }
+.app { min-height: 100dvh; }
+.top {
+  background: linear-gradient(160deg, #0ea5e9 0%, #0284c7 55%, #0369a1 100%);
+  color: #fff; padding: 18px 18px 20px; border-radius: 0 0 28px 28px;
+}
+.brand { font-weight: 700; font-size: 18px; }
+.center { font-size: 13.5px; opacity: 0.95; margin-top: 2px; }
+.lang { display: flex; gap: 8px; margin-top: 14px; }
+.lang span {
+  flex: 1; text-align: center; padding: 8px 0; border-radius: 999px;
+  background: rgba(255,255,255,0.18); font-size: 13.5px; font-weight: 700;
+}
+.lang .on { background: #fff; color: #0369a1; }
+.main { padding: 18px 16px 32px; }
+h1 { font-size: 30px; margin: 0 0 4px; }
+.lede { margin: 0 0 16px; color: #44403c; }
+.hours { display: grid; gap: 12px; margin-bottom: 16px; }
+.hour {
+  background: #fff; border-radius: 24px; padding: 16px;
+  display: grid; grid-template-columns: 52px 1fr; gap: 6px 12px;
+  box-shadow: 0 8px 24px rgba(28,25,23,0.06);
+  border: 1px solid #fed7aa;
+}
+.hour .ico {
+  width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center;
+}
+.hour .ico svg { width: 26px; height: 26px; }
+.hour.morning { border-color: #fdba74; }
+.hour.morning .ico { background: #ffedd5; color: #c2410c; }
+.hour.evening { border-color: #c4b5fd; }
+.hour.evening .ico { background: #ede9fe; color: #5b21b6; }
+.hour .k { font-size: 13px; font-weight: 700; }
+.hour.morning .k { color: #c2410c; }
+.hour.evening .k { color: #5b21b6; }
+.hour .t { font-size: 20px; font-weight: 700; }
+.hour p { margin: 0; grid-column: 1 / -1; font-size: 15.5px; }
+.step {
+  background: #fff; border-radius: 24px; padding: 16px; margin-bottom: 12px;
+  box-shadow: 0 8px 24px rgba(28,25,23,0.06); border: 1px solid #e7e5e4;
+}
+.step-num {
+  display: inline-block; background: #e0f2fe; color: #075985;
+  font-weight: 700; font-size: 13px; padding: 5px 12px; border-radius: 999px; margin-bottom: 8px;
+}
+.step p { margin: 0; font-size: 17px; }
+.warn {
+  background: #b91c1c; color: #fff; border-radius: 24px; padding: 16px 18px; margin: 16px 0;
+  box-shadow: 0 8px 20px rgba(185,28,28,0.25);
+}
+.warn p { margin: 0; font-size: 16.5px; }
+.warn em { font-style: normal; font-weight: 700; background: #fff; color: #b91c1c; padding: 0 6px; border-radius: 8px; }
+.navbtns { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; margin: 18px 0; }
+.btn {
+  min-height: 56px; border-radius: 999px; font-weight: 700; font-size: 17px;
+  display: grid; place-items: center; text-decoration: none; border: 0;
+}
+.btn-back { background: #fff; color: #0369a1; border: 2px solid #0284c7; }
+.btn-next { background: #0284c7; color: #fff; }
+.wa-card { border-radius: 24px; }
+.footer { text-align: center; font-size: 12px; color: #57534e; margin: 22px 0 8px; }
+.prompt { font-size: 15px; color: #44403c; margin: 0 0 12px; }
+.cards { display: grid; gap: 10px; }
+.card {
+  display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center;
+  background: #fff; border-radius: 24px; padding: 12px 14px; min-height: 76px;
+  text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(28,25,23,0.06);
+  border: 1px solid #e7e5e4;
+}
+.card .ico {
+  width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center;
+}
+.card .ico svg { width: 26px; height: 26px; }
+.card:nth-child(1) .ico { background: #dbeafe; color: #1d4ed8; }
+.card:nth-child(2) .ico { background: #ffedd5; color: #c2410c; }
+.card:nth-child(3) .ico { background: #d1fae5; color: #047857; }
+.card:nth-child(4) .ico { background: #ede9fe; color: #6d28d9; }
+.card:nth-child(5) .ico { background: #fce7f3; color: #be185d; }
+.card:nth-child(6) .ico { background: #fee2e2; color: #b91c1c; }
+.card:nth-child(7) .ico { background: #e0f2fe; color: #0369a1; }
+.card:nth-child(8) .ico { background: #fef3c7; color: #b45309; }
+.card:nth-child(9) .ico { background: #e2e8f0; color: #334155; }
+.card h2 { margin: 0; font-size: 16.5px; }
+.card p { margin: 2px 0 0; font-size: 13.5px; color: #44403c; }
+.card .chev { color: #a8a29e; font-size: 22px; font-weight: 700; }
+.card.prom {
+  background: #0ea5e9; color: #fff; border-color: #0ea5e9; grid-template-columns: 52px 1fr;
+  box-shadow: 0 10px 24px rgba(14,165,233,0.28);
+}
+.card.prom .ico { background: rgba(255,255,255,0.22); color: #fff; }
+.card.prom p { color: #e0f2fe; }
+.card.prom .chev { display: none; }
+.bank {
+  display: grid; place-items: center; min-height: 56px; border-radius: 999px;
+  background: #ea580c; color: #fff; font-weight: 700; font-size: 16.5px; text-decoration: none;
+}
+</style>
+</head>
+<body class="">
+  <div class="app">
+    <header class="top">
+      <div class="brand">DEL × SpeedX</div>
+      <div class="center">FAY 司机中心</div>
+      <div class="lang " role="tablist" aria-label="语言">
+      <span>English</span><span>Español</span><span class="on" aria-current="true">中文</span>
+    </div>
+    </header>
+    <main class="main">
+      <h1>取货</h1>
+      <p class="lede">怎么取包裹</p>
+      <section class="hours" aria-label="仓库取货时间">
+        <article class="hour morning">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></div>
+          <div>
+            <div class="k">早上取货</div>
+            <div class="t">6:30 – 8:00</div>
+          </div>
+          <p>6:30 开门。8:00 前没取货，就视为今天不派送。有特殊原因，请在 8:00 前告诉 WhatsApp 客服。</p>
+        </article>
+        <article class="hour evening">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg></div>
+          <div>
+            <div class="k">晚上取货</div>
+            <div class="t">晚上 7:00 前到达</div>
+          </div>
+          <p>晚上 7:00 以后，取货改到第二天早上。</p>
+        </article>
+      </section>
+      <article class="step">
+        <div class="step-num">第 2 步 / 共 7 步</div>
+        <p>路线和货量由系统根据你的出勤和妥投率安排，区域由系统画线分配。周末出勤的司机优先选路线。当天路线不能更改。<strong>到了仓库再点「接受路线」，没到仓库前不要点。</strong></p>
+      </article>
+      <article class="step">
+        <div class="step-num">第 4 步 / 共 7 步</div>
+        <p>只扫你自己路线上的包裹。扫到别人的包裹，交给仓库管理人员。取货位置太挤的话，可以找仓库工作人员把你的货挪到宽敞的地方。</p>
+      </article>
+      <aside class="warn" role="alert">
+        <p><strong>⚠️ 重要：离开仓库前，必须当场清点包裹数量并签字。</strong> 签字之后才能拿到出门码，开始路线之前必须有这个码。一旦包裹装车、扫描出库、路线开始后，再有丢失仓库不负责，每个丢失包裹最高罚款 <em>$65</em>。</p>
+      </aside>
+            <div class="navbtns">
+        <a class="btn btn-back" href="home.html">返回</a>
+        <a class="btn btn-next" href="#">下一步</a>
+      </div>
+      <a class="wa-card" href="https://wa.me/15558754974?text=SpeedX-FAY%20driver%0AMy%20full%20name%20is%20%3A">
+      <span class="wa-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></span>
+      <span class="wa-text"><strong>WhatsApp 司机支持</strong><span>点这里发消息给客服</span></span>
+    </a>
+      <p class="footer">Desert Express Logistics Inc. | FAY Operations</p>
+    </main>
+  </div>
+</body>
+</html>

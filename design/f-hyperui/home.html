@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FAY 司机中心 · DEL × SpeedX</title>
+  <style>
+@font-face {
+  font-family: "Noto Sans CJK SC";
+  src: url("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc") format("collection");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans CJK SC";
+  src: url("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc") format("collection");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Color Emoji";
+  src: url("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf") format("truetype");
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --wa: #25D366;
+  --wa-ink: #0b3d24;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: "Noto Sans CJK SC", "Noto Sans CJK KR", "Noto Color Emoji", sans-serif;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; }
+button { font: inherit; }
+img, svg { display: block; }
+
+.wa-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 12px 14px;
+  text-decoration: none;
+  background: #e9f9ef;
+  border: 2px solid #25D366;
+  color: #0b3d24;
+}
+.wa-icon {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+.wa-icon svg { width: 24px; height: 24px; }
+.wa-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wa-text strong { font-size: 16.5px; font-weight: 700; letter-spacing: 0.01em; }
+.wa-text span { font-size: 13.5px; font-weight: 400; color: #146b3a; }
+
+body { background: #fff7ed; color: #1c1917; font-size: 17px; }
+.app { min-height: 100dvh; }
+.top {
+  background: linear-gradient(160deg, #0ea5e9 0%, #0284c7 55%, #0369a1 100%);
+  color: #fff; padding: 18px 18px 20px; border-radius: 0 0 28px 28px;
+}
+.brand { font-weight: 700; font-size: 18px; }
+.center { font-size: 13.5px; opacity: 0.95; margin-top: 2px; }
+.lang { display: flex; gap: 8px; margin-top: 14px; }
+.lang span {
+  flex: 1; text-align: center; padding: 8px 0; border-radius: 999px;
+  background: rgba(255,255,255,0.18); font-size: 13.5px; font-weight: 700;
+}
+.lang .on { background: #fff; color: #0369a1; }
+.main { padding: 18px 16px 32px; }
+h1 { font-size: 30px; margin: 0 0 4px; }
+.lede { margin: 0 0 16px; color: #44403c; }
+.hours { display: grid; gap: 12px; margin-bottom: 16px; }
+.hour {
+  background: #fff; border-radius: 24px; padding: 16px;
+  display: grid; grid-template-columns: 52px 1fr; gap: 6px 12px;
+  box-shadow: 0 8px 24px rgba(28,25,23,0.06);
+  border: 1px solid #fed7aa;
+}
+.hour .ico {
+  width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center;
+}
+.hour .ico svg { width: 26px; height: 26px; }
+.hour.morning { border-color: #fdba74; }
+.hour.morning .ico { background: #ffedd5; color: #c2410c; }
+.hour.evening { border-color: #c4b5fd; }
+.hour.evening .ico { background: #ede9fe; color: #5b21b6; }
+.hour .k { font-size: 13px; font-weight: 700; }
+.hour.morning .k { color: #c2410c; }
+.hour.evening .k { color: #5b21b6; }
+.hour .t { font-size: 20px; font-weight: 700; }
+.hour p { margin: 0; grid-column: 1 / -1; font-size: 15.5px; }
+.step {
+  background: #fff; border-radius: 24px; padding: 16px; margin-bottom: 12px;
+  box-shadow: 0 8px 24px rgba(28,25,23,0.06); border: 1px solid #e7e5e4;
+}
+.step-num {
+  display: inline-block; background: #e0f2fe; color: #075985;
+  font-weight: 700; font-size: 13px; padding: 5px 12px; border-radius: 999px; margin-bottom: 8px;
+}
+.step p { margin: 0; font-size: 17px; }
+.warn {
+  background: #b91c1c; color: #fff; border-radius: 24px; padding: 16px 18px; margin: 16px 0;
+  box-shadow: 0 8px 20px rgba(185,28,28,0.25);
+}
+.warn p { margin: 0; font-size: 16.5px; }
+.warn em { font-style: normal; font-weight: 700; background: #fff; color: #b91c1c; padding: 0 6px; border-radius: 8px; }
+.navbtns { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; margin: 18px 0; }
+.btn {
+  min-height: 56px; border-radius: 999px; font-weight: 700; font-size: 17px;
+  display: grid; place-items: center; text-decoration: none; border: 0;
+}
+.btn-back { background: #fff; color: #0369a1; border: 2px solid #0284c7; }
+.btn-next { background: #0284c7; color: #fff; }
+.wa-card { border-radius: 24px; }
+.footer { text-align: center; font-size: 12px; color: #57534e; margin: 22px 0 8px; }
+.prompt { font-size: 15px; color: #44403c; margin: 0 0 12px; }
+.cards { display: grid; gap: 10px; }
+.card {
+  display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center;
+  background: #fff; border-radius: 24px; padding: 12px 14px; min-height: 76px;
+  text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(28,25,23,0.06);
+  border: 1px solid #e7e5e4;
+}
+.card .ico {
+  width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center;
+}
+.card .ico svg { width: 26px; height: 26px; }
+.card:nth-child(1) .ico { background: #dbeafe; color: #1d4ed8; }
+.card:nth-child(2) .ico { background: #ffedd5; color: #c2410c; }
+.card:nth-child(3) .ico { background: #d1fae5; color: #047857; }
+.card:nth-child(4) .ico { background: #ede9fe; color: #6d28d9; }
+.card:nth-child(5) .ico { background: #fce7f3; color: #be185d; }
+.card:nth-child(6) .ico { background: #fee2e2; color: #b91c1c; }
+.card:nth-child(7) .ico { background: #e0f2fe; color: #0369a1; }
+.card:nth-child(8) .ico { background: #fef3c7; color: #b45309; }
+.card:nth-child(9) .ico { background: #e2e8f0; color: #334155; }
+.card h2 { margin: 0; font-size: 16.5px; }
+.card p { margin: 2px 0 0; font-size: 13.5px; color: #44403c; }
+.card .chev { color: #a8a29e; font-size: 22px; font-weight: 700; }
+.card.prom {
+  background: #0ea5e9; color: #fff; border-color: #0ea5e9; grid-template-columns: 52px 1fr;
+  box-shadow: 0 10px 24px rgba(14,165,233,0.28);
+}
+.card.prom .ico { background: rgba(255,255,255,0.22); color: #fff; }
+.card.prom p { color: #e0f2fe; }
+.card.prom .chev { display: none; }
+.bank {
+  display: grid; place-items: center; min-height: 56px; border-radius: 999px;
+  background: #ea580c; color: #fff; font-weight: 700; font-size: 16.5px; text-decoration: none;
+}
+</style>
+</head>
+<body class="home">
+  <div class="app">
+    <header class="top">
+      <div class="brand">DEL × SpeedX</div>
+      <div class="center">FAY 司机中心</div>
+      <div class="lang " role="tablist" aria-label="语言">
+      <span>English</span><span>Español</span><span class="on" aria-current="true">中文</span>
+    </div>
+    </header>
+    <main class="main">
+      <h1>司机说明与帮助</h1>
+      <p class="prompt">您需要哪方面的帮助？</p>
+      <div class="cards featured">
+        <a class="card prom" href="#">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.2a6.5 6.5 0 0 1 13 0"/></svg></span>
+          <span><h2>新司机？从这里开始</h2><p>第一天按这个顺序做</p></span>
+          
+        </a>
+      </div>
+      <a class="bank" href="#">提交或更新银行信息</a>
+      <div class="cards">
+        <a class="card" href="#">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3.5V7M16 3.5V7M3.5 10h17"/></svg></span>
+          <span><h2>预约取货</h2><p>下周的送货统计表</p></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="card" href="pickup.html">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 7.5v9L12 21l7.5-4.5v-9L12 3z"/><path d="M12 12 4.5 7.5M12 12l7.5-4.5M12 12v9"/></svg></span>
+          <span><h2>取货</h2><p>取货、清点并签字</p></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="card" href="#">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h4l2-2h4l2 2h4v11H4V8z"/><circle cx="12" cy="13.5" r="3.2"/></svg></span>
+          <span><h2>派送和 POD</h2><p>每个投递点拍三张照片</p></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="card" href="#">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h8.5L20 8v12.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M15 3.5V8h5M8.5 13.5l2 2 5-5"/></svg></span>
+          <span><h2>收工</h2><p>派送结束后核对</p></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="card" href="#">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11v8H3z"/><path d="M14 11h3.5L20 14v2h-6v-5z"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="16.5" cy="18.5" r="1.8"/></svg></span>
+          <span><h2>路线做不完</h2><p>晚上 10 点前怎么做</p></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="card" href="#">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 4 11l4 4"/><path d="M4 11h11a5 5 0 1 1 0 10H9"/></svg></span>
+          <span><h2>退货</h2><p>出库后 24 小时内退回</p></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="card" href="#">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg></span>
+          <span><h2>少件或拿错包裹</h2><p>异常情况</p></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="card" href="#">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span>
+          <span><h2>工资和排班</h2><p>怎么发工资</p></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+      </div>
+      <a class="wa-card" href="https://wa.me/15558754974?text=SpeedX-FAY%20driver%0AMy%20full%20name%20is%20%3A">
+      <span class="wa-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></span>
+      <span class="wa-text"><strong>WhatsApp 司机支持</strong><span>点这里发消息给客服</span></span>
+    </a>
+      <p class="footer">Desert Express Logistics Inc. | FAY Operations</p>
+    </main>
+  </div>
+</body>
+</html>
