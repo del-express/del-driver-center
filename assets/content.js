@@ -38,7 +38,7 @@ window.DEL_CONTENT = {
       prompt: "What do you need help with?",
       support: "Contact Driver Support",
       cards: [
-        { href: "onboarding.html", icon: "start", prominent: true, bank: true, title: "New driver? Start here", sub: "Your first day, in order" },
+        { href: "onboarding.html", icon: "start", prominent: true, title: "New driver? Start here", sub: "Your first day, in order" },
         { href: "schedule.html", icon: "schedule", title: "Schedule Your Pickup", sub: "Next week's delivery form" },
         { href: "pickup.html", icon: "pickup", title: "Package Pickup", sub: "Pick up, count, and sign" },
         { href: "pod.html", icon: "pod", title: "Delivery & POD", sub: "Three photos at every stop" },
@@ -525,7 +525,7 @@ window.DEL_CONTENT = {
       prompt: "¿En qué necesita ayuda?",
       support: "Soporte para conductores (Driver Support)",
       cards: [
-        { href: "onboarding.html", icon: "start", prominent: true, bank: true, title: "¿Conductor nuevo? Empiece aquí", sub: "Su primer día, en orden" },
+        { href: "onboarding.html", icon: "start", prominent: true, title: "¿Conductor nuevo? Empiece aquí", sub: "Su primer día, en orden" },
         { href: "schedule.html", icon: "schedule", title: "Programe su recolección", sub: "Formulario de la próxima semana" },
         { href: "pickup.html", icon: "pickup", title: "Recoger paquetes", sub: "Recoja, cuente y firme" },
         { href: "pod.html", icon: "pod", title: "Entrega y POD", sub: "Tres fotos en cada parada" },
@@ -1012,7 +1012,7 @@ zh: {
       prompt: "您需要哪方面的帮助？",
       support: "联系司机支持",
       cards: [
-        { href: "onboarding.html", icon: "start", prominent: true, bank: true, title: "新司机？从这里开始", sub: "第一天按这个顺序做" },
+        { href: "onboarding.html", icon: "start", prominent: true, title: "新司机？从这里开始", sub: "第一天按这个顺序做" },
         { href: "schedule.html", icon: "schedule", title: "预约取货", sub: "下周的送货统计表" },
         { href: "pickup.html", icon: "pickup", title: "取货", sub: "取货、清点并签字" },
         { href: "pod.html", icon: "pod", title: "派送和 POD", sub: "每个投递点拍三张照片" },

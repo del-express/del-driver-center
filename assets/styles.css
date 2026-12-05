@@ -198,6 +198,17 @@ button { -webkit-tap-highlight-color: transparent; }
 .home-card-prominent .chevron { color: #1aa3ff; }
 .home-card-prominent:active { background: #1a2333; }
 
+.home-card-wa {
+  background: #e7f8ee;
+  border-color: #25d366;
+}
+
+.home-card-wa .home-card-title { color: #075e54; }
+.home-card-wa .home-card-sub { color: #075e54; }
+.home-card-wa .chevron { color: #128c7e; }
+.home-card-wa:active { background: #d8f3e4; }
+.home-card-wa .icon { background: transparent; }
+
 .icon {
   width: 48px;
   height: 48px;
@@ -260,18 +271,34 @@ button { -webkit-tap-highlight-color: transparent; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   min-height: 44px;
   margin: 4px 0 2px;
   padding: 6px 12px;
-  color: #0b6ea8;
+  color: #075e54;
   font-size: 0.95rem;
   font-weight: 800;
   text-decoration: none;
 }
 
+.footer-wa svg { flex: none; }
+
 .footer-wa:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid #25d366;
   outline-offset: 2px;
+}
+
+.bank-quiet {
+  margin: 6px 16px 2px;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.bank-quiet a {
+  color: #5c6770;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .new-driver-block .bank-home {
@@ -659,7 +686,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .wa-inline {
-  color: #056199;
+  color: #075e54;
   font-weight: 800;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -881,6 +908,16 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .btn:active { background: #4db6ff; }
 
+.btn-secondary {
+  background: #fff;
+  color: var(--navy);
+  border: 1.5px solid #c5ced6;
+  box-shadow: var(--shadow);
+  font-weight: 700;
+}
+
+.btn-secondary:active { background: #f4f6f8; }
+
 .contact-btn {
   justify-content: flex-start;
   gap: 12px;
@@ -908,6 +945,28 @@ button { -webkit-tap-highlight-color: transparent; }
   place-items: center;
   flex: none;
 }
+
+.contact-btn-wa {
+  background: #e7f8ee;
+  border-color: #25d366;
+  color: #075e54;
+}
+
+.contact-btn-wa strong { color: #075e54; }
+
+.contact-btn-wa small { color: #075e54; }
+
+.contact-btn-wa .contact-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+}
+
+.contact-btn-wa:active { background: #d8f3e4; }
+
+main > .contact-btn-wa:first-child { margin-top: 12px; }
 
 .todo {
   margin: 4px 12px 14px;
