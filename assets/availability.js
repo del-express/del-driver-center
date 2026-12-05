@@ -11,7 +11,7 @@
       kicker: "DEL × SpeedX · FAY", title: "Weekly Availability", sub: "Select how many packages you can deliver each day",
       name: "Full Name", nameHint: "The name you used at onboarding", phone: "Phone Number", pin: "Driver PIN",
       pinHint: "Only if the warehouse gave you a PIN", days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      weekend: "Delivering on weekends boosts your Tier priority.", submit: "Submit availability", sending: "Sending…",
+      weekend: "Delivering on weekends boosts your Tier priority.", submit: "Submit Availability", sending: "Sending…",
       openUntil: "Open · closes {t}", closedNext: "Not open yet · opens {t}", closed: "Submissions are closed for this week.",
       loading: "Loading this week's schedule…", notConnected: "Weekly availability is not connected yet. Contact WhatsApp Support for this week's schedule.",
       loadFail: "Could not load this week. Check your connection and try again.", retry: "Try again",
@@ -27,7 +27,11 @@
       noFuture: "No remaining days this week.",
       unavailable: "This week's form is not available yet.",
       backWeeks: "Back to This week / Next week",
-      chooseWeek: "Choose a week"
+      chooseWeek: "Choose a week",
+      daysShort: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      fillAll: "All {v}",
+      workingDaysLabel: "Working Days",
+      capacityLabel: "Minimum Capacity"
     },
     es: {
       kicker: "DEL × SpeedX · FAY", title: "Disponibilidad semanal", sub: "Seleccione cuántos paquetes puede entregar cada día",
@@ -49,7 +53,11 @@
       noFuture: "No quedan días esta semana.",
       unavailable: "El formulario de esta semana aún no está disponible.",
       backWeeks: "Volver a Esta semana / Próxima semana",
-      chooseWeek: "Elija una semana"
+      chooseWeek: "Elija una semana",
+      daysShort: ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
+      fillAll: "Todo {v}",
+      workingDaysLabel: "Días de trabajo",
+      capacityLabel: "Capacidad mínima"
     },
     zh: {
       kicker: "DEL × SpeedX · FAY", title: "每周排班", sub: "选择你每天能送多少件",
@@ -71,7 +79,11 @@
       noFuture: "本周已经没有可填的日期。",
       unavailable: "本周排班暂不可用。",
       backWeeks: "返回本周 / 下周",
-      chooseWeek: "选择一周"
+      chooseWeek: "选择一周",
+      daysShort: ["周一", "周二", "周三", "周四", "周五", "周六", "周日"],
+      fillAll: "全部 {v}",
+      workingDaysLabel: "出勤天数",
+      capacityLabel: "最低运力"
     }
   };
   // Server error codes → localized text. The server's generic identity message is
@@ -126,7 +138,30 @@
       return { key: k, iso: "2026-12-" + pad(d), md: "12/" + pad(d) };
     });
   }
-  function currentWeek() { return S.selected === "this" ? (S.payload && S.payload.thisWeek) : (S.payload && S.payload.nextWeek); }
+  
+  function dateShort(d) {
+    if (!d) return "";
+    if (d.md) return String(d.md).replace(/\b0(\d)/g, "$1");
+    if (d.iso) {
+      var p = String(d.iso).split("-");
+      return Number(p[1]) + "/" + Number(p[2]);
+    }
+    return "";
+  }
+  function fillVals() { return { "0": 0, "100+": 100, "150+": 150, "200+": 200 }; }
+  function liveSummary(w) {
+    var keys = editableKeys(w), vol = fillVals(), work = 0, cap = 0, filled = 0;
+    keys.forEach(function (k) {
+      var v = S.picks[k];
+      if (!v) return;
+      filled++;
+      if (v !== "0") work++;
+      cap += vol[v] || 0;
+    });
+    return { work: work, total: keys.length, cap: cap, filled: filled };
+  }
+
+function currentWeek() { return S.selected === "this" ? (S.payload && S.payload.thisWeek) : (S.payload && S.payload.nextWeek); }
   function editableKeys(w) {
     if (w && w.editableDays && w.editableDays.length) return w.editableDays;
     return KEYS.slice();
@@ -276,6 +311,7 @@
     var x = t();
     var html = '<div class="wa-help">';
     html += "<p>" + esc(x.pickSub) + "</p>";
+    if (w) html += "<p>" + esc(x.weekend) + "</p>";
     if (w && w.firstSubmitOnly) html += "<p>" + waText(x.firstOnly) + "</p>";
     if (w && w.firstSubmitOnly && (w.lockedDays || []).length) html += '<p class="wa-late-note">' + esc(x.lateNote) + "</p>";
     html += "</div>";
@@ -314,12 +350,10 @@
   function formView(w) {
     var x = t();
     w = attachMeta(w);
-    var kindLabel = S.selected === "this"
-      ? '<p class="wa-week-kind">' + esc(x.thisWeek) + "</p>"
-      : '<p class="wa-week-kind">' + esc(x.nextWeek) + "</p>";
-    // Compact head: week name, dates, open/closed. Rules go below the form.
-    var html = backLink() + kindLabel + (w ? '<p class="wa-week">' + esc(weekLabel(w)) + "</p>" : "") + stateLine(w);
-    if (!w || !w.open) return html + helpBlock(w) + backupLink(w);
+    var html = backLink() +
+      '<h2 class="wa-title">' + esc(x.title) + "</h2>" +
+      (w ? '<p class="wa-form-sub">' + esc(weekLabel(w)) + "</p>" : "");
+    if (!w || !w.open) return html + stateLine(w) + helpBlock(w) + backupLink(w);
     html += '<form class="wa-form" novalidate autocomplete="on">' +
       '<label class="wa-field">' + esc(x.name) + '<input name="fullName" autocomplete="name" maxlength="80" value="' + esc(S.name) + '"><span class="wa-hint">' + esc(x.nameHint) + "</span></label>" +
       '<label class="wa-field">' + esc(x.phone) + '<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="' + esc(S.phone) + '"></label>' +
@@ -327,21 +361,35 @@
         (w.pin === "if_set" ? '<span class="wa-hint">' + esc(x.pinHint) + "</span>" : "") + "</label>" : "") +
       '<div class="wa-hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>';
     var keys = editableKeys(w);
+    var fills = ["100+", "150+", "200+"];
+    html += '<div class="wa-fills" role="group" aria-label="' + esc(x.fillAll.replace("{v}", "")) + '">';
+    fills.forEach(function (o) {
+      html += '<button type="button" class="wa-fill" data-wa="fill-all" data-val="' + esc(o) + '">' + esc(x.fillAll.replace("{v}", o)) + "</button>";
+    });
+    html += "</div>";
     (w.dates || []).forEach(function (d, i) {
       var k = KEYS[i];
       if (keys.indexOf(k) < 0) return;
+      var short = (x.daysShort || x.days)[i];
       html += '<div class="wa-day' + (S.missing[k] ? " is-missing" : "") + '" role="group" aria-label="' + esc(x.days[i]) + '">' +
-        '<div class="wa-day-head"><span class="wa-day-name">' + esc(x.days[i]) + '</span><span class="wa-day-date">' + esc(d.md) + "</span></div>" +
-        (i >= 5 ? '<p class="wa-day-note">' + esc(x.weekend) + "</p>" : "") + '<div class="wa-opts">' +
+        '<div class="wa-day-label"><span class="wa-day-name">' + esc(short) + '</span><span class="wa-day-date">' + esc(dateShort(d)) + "</span></div>" +
+        '<div class="wa-opts">' +
         (w.options || ["0", "100+", "150+", "200+"]).map(function (o) {
           return '<button type="button" class="wa-opt" data-day="' + k + '" data-val="' + esc(o) + '" aria-pressed="' + (S.picks[k] === o) + '">' + esc(o) + "</button>";
         }).join("") + "</div></div>";
     });
+    var sum = liveSummary(w);
+    html += '<hr class="wa-sum-rule">' +
+      '<div class="wa-sum">' +
+      '<div><div class="wa-sum-label">' + esc(x.workingDaysLabel) + '</div><div class="wa-sum-val">' + sum.work + " / " + sum.total + "</div></div>" +
+      '<div><div class="wa-sum-label">' + esc(x.capacityLabel) + '</div><div class="wa-sum-val">' + sum.cap + "</div></div>" +
+      "</div>";
     html += (S.err ? '<p class="wa-err" role="alert">' + waText(S.err) + "</p>" : "") +
       '<button class="wa-submit" type="submit"' + (S.sending ? " disabled" : "") + ">" + esc(S.sending ? x.sending : x.submit) + "</button></form>" +
       helpBlock(w) + backupLink(w);
     return html;
   }
+
   function doneView(r) {
     var x = t(), w = attachMeta(currentWeek()) || {};
     var dates = r.dates || w.dates || [];
@@ -379,10 +427,25 @@
   function bind() {
     root.addEventListener("click", function (e) {
       var opt = e.target.closest(".wa-opt");
-      if (opt) { S.picks[opt.getAttribute("data-day")] = opt.getAttribute("data-val"); delete S.missing[opt.getAttribute("data-day")]; draw(); return; }
+      if (opt) {
+        var y = window.scrollY;
+        S.picks[opt.getAttribute("data-day")] = opt.getAttribute("data-val");
+        delete S.missing[opt.getAttribute("data-day")];
+        draw();
+        window.scrollTo(0, y);
+        return;
+      }
       var a = e.target.closest("[data-wa]");
       if (!a) return;
       var act = a.getAttribute("data-wa");
+      if (act === "fill-all") {
+        var y2 = window.scrollY, val = a.getAttribute("data-val"), w = attachMeta(currentWeek());
+        editableKeys(w).forEach(function (k) { S.picks[k] = val; delete S.missing[k]; });
+        S.err = "";
+        draw();
+        window.scrollTo(0, y2);
+        return;
+      }
       if (act === "pick-this" || act === "pick-next") {
         S.selected = act === "pick-this" ? "this" : "next";
         S.err = ""; S.picks = {}; S.missing = {}; S.done = null;
