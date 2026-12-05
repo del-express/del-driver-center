@@ -617,6 +617,13 @@
     var title = pageId === "schedule" ? weeklyName() : page.title;
     var blocks = renderBlocks(page.blocks);
     var lead = page.lede ? '<p class="lede">' + esc(page.lede) + "</p>" : "";
+    if (pageId === "schedule") {
+      return '<a class="back" href="index.html">‹ ' + esc(C().back) + "</a>" +
+        '<div class="page-intro"><h1>' + esc(title) + "</h1></div>" +
+        '<div id="wa-root"></div>' +
+        renderBlocks((page.blocks || []).filter(function (b) { return b.type === "contact"; })) +
+        pager();
+    }
     return '<a class="back" href="index.html">‹ ' + esc(C().back) + "</a>" +
       '<div class="page-intro"><h1>' + esc(title) + "</h1>" +
       lead +
@@ -964,6 +971,7 @@
       document.title = shown + " · DEL × SpeedX FAY";
     }
     app.innerHTML = header(isHome) + "<main>" + main + "</main>" + footerHtml(dict) + tabBar(pageId);
+    if (pageId === "schedule" && window.DEL_AVAILABILITY) window.DEL_AVAILABILITY.mount(document.getElementById("wa-root"), lang);
     if (y) window.scrollTo(0, y);
   }
 
