@@ -92,7 +92,7 @@ The New driver page already has the 8:00 AM rule, the morning and evening hours,
 - Tap Accept Route only after arriving at the warehouse.
 - What to do at 10:00 PM if the route is not finished.
 - The 48-hour appeal on a return fine.
-- Asking a business for its QR code.
+- PUDO stores only: scan the store QR code (regular business addresses follow SpeedX POD Standards Guide p. 19).
 - Which POD photos are not accepted.
 - The warehouse safety list.
 - Filling in the weekly schedule form.

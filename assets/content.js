@@ -277,11 +277,6 @@ window.DEL_CONTENT = {
             text: "Take a photo that shows where you placed the package."
           },
           {
-            type: "banner",
-            tone: "info",
-            text: "At a business address, ask the business to show its QR code before you deliver. No QR code means bring the package back to the warehouse."
-          },
-          {
             type: "gallery",
             title: "Not accepted",
             note: "Do not send photos like these.",
@@ -795,11 +790,6 @@ window.DEL_CONTENT = {
             text: "Tome una foto que muestre dónde dejó el paquete."
           },
           {
-            type: "banner",
-            tone: "info",
-            text: "En una dirección de negocio, pida que le muestren su código QR antes de entregar. Si no hay código QR, lleve el paquete de vuelta al almacén."
-          },
-          {
             type: "gallery",
             title: "No se acepta",
             note: "No envíe fotos como estas.",
@@ -1311,11 +1301,6 @@ zh: {
             heading: "第三张：放置位置",
             photo: "包裹放置的位置",
             text: "拍一张能看出包裹放在哪里的照片。"
-          },
-          {
-            type: "banner",
-            tone: "info",
-            text: "商业地址必须先请商家出示二维码，才能投递。没有二维码，就把包裹带回仓库。"
           },
           {
             type: "gallery",
