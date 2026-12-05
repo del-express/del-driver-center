@@ -47,3 +47,17 @@
   font-size: 13px;
   font-weight: 600;
 }
+
+.wa-weeks { display:grid; gap:10px; margin-top:14px; }
+.wa-week-btn { display:flex; flex-direction:column; align-items:flex-start; width:100%; text-align:left; padding:14px 16px; border:1px solid var(--tint-3); border-radius:14px; background:#fff; color:var(--ink); font:inherit; }
+button.wa-week-btn { cursor:pointer; }
+button.wa-week-btn:focus { outline:2px solid #14213d; outline-offset:1px; }
+.wa-week-btn.is-open { border-color:#14213d; }
+.wa-week-btn.is-unavailable { opacity:.7; }
+.wa-week-btn-kicker { font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#6b7280; }
+.wa-week-btn-title { font-size:18px; font-weight:800; margin-top:2px; }
+.wa-week-btn-state { margin-top:6px; font-size:14px; font-weight:600; color:#3f3f46; }
+.wa-week-btn.is-open .wa-week-btn-state { color:#05603a; }
+.wa-week-kind { margin:10px 0 0; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#14213d; }
+.wa-late-note { margin:10px 0 0; padding:8px 12px; border-radius:12px; background:#fff7ed; color:#9a3412; font-size:13px; font-weight:600; }
+.wa-back { display:inline-block; margin:0 0 8px; padding:0; border:0; background:none; color:#14213d; font-size:14px; font-weight:700; cursor:pointer; }
