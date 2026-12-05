@@ -57,7 +57,7 @@ button.wa-week-btn:focus { outline:2px solid #14213d; outline-offset:1px; }
 .wa-week-btn-title { font-size:18px; font-weight:800; margin-top:2px; }
 .wa-week-btn-state { margin-top:6px; font-size:14px; font-weight:600; color:#3f3f46; }
 .wa-week-btn.is-open .wa-week-btn-state { color:#05603a; }
-.wa-week-kind { margin:0; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#14213d; }
+.wa-week-kind { margin:0; font-size:16px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; color:#14213d; }
 .wa-late-note { margin:10px 0 0; padding:8px 12px; border-radius:12px; background:#fff7ed; color:#9a3412; font-size:13px; font-weight:600; }
 .wa-back { display:inline-block; margin:0 0 8px; padding:0; border:0; background:none; color:#14213d; font-size:14px; font-weight:700; cursor:pointer; }
 
@@ -79,7 +79,7 @@ body[data-page="schedule"] .wa-card { margin-top: 8px; }
   color: #065f46;
   padding: 16px;
 }
-.wa-week-btn.is-next .wa-week-btn-kicker { color: #047857; }
+.wa-week-btn.is-next .wa-week-btn-kicker { color: #047857; font-size: 16px; letter-spacing: .03em; }
 .wa-week-btn.is-next .wa-week-btn-title { color: #065f46; font-size: 20px; }
 .wa-week-btn.is-next .wa-week-btn-state { color: #047857; font-weight: 700; }
 button.wa-week-btn.is-next:focus { outline: 2px solid #065f46; outline-offset: 2px; }
@@ -97,7 +97,8 @@ button.wa-week-btn.is-next:focus { outline: 2px solid #065f46; outline-offset: 2
   gap: 2px 10px;
 }
 .wa-week-btn.is-this .wa-week-btn-kicker {
-  font-size: 11px;
+  font-size: 14px;
+  letter-spacing: .03em;
   color: #6b7280;
   margin-right: 2px;
 }
