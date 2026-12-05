@@ -56,6 +56,12 @@ window.DEL_CONTENT = {
         lede: "How to pick up packages",
         blocks: [
           {
+            type: "banner",
+            tone: "important",
+            title: "Pickup stops at 8:00 AM",
+            text: "The warehouse stops pickup at 8:00 AM every day. If you have a route in the app and have not picked up by 8:00 AM, we will treat it as you are not delivering today, and your route will be assigned to another driver. If you have a special reason, tell WhatsApp Support before 8:00 AM. Drivers without a route who want to deliver can contact WhatsApp Support or come to the warehouse after 8:00 AM to check for remaining routes (first come, first served)."
+          },
+          {
             type: "list",
             tone: "info",
             title: "Warehouse hours",
@@ -63,7 +69,7 @@ window.DEL_CONTENT = {
               "Afternoon pickup: be at the warehouse before 7:00 PM.",
               "After 7:00 PM, all pickup moves to the next morning.",
               "The warehouse opens at 6:30 AM.",
-              "No pickup after 9:00 AM."
+              "The warehouse stops pickup at 8:00 AM."
             ]
           },
           {
@@ -468,7 +474,8 @@ window.DEL_CONTENT = {
             tone: "info",
             title: "Your first day, in order",
             items: [
-              "Arrive on time. Afternoon pickup is before 7:00 PM. After 7:00 PM, pickup moves to the next morning. The warehouse opens at 6:30 AM. No pickup after 9:00 AM.",
+              "The warehouse stops pickup at 8:00 AM every day. If you have a route in the app and have not picked up by 8:00 AM, we will treat it as you are not delivering today, and your route will be assigned to another driver. If you have a special reason, tell WhatsApp Support before 8:00 AM. Drivers without a route who want to deliver can contact WhatsApp Support or come to the warehouse after 8:00 AM to check for remaining routes (first come, first served).",
+              "Arrive on time. Afternoon pickup is before 7:00 PM. After 7:00 PM, pickup moves to the next morning. The warehouse opens at 6:30 AM. The warehouse stops pickup at 8:00 AM.",
               "Ask the warehouse manager for the Driver Assignment Sheet.",
               "Tap Optimize, then scan only your packages and write your route number on each one, for example B-27.",
               "Lay the packages in columns of 10, top to bottom.",
@@ -548,6 +555,12 @@ window.DEL_CONTENT = {
         lede: "Cómo recoger los paquetes",
         blocks: [
           {
+            type: "banner",
+            tone: "important",
+            title: "La recolección termina a las 8:00 AM",
+            text: "El almacén deja de entregar paquetes a las 8:00 AM todos los días. Si tienes una ruta en la app y no has recogido antes de las 8:00 AM, se considerará que no vas a repartir hoy y tu ruta se asignará a otro conductor. Si tienes un motivo especial, avisa al Soporte de WhatsApp antes de las 8:00 AM. Los conductores sin ruta que quieran repartir pueden contactar al Soporte de WhatsApp o venir al almacén después de las 8:00 AM para ver si quedan rutas disponibles (por orden de llegada)."
+          },
+          {
             type: "list",
             tone: "info",
             title: "Horario del almacén",
@@ -555,7 +568,7 @@ window.DEL_CONTENT = {
               "Recolección de la tarde: llegue al almacén antes de las 7:00 p. m.",
               "Después de las 7:00 p. m., toda la recolección pasa a la mañana siguiente.",
               "El almacén abre a las 6:30 a. m.",
-              "Después de las 9:00 a. m. ya no se puede recoger."
+              "El almacén deja de entregar paquetes a las 8:00 AM."
             ]
           },
           {
@@ -960,7 +973,8 @@ window.DEL_CONTENT = {
             tone: "info",
             title: "Su primer día, en orden",
             items: [
-              "Llegue a tiempo. La recolección de la tarde es antes de las 7:00 p. m. Después de las 7:00 p. m., la recolección pasa a la mañana siguiente. El almacén abre a las 6:30 a. m. Después de las 9:00 a. m. ya no se puede recoger.",
+              "El almacén deja de entregar paquetes a las 8:00 AM todos los días. Si tienes una ruta en la app y no has recogido antes de las 8:00 AM, se considerará que no vas a repartir hoy y tu ruta se asignará a otro conductor. Si tienes un motivo especial, avisa al Soporte de WhatsApp antes de las 8:00 AM. Los conductores sin ruta que quieran repartir pueden contactar al Soporte de WhatsApp o venir al almacén después de las 8:00 AM para ver si quedan rutas disponibles (por orden de llegada).",
+              "Llegue a tiempo. La recolección de la tarde es antes de las 7:00 p. m. Después de las 7:00 p. m., la recolección pasa a la mañana siguiente. El almacén abre a las 6:30 a. m. El almacén deja de entregar paquetes a las 8:00 AM.",
               "Pida al encargado del almacén la Driver Assignment Sheet (hoja de asignación).",
               "Toque Optimize y luego escanee solo sus paquetes. Escriba su número de ruta en cada uno, por ejemplo B-27.",
               "Ponga los paquetes en columnas de 10, de arriba hacia abajo.",
@@ -1040,6 +1054,12 @@ zh: {
         lede: "怎么取包裹",
         blocks: [
           {
+            type: "banner",
+            tone: "important",
+            title: "早上 8:00 停止取货",
+            text: "仓库每天早上 8:00 停止取货。如果你在 App 里有线路，但 8:00 前没有取货，将默认你今天不派送，该线路会安排给其他司机。如有特殊原因，请在 8:00 前告知 WhatsApp 客服。没有线路但想派送的司机，可以联系 WhatsApp 客服，或 8:00 后到仓库看是否还有剩余线路（先到先得）。"
+          },
+          {
             type: "list",
             tone: "info",
             title: "仓库时间",
@@ -1047,7 +1067,7 @@ zh: {
               "下午取货：晚上 7:00 前到仓库。",
               "晚上 7:00 以后，所有取货改到第二天早上。",
               "仓库早上 6:30 开门。",
-              "上午 9:00 以后不能再取货。"
+              "仓库每天早上 8:00 停止取货。"
             ]
           },
           {
@@ -1452,7 +1472,8 @@ zh: {
             tone: "info",
             title: "第一天按这个顺序做",
             items: [
-              "准时到达。下午取货要在晚上 7:00 前到。晚上 7:00 以后，取货改到第二天早上。仓库早上 6:30 开门。上午 9:00 以后不能再取货。",
+              "仓库每天早上 8:00 停止取货。如果你在 App 里有线路，但 8:00 前没有取货，将默认你今天不派送，该线路会安排给其他司机。如有特殊原因，请在 8:00 前告知 WhatsApp 客服。没有线路但想派送的司机，可以联系 WhatsApp 客服，或 8:00 后到仓库看是否还有剩余线路（先到先得）。",
+              "准时到达。下午取货要在晚上 7:00 前到。晚上 7:00 以后，取货改到第二天早上。仓库早上 6:30 开门。仓库每天早上 8:00 停止取货。",
               "向仓库经理领取司机分配表（Driver Assignment Sheet）。",
               "先点优化（Optimize），再只扫描自己的包裹，并在每个包裹上写下路线编号，例如 B-27。",
               "把包裹按每列 10 个、从上往下摆放。",

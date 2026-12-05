@@ -598,6 +598,15 @@ button { -webkit-tap-highlight-color: transparent; }
   padding: 22px 18px;
 }
 
+.wa-inline {
+  color: #056199;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.banner-call .wa-inline { color: #fff; }
+
 .banner-call .kicker { color: var(--blue); }
 .banner-call .banner-text {
   color: #fff;

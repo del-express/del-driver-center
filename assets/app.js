@@ -53,7 +53,16 @@
   }
 
   function rich(value) {
-    return esc(value).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    var html = esc(value).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    var href = waHref((cfg().support || {}).whatsapp);
+    if (!href) return html;
+    ["WhatsApp Support", "Soporte de WhatsApp", "WhatsApp 客服"].forEach(function (phrase) {
+      var safe = esc(phrase);
+      html = html.split(safe).join(
+        '<a class="wa-inline" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + safe + "</a>"
+      );
+    });
+    return html;
   }
 
   function trim(value) {
