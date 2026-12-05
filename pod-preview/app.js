@@ -131,6 +131,12 @@
 
   function bar() {
     var l = lang();
+    if (pageId() === "pod" && window.DEL_PODG && window.DEL_PODG.isSub()) {
+      return '<header class="v4-bar v4-bar-c"><a class="v4-back" href="pod.html">' + window.DEL_PODG.iconLeft() + "<span>" + esc(window.DEL_PODG.backLabel(l)) + '</span></a><div class="v4-lang" role="group">' +
+        LANGS.map(function (code) {
+          return '<button type="button" data-lang="' + code + '" aria-pressed="' + (code === l) + '">' + (code === "zh" ? "中" : code.toUpperCase()) + "</button>";
+        }).join("") + "</div></header>";
+    }
     return '<header class="v4-bar"><img class="v4-logo" src="../assets/speedx-logo.svg" alt="SpeedX"><div class="v4-brand"><b>' + esc(centerName()) + '</b><span class="v4-preview-mark">POD Preview</span></div><div class="v4-lang" role="group">' +
       LANGS.map(function (code) {
         return '<button type="button" data-lang="' + code + '" aria-pressed="' + (code === l) + '">' + (code === "zh" ? "中" : code.toUpperCase()) + "</button>";
@@ -312,7 +318,7 @@
     var sections = [
       ["warehouse", titles[1], quote(safety) + quote(found("onboarding", function (b) { return b.type === "step"; })[0])],
       ["attendance", titles[2], quote(hours) + quote(eight) + quote(schedule)],
-      ["delivery", titles[3], pudoPolicy() + many(found("pod", function (b) { return b.type === "step" || b.type === "banner" || b.type === "gallery"; }))],
+      ["delivery", titles[3], pudoPolicy() + many(found("pod", function (b) { return (b.type === "step" || b.type === "banner" || b.type === "gallery") && !(b.type === "banner" && /QR|二维码/.test(b.text || "")); }))],
       ["returns", titles[4], many(found("returns", function (b) { return b.type === "step" || b.type === "banner"; })) + many(found("unable-to-finish", function (b) { return b.type === "banner" || b.type === "step"; })) + quote(found("finish", function (b) { return b.type === "checks"; })[0])],
       ["penalties", titles[5], quote(fine65) + quote(eligibility) + quote(sheet) + many(found("returns", function (b) { return b.type === "banner"; }))],
       ["payment", titles[6], many(found("payment", function (b) { return b.type === "pay" || b.type === "list"; }))]

@@ -103,3 +103,14 @@
 .pg-back { margin-top: 16px !important; }
 @media (min-width: 640px) { .pbiz { grid-template-columns: 1fr 1fr; } .pgrid { grid-template-columns: repeat(3, 1fr); } }
 .pnever .nv-go { color: var(--navy); width: 20px; height: 20px; }
+
+/* v2: compact header on sub views (photo guide, scenarios, never-do). Main page header unchanged. */
+.v4-bar-c { min-height: calc(48px + env(safe-area-inset-top)); padding: calc(2px + env(safe-area-inset-top)) 8px 2px 6px; gap: 6px; justify-content: space-between; }
+.v4-bar-c .v4-back { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; min-width: 44px; flex: 1 1 auto; min-width: 0; color: #fff; text-decoration: none; font-weight: 650; font-size: 15px; }
+.v4-bar-c .v4-back .ic { width: 22px; height: 22px; flex: 0 0 auto; }
+.v4-bar-c .v4-back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.v4-bar-c .v4-lang { padding: 0; background: transparent; gap: 0; }
+.v4-bar-c .v4-lang button { min-width: 44px; min-height: 44px; padding: 6px 4px; background-clip: content-box; font-size: 13px; }
+.v4-bar-c .v4-lang button { background-color: transparent; }
+.v4-bar-c .v4-lang button[aria-pressed="true"] { background-color: #fff; }
+.pod-v .psc-h { margin-top: 2px; }

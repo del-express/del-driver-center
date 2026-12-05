@@ -36,12 +36,12 @@
     var m = meta(name), alt = cap(name) || "";
     var full = alt.replace(/[。.]$/, "") + " · " + pg(m[2]);
     var badge = mark === "ok" ? '<span class="pm pm-ok" aria-hidden="true">' + ic("check") + "</span>" : mark === "bad" ? '<span class="pm pm-bad" aria-hidden="true">' + ic("x") + "</span>" : "";
-    return '<button type="button" class="zoom pz' + (cls ? " " + cls : "") + (mark ? " z-" + mark : "") + '" data-src="img/' + name + '.webp?v=1" data-alt="' + esc(full) + '" aria-label="' + esc(T.zoom + ": " + alt) + '">' +
-      '<img loading="lazy" decoding="async" src="img/' + name + '.webp?v=1" width="' + m[0] + '" height="' + m[1] + '" alt="' + esc(alt) + '">' + badge + '<span class="zoom-badge">' + ic("zoom") + "</span></button>";
+    return '<button type="button" class="zoom pz' + (cls ? " " + cls : "") + (mark ? " z-" + mark : "") + '" data-src="img/' + name + '.webp?v=2" data-alt="' + esc(full) + '" aria-label="' + esc(T.zoom + ": " + alt) + '">' +
+      '<img loading="lazy" decoding="async" src="img/' + name + '.webp?v=2" width="' + m[0] + '" height="' + m[1] + '" alt="' + esc(alt) + '">' + badge + '<span class="zoom-badge">' + ic("zoom") + "</span></button>";
   }
   function route() { var h = (location.hash || "").replace(/^#/, ""); return h; }
   function backBtn() { return '<a class="act act-solid pg-back" href="pod.html">' + ic("left") + "<span>" + esc(T.back) + "</span></a>"; }
-  function topBack() { return '<a class="pg-top" href="pod.html">' + ic("left") + "<span>" + esc(T.back) + "</span></a>"; }
+  function topBack() { return ""; }
   function maskNote() { return '<div class="pmask" role="note">' + ic("info") + "<div><b>" + esc(T.maskTitle) + "</b><p>" + esc(T.mask) + "</p></div></div>"; }
   function returnsLink(ex) {
     var r = ex.returns || {};
@@ -167,5 +167,8 @@
       });
     }
   }
-  window.DEL_PODG = { render: render, bind: bind, title: function () { return title(); }, isSubRoute: function (h) { return /^nv-\d+$/.test(h); } };
+  function isSub() { D = window.DEL_POD; var r = route(); return !!(D && (D.scen[r] || r === "photos" || r === "never" || /^nv-\d+$/.test(r))); }
+  function backLabel(lang) { var t = (window.DEL_POD || {})[lang] || (window.DEL_POD || {}).en || {}; return t.back || "Back"; }
+  function iconLeft() { return ic("left"); }
+  window.DEL_PODG = { isSub: isSub, backLabel: backLabel, iconLeft: iconLeft, render: render, bind: bind, title: function () { return title(); }, isSubRoute: function (h) { return /^nv-\d+$/.test(h); } };
 })();
