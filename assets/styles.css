@@ -3,20 +3,21 @@
 
 :root {
   --blue: #1aa3ff;
-  --navy: #0d111c;
-  --tint: #e8f6ff;
-  --tint-2: #d6eeff;
-  --tint-3: #bfe6ff;
-  --ink: #14181f;
-  --muted: #5c6770;
-  --line: #e4e7ec;
-  --card-line: #e3e6eb;
-  --red: #8d3a32;
-  --red-bg: #fdf4f2;
-  --red-line: #e0b0a8;
+  --navy: #111111;
+  --tint: #f3f4f6;
+  --tint-2: #e5e7eb;
+  --tint-3: #d1d5db;
+  --ink: #111111;
+  --muted: #3f3f46;
+  --line: #e5e7eb;
+  --card-line: #e5e7eb;
+  --red: #b91c1c;
+  --red-bg: #fef2f2;
+  --red-line: #fca5a5;
   --amber: #8a5a10;
-  --shadow: 0 1px 2px rgba(13, 17, 28, 0.05);
+  --shadow: 0 1px 2px rgba(17, 17, 17, 0.06);
   --radius: 16px;
+  --page: #f4f5f7;
 }
 
 * { box-sizing: border-box; }
@@ -28,10 +29,10 @@ html {
 
 body {
   margin: 0;
-  background: #fff;
+  background: var(--page);
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
 }
@@ -43,13 +44,14 @@ button { -webkit-tap-highlight-color: transparent; }
 
 ::selection { background: var(--tint-3); color: var(--navy); }
 
-.app {
+.app, #app {
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
-  background: #fff;
+  background: var(--page);
   min-height: 100vh;
   min-height: 100dvh;
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
 }
 
 .site-header {
@@ -368,10 +370,11 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .page-intro h1 {
   margin: 0;
-  font-size: 1.65rem;
+  font-size: 1.75rem;
   line-height: 1.15;
   letter-spacing: -0.03em;
   font-weight: 800;
+  color: #111;
   color: var(--navy);
 }
 
@@ -419,9 +422,10 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .hour-card-evening {
-  background: var(--navy);
-  color: #fff;
-  border: 1px solid var(--navy);
+  background: #fff;
+  color: #111;
+  border: 1px solid var(--line);
+  border-left: 6px solid #111;
 }
 
 .hour-label {
@@ -432,8 +436,10 @@ button { -webkit-tap-highlight-color: transparent; }
   text-transform: uppercase;
 }
 
-.hour-card-morning .hour-label { color: #056199; }
-.hour-card-evening .hour-label { color: #7cc8ff; }
+.hour-card-morning .hour-label { color: #075985; }
+.hour-card-evening .hour-label { color: #111; }
+.hour-card-evening .hour-time,
+.hour-card-evening .hour-line { color: #111; }
 
 .hour-time {
   margin: 2px 0 6px;
@@ -453,8 +459,8 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .hour-card-morning .hour-line { color: #1c2833; }
-.hour-card-evening .hour-line { color: #e8f6ff; }
-.hour-card-evening .wa-inline { color: #fff; }
+.hour-card-evening .hour-line { color: #111; }
+.hour-card-evening .wa-inline { color: #075e54; }
 
 .step, .panel {
   border: 1px solid var(--card-line);
@@ -1053,8 +1059,172 @@ main > .contact-btn-wa:first-child { margin-top: 12px; }
 
 .noscript p { font-size: 1.1rem; }
 
+.home-block { margin: 6px 0 16px; }
+
+.home-block h2 {
+  margin: 0 16px 8px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #111;
+}
+
+.hours-card {
+  margin: 0 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 2px 14px;
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.hours-row:first-child { border-top: 0; }
+.hours-row strong { font-weight: 800; text-align: right; }
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 0 12px;
+}
+
+.quick-tile {
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  text-decoration: none;
+  color: #111;
+}
+
+.quick-tile .icon { width: 40px; height: 40px; border-radius: 12px; }
+.quick-title { font-size: 1rem; font-weight: 800; line-height: 1.25; }
+.quick-sub { font-size: 0.92rem; font-weight: 600; color: var(--muted); line-height: 1.3; }
+
+.reminder-label { color: var(--red); }
+
+.reminder {
+  margin: 0 12px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid #fecaca;
+  border-left: 6px solid var(--red);
+  border-radius: 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.step.step-row {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  margin: 0 16px;
+  padding: 0 0 18px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  position: relative;
+}
+
+.step-row::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 36px;
+  bottom: 0;
+  width: 2px;
+  background: #e5e7eb;
+}
+
+.step-row.is-last::before { display: none; }
+
+.step-index {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #111;
+  font-size: 0.95rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.step-title {
+  margin: 4px 0 4px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.step-row .step-text {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #111;
+}
+
+.step-copy .step-photo,
+.step-copy .shot,
+.step-copy .diagram { margin-top: 10px; }
+
+.tabbar {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tab {
+  flex: 1;
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 2px;
+  text-decoration: none;
+  color: #3f3f46;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.tab.is-on { color: #075985; }
+.tab.is-on svg { color: #0284c7; }
+
+.tick { color: #075e54; }
+
 @media (max-width: 340px) {
-  .brand-name { font-size: 1.55rem; }
   .cell { font-size: 0.82rem; }
   .col-range { font-size: 0.6rem; }
 }

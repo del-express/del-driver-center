@@ -99,38 +99,38 @@
 
   var ICONS = {
     pickup: {
-      bg: "#1AA3FF",
-      fg: "#0D111C",
+      bg: "#f3f4f6",
+      fg: "#111111",
       svg: '<svg ' + svgAttr + '><path d="M12 3.2 20 7.3v9.4L12 20.8 4 16.7V7.3L12 3.2Z"/><path d="M12 12.2 20 7.5M12 12.2 4 7.5M12 12.2v8.4"/></svg>'
     },
     returns: {
-      bg: "#C53636",
-      fg: "#ffffff",
+      bg: "#f3f4f6",
+      fg: "#111111",
       svg: '<svg ' + svgAttr + '><path d="M8.2 6.2A5 5 0 0 1 16 7.2"/><path d="M15.2 3.6v3.6h-3.4"/><path d="M4.5 10.2h15v8.2l-7.5 2.2-7.5-2.2v-8.2Z"/><path d="M4.5 13.4h15"/></svg>'
     },
     pod: {
-      bg: "#16703D",
-      fg: "#ffffff",
+      bg: "#f3f4f6",
+      fg: "#111111",
       svg: '<svg ' + svgAttr + '><path d="M4 8.2h3.1l1.5-2.2h6.8L16.9 8.2H20v9.6H4V8.2Z"/><circle cx="12" cy="13" r="2.7"/></svg>'
     },
     missing: {
-      bg: "#9A6414",
-      fg: "#ffffff",
+      bg: "#f3f4f6",
+      fg: "#111111",
       svg: '<svg ' + svgAttr + '><path d="M3.8 8.2 12 4.2l8.2 4-8.2 4-8.2-4Z"/><path d="M3.8 8.2v7.6L12 19.8l8.2-4V8.2"/><path d="M12 12.2v7.6"/><path d="M16.2 6.2 19.5 4"/></svg>'
     },
     unable: {
-      bg: "#4E5D6C",
-      fg: "#ffffff",
+      bg: "#f3f4f6",
+      fg: "#111111",
       svg: '<svg ' + svgAttr + '><path d="M3 8h10.5v7.2H3V8Z"/><path d="M13.5 11h3.4L20 13.6v1.6h-6.5"/><circle cx="6.6" cy="17.4" r="1.5"/><circle cx="16.4" cy="17.4" r="1.5"/></svg>'
     },
     payment: {
-      bg: "#4E5D6C",
-      fg: "#ffffff",
+      bg: "#f3f4f6",
+      fg: "#111111",
       svg: '<svg ' + svgAttr + '><rect x="4" y="5.2" width="16" height="14.6" rx="2"/><path d="M4 9.6h16M8 3.6v3.2M16 3.6v3.2"/></svg>'
     },
     schedule: {
-      bg: "#1AA3FF",
-      fg: "#0D111C",
+      bg: "#f3f4f6",
+      fg: "#111111",
       svg: '<svg ' + svgAttr + '><rect x="4" y="5.2" width="16" height="14.6" rx="2"/><path d="M4 9.6h16M8 3.6v3.2M16 3.6v3.2M8 13h3.2M8 16h6"/></svg>'
     },
     support: {
@@ -139,13 +139,13 @@
       svg: waSvg(48)
     },
     start: {
-      bg: "#1AA3FF",
-      fg: "#0D111C",
+      bg: "#f3f4f6",
+      fg: "#111111",
       svg: '<svg ' + svgAttr + '><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.2c.8-2.8 3.2-4.2 6.5-4.2s5.7 1.4 6.5 4.2"/></svg>'
     },
     signoff: {
-      bg: "#4E5D6C",
-      fg: "#ffffff",
+      bg: "#f3f4f6",
+      fg: "#111111",
       svg: '<svg ' + svgAttr + '><path d="M7 4.5h8.2L19 8.2V19.5H7z"/><path d="M15 4.6V8.4h3.6"/><path d="M9 13.2h6M9 16.2h4"/></svg>'
     }
   };
@@ -240,25 +240,21 @@
 
   function renderStep(block, index, total) {
     var tone = block.tone || "";
-    var cls = "step" + (tone ? " step-" + tone : "");
-    var kick = tone ? kicker(block) : "";
+    var cls = "step step-row" + (tone ? " step-" + tone : "") + (index === total ? " is-last" : "");
+    var shorts = C().stepShort || {};
+    var title = block.heading || block.short || shorts[block.id] || "";
     var diagram = block.diagram ? diagramHtml() : "";
     var hasPhoto = !!photoPath(block.id);
-    var diagramFirst = diagram && !hasPhoto && !tone;
-    var body = (kick ? '<p class="kicker">' + esc(kick) + "</p>" : "") +
-      '<p class="step-text">' + rich(block.text) + "</p>" +
-      (diagramFirst ? "" : diagram) +
-      videoHtml(block.id);
     var media = hasPhoto ? mediaHtml(block.id, block.photo || "", block.mark, block.badge) : "";
-    var num = stepNumHtml(block, index, total);
-    var important = tone === "important" || tone === "fine";
-    if (important) {
-      return '<article class="' + cls + '">' + num + '<div class="step-body">' + body + "</div>" + media + "</article>";
-    }
-    return '<article class="' + cls + '">' + num +
-      (diagramFirst ? diagram : "") +
-      media +
-      '<div class="step-body">' + body + "</div></article>";
+    var kick = tone ? kicker(block) : "";
+    return '<article class="' + cls + '">' +
+      '<div class="step-index" aria-hidden="true">' + index + "</div>" +
+      '<div class="step-copy">' +
+      (kick ? '<p class="kicker">' + esc(kick) + "</p>" : "") +
+      (title ? '<p class="step-title">' + esc(title) + "</p>" : "") +
+      '<p class="step-text">' + rich(block.text) + "</p>" +
+      diagram + videoHtml(block.id) + media +
+      "</div></article>";
   }
 
   function renderGallery(block) {
@@ -453,20 +449,59 @@
     return '<p class="bank-quiet"><a href="' + esc(paymentUrl()) + '">' + esc(C().openForm) + "</a></p>";
   }
 
-  function renderHome() {
-    var home = C().home;
-    var cards = (home.cards || []).map(function (card) {
-      var prominent = card.prominent ? " home-card-prominent" : "";
-      var waCard = card.icon === "support" ? " home-card-wa" : "";
-      return '<a class="home-card' + prominent + waCard + '" href="' + esc(card.href) + '">' +
-        iconWrap(card.icon) +
-        '<span class="home-card-text"><span class="home-card-title">' + esc(card.title) + "</span>" +
-        '<span class="home-card-sub">' + esc(card.sub) + "</span></span>" +
-        chevron() + "</a>";
+  function cardByHref(href) {
+    var cards = (C().home && C().home.cards) || [];
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].href === href) return cards[i];
+    }
+    return null;
+  }
+
+  function hoursCard() {
+    var page = (C().pages || {}).pickup || {};
+    var blocks = page.blocks || [];
+    var hours = null;
+    for (var i = 0; i < blocks.length; i++) {
+      if (blocks[i] && blocks[i].type === "hours") hours = blocks[i];
+    }
+    if (!hours) return "";
+    var rows = (hours.items || []).map(function (item) {
+      return '<div class="hours-row"><span>' + esc(item.label) + "</span><strong>" + esc(item.time) + "</strong></div>";
     }).join("");
+    return '<section class="home-block"><h2>' + esc(C().hoursTitle) + "</h2>" +
+      '<div class="hours-card">' + rows + "</div></section>";
+  }
+
+  function tileHtml(card) {
+    if (!card) return "";
+    return '<a class="quick-tile" href="' + esc(card.href) + '">' +
+      iconWrap(card.icon) +
+      '<span class="quick-title">' + esc(card.title) + "</span>" +
+      '<span class="quick-sub">' + esc(card.sub) + "</span></a>";
+  }
+
+  function listRow(card) {
+    if (!card) return "";
+    var waCard = card.icon === "support" ? " home-card-wa" : "";
+    return '<a class="home-card' + waCard + '" href="' + esc(card.href) + '">' +
+      iconWrap(card.icon) +
+      '<span class="home-card-text"><span class="home-card-title">' + esc(card.title) + "</span>" +
+      '<span class="home-card-sub">' + esc(card.sub) + "</span></span>" +
+      chevron() + "</a>";
+  }
+
+  function renderHome() {
+    var quick = ["pickup.html", "schedule.html", "pod.html", "finish.html", "returns.html", "payment.html"];
+    var rest = ["onboarding.html", "unable-to-finish.html", "missing.html", "support.html"];
+    var tiles = quick.map(function (href) { return tileHtml(cardByHref(href)); }).join("");
+    var rows = rest.map(function (href) { return listRow(cardByHref(href)); }).join("");
     return waHomeCard() +
-      '<p class="prompt">' + esc(home.prompt) + "</p>" +
-      '<nav class="home-list" aria-label="' + esc(home.prompt) + '">' + cards + "</nav>" +
+      hoursCard() +
+      '<section class="home-block"><h2>' + esc(C().quickTitle) + "</h2>" +
+      '<nav class="quick-grid" aria-label="' + esc(C().quickTitle) + '">' + tiles + "</nav></section>" +
+      '<nav class="home-list" aria-label="' + esc(C().home.prompt) + '">' + rows + "</nav>" +
+      '<section class="home-block"><h2 class="reminder-label">' + esc(C().reminderTitle) + "</h2>" +
+      '<p class="reminder">' + esc(C().reminder) + "</p></section>" +
       bankQuietLink();
   }
 
@@ -526,6 +561,35 @@
     return html + "</nav>";
   }
 
+  function tabIcon(name) {
+    var paths = {
+      home: '<path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-8.5Z"/>',
+      guide: '<path d="M6 4.5h9.2L19 8.2V19.5H6z"/><path d="M15 4.6V8.4h3.6M8.5 12.5h7M8.5 16h5"/>',
+      schedule: '<rect x="4" y="5.2" width="16" height="14.6" rx="2"/><path d="M4 9.6h16M8 3.6v3.2M16 3.6v3.2"/>',
+      support: '<path d="M4.5 13a7.5 7.5 0 0 1 15 0"/><path d="M4 13.2h3.2v5.2H4zM16.8 13.2H20v5.2h-3.2z"/>'
+    };
+    return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (paths[name] || "") + "</svg>";
+  }
+
+  function tabBar(pageId) {
+    var guide = { pickup: 1, pod: 1, finish: 1, "unable-to-finish": 1, returns: 1, missing: 1, onboarding: 1 };
+    function tab(href, id, label, icon) {
+      var on = id === "home" ? pageId === "home" :
+        id === "guide" ? !!guide[pageId] :
+        id === "schedule" ? pageId === "schedule" :
+        pageId === "support";
+      return '<a class="tab' + (on ? " is-on" : "") + '" href="' + href + '">' +
+        tabIcon(icon) + "<span>" + esc(label) + "</span></a>";
+    }
+    return '<nav class="tabbar" aria-label="' + esc(C().pagerLabel) + '">' +
+      tab("index.html", "home", C().back, "home") +
+      tab("pickup.html", "guide", C().navGuide, "guide") +
+      tab("schedule.html", "schedule", C().navSchedule, "schedule") +
+      tab("support.html", "support", C().navSupport, "support") +
+      "</nav>";
+  }
+
   function footerHtml(dict) {
     var href = waHref((cfg().support || {}).whatsapp);
     var wa = href
@@ -552,7 +616,7 @@
       main = renderPage(page);
       document.title = page.title + " · DEL × SpeedX FAY";
     }
-    app.innerHTML = header(isHome) + "<main>" + main + "</main>" + footerHtml(dict);
+    app.innerHTML = header(isHome) + "<main>" + main + "</main>" + footerHtml(dict) + tabBar(pageId);
     if (y) window.scrollTo(0, y);
   }
 
