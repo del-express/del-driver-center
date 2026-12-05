@@ -556,11 +556,24 @@
     }).join("");
   }
 
+  function applyButton() {
+    var label = {
+      en: "Fill the onboarding application",
+      es: "Llenar la solicitud de ingreso",
+      zh: "填写入职申请表"
+    }[lang];
+    return '<a class="btn" href="https://is.gd/AKMsfH" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
+  }
+
   function renderHome() {
     var quick = ["pickup.html", "pod.html", "returns.html", "finish.html"];
     var rest = ["schedule.html", "onboarding.html", "unable-to-finish.html", "missing.html", "payment.html", "support.html"];
     var tiles = quick.map(function (href) { return tileHtml(cardByHref(href)); }).join("");
-    var rows = rest.map(function (href) { return listRow(cardByHref(href)); }).join("") + extraNav();
+    var rows = rest.map(function (href) {
+      var row = listRow(cardByHref(href));
+      if (href === "onboarding.html") row += applyButton();
+      return row;
+    }).join("") + extraNav();
     return announcementsHtml("home") + waHomeCard() +
       hoursCard() +
       '<section class="home-block"><h2>' + esc(C().quickTitle) + "</h2>" +
@@ -609,7 +622,8 @@
     return '<a class="back" href="index.html">‹ ' + esc(C().back) + "</a>" +
       '<div class="page-intro"><h1>' + esc(title) + "</h1>" +
       lead +
-      "</div>" + (pageId === "pickup" ? announcementsHtml("pickup") : "") +
+      "</div>" + (pageId === "onboarding" ? applyButton() : "") +
+      (pageId === "pickup" ? announcementsHtml("pickup") : "") +
       (pageId === "payment" ? payEstimateHtml() : "") +
       scheduleFormsHtml() + blocks + pager();
   }
