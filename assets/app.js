@@ -424,26 +424,23 @@
   }
 
   function langBar() {
-    function btn(code, name) {
+    function btn(code, shortName, fullName) {
       var on = lang === code;
-      return '<button type="button" class="lang' + (on ? " is-on" : "") + '" data-set-lang="' + code + '" aria-pressed="' + (on ? "true" : "false") + '">' +
-        name + "</button>";
+      return '<button type="button" class="lang' + (on ? " is-on" : "") + '" data-set-lang="' + code + '" aria-label="' + esc(fullName) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        shortName + "</button>";
     }
     return '<div class="lang-bar" role="group" aria-label="' + esc(C().langLabel) + '">' +
-      btn("en", "English") + btn("es", "Español") + btn("zh", "中文") + "</div>";
+      btn("en", "EN", "English") + btn("es", "ES", "Español") + btn("zh", "中", "中文") + "</div>";
   }
 
   function header(isHome) {
     var dict = C();
-    var logo = '<span class="brand-logo-wrap"><img class="brand-logo" src="assets/speedx-logo.svg" alt="SpeedX" width="116" height="26"></span>';
-    var inner = logo +
-      '<span class="brand-name">' + esc(dict.brandName) + "</span>" +
-      '<span class="brand-center">' + esc(dict.center) + "</span>" +
-      '<span class="brand-tag">' + esc(dict.tagline) + "</span>";
+    var inner = '<span class="brand-logo-wrap"><img class="brand-logo" src="assets/speedx-logo.svg" alt="SpeedX" width="72" height="16"></span>' +
+      '<span class="brand-center">' + esc(dict.center) + "</span>";
     var brand = isHome
       ? '<h1 class="brand">' + inner + "</h1>"
       : '<a class="brand" href="index.html">' + inner + "</a>";
-    return '<header class="site-header">' + brand + "</header>";
+    return '<header class="site-header">' + brand + langBar() + "</header>";
   }
 
   function waHomeCard() {
@@ -555,7 +552,7 @@
       main = renderPage(page);
       document.title = page.title + " · DEL × SpeedX FAY";
     }
-    app.innerHTML = header(isHome) + langBar() + "<main>" + main + "</main>" + footerHtml(dict);
+    app.innerHTML = header(isHome) + "<main>" + main + "</main>" + footerHtml(dict);
     if (y) window.scrollTo(0, y);
   }
 

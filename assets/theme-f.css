@@ -39,55 +39,77 @@ a { color: inherit; }
 .app { max-width: 480px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; }
 
 .top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 60px;
+  min-height: 56px;
+  max-height: 64px;
+  padding: 0 6px;
   background: linear-gradient(165deg, #0369a1 0%, #075985 58%, #0c4a6e 100%);
   color: #fff;
-  padding: 18px 18px 22px;
-  border-radius: 0 0 28px 28px;
 }
 
 .brand {
-  display: inline-block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+  min-height: 40px;
   color: #fff;
-  font-weight: 800;
-  font-size: 1.25rem;
-  letter-spacing: -0.02em;
   text-decoration: none;
 }
 
-.center {
-  margin-top: 2px;
-  font-size: 1rem;
-  font-weight: 700;
+.brand-logo-wrap {
+  display: flex;
+  flex: none;
+  padding: 2px 4px;
+  background: #fff;
+  border-radius: 999px;
+  line-height: 0;
 }
 
-.preview-tag {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  font-size: 0.78rem;
+.brand-logo {
+  display: block;
+  height: 14px;
+  width: auto;
+}
+
+.center {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.84rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.02em;
 }
 
 .lang {
   display: flex;
-  gap: 8px;
-  margin-top: 14px;
+  flex: none;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  overflow: hidden;
 }
 
 .lang button {
-  flex: 1;
-  min-height: 48px;
-  border: 2px solid #fff;
-  border-radius: 999px;
+  flex: none;
+  min-width: 40px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 0;
   background: transparent;
   color: #fff;
-  font-size: 1rem;
+  font-size: 0.82rem;
   font-weight: 800;
+  padding: 0 6px;
 }
+
+.lang button + button { box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.45); }
 
 .lang button.is-on {
   background: #fff;

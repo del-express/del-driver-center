@@ -110,15 +110,15 @@
 
   function headerHtml() {
     var dict = C();
-    function btn(code, name) {
+    function btn(code, shortName, fullName) {
       var on = lang === code ? " is-on" : "";
-      return '<button type="button" class="lang-btn' + on + '" data-set-lang="' + code + '" aria-pressed="' + (on ? "true" : "false") + '">' + name + "</button>";
+      return '<button type="button" class="lang-btn' + on + '" data-set-lang="' + code + '" aria-label="' + esc(fullName) + '" aria-pressed="' + (on ? "true" : "false") + '">' + shortName + "</button>";
     }
-    return '<header class="top"><a class="brand" href="index.html">' + esc(dict.brandName) + "</a>" +
-      '<div class="center">' + esc(dict.center) + "</div>" +
-      '<div class="preview-tag">Preview</div>' +
+    var logo = '<span class="brand-logo-wrap"><img class="brand-logo" src="../assets/speedx-logo.svg" alt="SpeedX" width="72" height="16"></span>';
+    return '<header class="top"><a class="brand" href="index.html">' + logo +
+      '<span class="center">' + esc(dict.center) + "</span></a>" +
       '<div class="lang" role="group" aria-label="' + esc(dict.langLabel) + '">' +
-      btn("en", "English") + btn("es", "Español") + btn("zh", "中文") + "</div></header>";
+      btn("en", "EN", "English") + btn("es", "ES", "Español") + btn("zh", "中", "中文") + "</div></header>";
   }
 
   function footerHtml() {

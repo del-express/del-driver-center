@@ -53,25 +53,36 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .site-header {
-  padding: 12px 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 60px;
+  min-height: 56px;
+  max-height: 64px;
+  padding: 0 6px;
+  background: var(--navy);
 }
 
 .brand {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+  min-height: 40px;
   margin: 0;
-  background: var(--navy);
+  padding: 0;
+  background: transparent;
   color: #fff;
-  text-align: center;
+  text-align: left;
   text-decoration: none;
-  border-radius: 16px;
-  padding: 16px 16px 18px;
+  border-radius: 0;
 }
 
 .brand-logo-wrap {
   display: flex;
-  width: fit-content;
-  margin: 0 auto 10px;
-  padding: 5px 12px 6px;
+  flex: none;
+  padding: 2px 4px;
   background: #fff;
   border-radius: 999px;
   line-height: 0;
@@ -79,7 +90,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .brand-logo {
   display: block;
-  height: 26px;
+  height: 14px;
   width: auto;
 }
 
@@ -98,53 +109,42 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .brand:focus-visible { outline-color: #fff; outline-offset: -6px; }
 
-.brand-name {
-  display: block;
-  margin: 0;
-  font-size: 1.85rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
 .brand-center {
-  display: block;
-  margin-top: 8px;
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.brand-tag {
-  display: block;
-  margin-top: 4px;
-  font-size: 0.98rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.78);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .lang-bar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px;
-  padding: 10px 8px 0;
+  flex: none;
+  align-items: stretch;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 10px;
+  overflow: hidden;
 }
 
 .lang {
   appearance: none;
   border: 0;
   background: transparent;
-  color: #6b7380;
-  border-radius: 999px;
-  min-height: 44px;
-  padding: 6px 10px;
-  font-size: 0.98rem;
-  font-weight: 600;
+  color: #fff;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 7px;
+  font-size: 0.82rem;
+  font-weight: 800;
 }
 
+.lang + .lang { box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.35); }
+
 .lang.is-on {
-  background: #eceff3;
+  background: #fff;
   color: var(--navy);
 }
 
