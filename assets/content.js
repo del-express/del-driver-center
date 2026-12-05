@@ -80,14 +80,20 @@ window.DEL_CONTENT = {
             text: "The warehouse stops pickup at 8:00 AM every day. If you have a route in the app and have not picked up by 8:00 AM, we will treat it as you are not delivering today, and your route will be assigned to another driver. If you have a special reason, tell WhatsApp Support before 8:00 AM. Drivers without a route who want to deliver can contact WhatsApp Support or come to the warehouse after 8:00 AM to check for remaining routes (first come, first served)."
           },
           {
-            type: "list",
-            tone: "info",
-            title: "Warehouse hours",
+            type: "hours",
             items: [
-              "Afternoon pickup: be at the warehouse before 7:00 PM.",
-              "After 7:00 PM, all pickup moves to the next morning.",
-              "The warehouse opens at 6:30 AM.",
-              "The warehouse stops pickup at 8:00 AM."
+              {
+                kind: "morning",
+                label: "Morning pickup",
+                time: "6:30 – 8:00 AM",
+                text: "Opens at 6:30. No pickup by 8:00 means you are not delivering today. For a special reason, tell WhatsApp Support before 8:00."
+              },
+              {
+                kind: "evening",
+                label: "Evening pickup",
+                time: "Before 7:00 PM",
+                text: "After 7:00 PM, pickup moves to the next morning."
+              }
             ]
           },
           {
@@ -110,13 +116,13 @@ window.DEL_CONTENT = {
             type: "step",
             id: "pickup-route",
             photo: "route on the driver app",
-            text: "The system assigns routes and package volume based on your attendance and delivery success rate. Drivers who work weekends get first choice of the best routes. The more reliable your attendance, the higher your priority. The day’s route cannot be changed."
+            text: "The system assigns routes and package volume based on your attendance and delivery success rate, and it draws the delivery areas. Weekend drivers get first choice of routes. Today's route cannot be changed. **Only tap \"Accept Route\" after you arrive at the warehouse. Do not tap it before you arrive.**"
           },
           {
             type: "banner",
             tone: "fine",
             title: "Eligibility",
-            text: "If you reject a route without a special reason and without telling WhatsApp Support in advance, you may lose your delivery privileges."
+            text: "If you reject a route without a special reason and without telling us in advance, you may lose your delivery privileges."
           },
           {
             type: "links",
@@ -134,7 +140,7 @@ window.DEL_CONTENT = {
             type: "step",
             id: "pickup-scan-own",
             photo: "scanning only your own packages",
-            text: "Scan only the packages on your route. Do not scan another driver’s packages, even to help."
+            text: "Only scan packages on your own route. If you scan someone else's package, hand it to the warehouse manager. If your pickup spot is too crowded, ask warehouse staff to move your packages to an open area."
           },
           {
             type: "step",
@@ -150,22 +156,9 @@ window.DEL_CONTENT = {
             text: "Write a count number on each package as you scan (1, 2, 3…), then lay them on the floor in that order: 10 per column, top to bottom."
           },
           {
-            type: "step",
-            id: "pickup-damaged",
-            photo: "a damaged package",
-            text: "If a package looks damaged, write it down and tell the manager before you leave."
-          },
-          {
-            type: "step",
-            id: "pickup-not-yours",
-            photo: "handing a package to the manager",
-            text: "A package that is not on your route goes to the manager. Do not take it with you, and do not give it to another driver."
-          },
-          {
-            type: "step",
-            id: "pickup-after-out",
-            photo: "loaded vehicle leaving the warehouse",
-            text: "Once the packages are packed, scanned out, and the route has started, the warehouse is not responsible for losses."
+            type: "banner",
+            tone: "important",
+            text: "⚠️ **Important: Before you leave the warehouse, count your packages and sign for them on the spot.** Once packages are loaded, scanned out, and your route has started, the warehouse is not responsible for any loss, and each lost package can cost you a fine of up to $65."
           },
           {
             type: "list",
@@ -459,12 +452,28 @@ window.DEL_CONTENT = {
             text: "Welcome to Desert Express Logistics (DEL). You deliver for SpeedX at the Fayetteville (FAY) warehouse, routes FAY001 to FAY017."
           },
           {
+            type: "hours",
+            items: [
+              {
+                kind: "morning",
+                label: "Morning pickup",
+                time: "6:30 – 8:00 AM",
+                text: "Opens at 6:30. No pickup by 8:00 means you are not delivering today. For a special reason, tell WhatsApp Support before 8:00."
+              },
+              {
+                kind: "evening",
+                label: "Evening pickup",
+                time: "Before 7:00 PM",
+                text: "After 7:00 PM, pickup moves to the next morning."
+              }
+            ]
+          },
+          {
             type: "ol",
             tone: "info",
             title: "Your first day, in order",
             items: [
               "The warehouse stops pickup at 8:00 AM every day. If you have a route in the app and have not picked up by 8:00 AM, we will treat it as you are not delivering today, and your route will be assigned to another driver. If you have a special reason, tell WhatsApp Support before 8:00 AM. Drivers without a route who want to deliver can contact WhatsApp Support or come to the warehouse after 8:00 AM to check for remaining routes (first come, first served).",
-              "Arrive on time. Afternoon pickup is before 7:00 PM. After 7:00 PM, pickup moves to the next morning. The warehouse opens at 6:30 AM. The warehouse stops pickup at 8:00 AM.",
               "Ask the warehouse manager for the Driver Assignment Sheet.",
               "Tap Optimize, then scan only your packages and write your route number on each one, for example B-27.",
               "Lay the packages in columns of 10, top to bottom.",
@@ -568,14 +577,20 @@ window.DEL_CONTENT = {
             text: "El almacén deja de entregar paquetes a las 8:00 AM todos los días. Si tienes una ruta en la app y no has recogido antes de las 8:00 AM, se considerará que no vas a repartir hoy y tu ruta se asignará a otro conductor. Si tienes un motivo especial, avisa al Soporte de WhatsApp antes de las 8:00 AM. Los conductores sin ruta que quieran repartir pueden contactar al Soporte de WhatsApp o venir al almacén después de las 8:00 AM para ver si quedan rutas disponibles (por orden de llegada)."
           },
           {
-            type: "list",
-            tone: "info",
-            title: "Horario del almacén",
+            type: "hours",
             items: [
-              "Recolección de la tarde: llegue al almacén antes de las 7:00 p. m.",
-              "Después de las 7:00 p. m., toda la recolección pasa a la mañana siguiente.",
-              "El almacén abre a las 6:30 a. m.",
-              "El almacén deja de entregar paquetes a las 8:00 AM."
+              {
+                kind: "morning",
+                label: "Recogida en la mañana",
+                time: "6:30 – 8:00 a. m.",
+                text: "Abre a las 6:30. Si no recoge antes de las 8:00, hoy no reparte. Si tiene un motivo especial, avise al Soporte de WhatsApp antes de las 8:00."
+              },
+              {
+                kind: "evening",
+                label: "Recogida en la tarde",
+                time: "Antes de las 7:00 p. m.",
+                text: "Después de las 7:00 p. m., la recolección pasa a la mañana siguiente."
+              }
             ]
           },
           {
@@ -598,13 +613,13 @@ window.DEL_CONTENT = {
             type: "step",
             id: "pickup-route",
             photo: "la ruta en la aplicación",
-            text: "El sistema asigna las rutas y la cantidad de paquetes según su asistencia y su tasa de entregas exitosas. Los conductores que trabajan los fines de semana tienen prioridad para elegir las mejores rutas. Cuanto más constante sea su asistencia, mayor será su prioridad. La ruta del día no se puede cambiar."
+            text: "El sistema asigna las rutas y la cantidad de paquetes según su asistencia y su tasa de entregas exitosas, y traza las zonas de entrega. Los conductores de fin de semana eligen ruta primero. La ruta del día no se puede cambiar. **Toque \"Aceptar ruta\" solo cuando llegue al almacén. No lo toque antes de llegar.**"
           },
           {
             type: "banner",
             tone: "fine",
             title: "Elegibilidad",
-            text: "Si rechaza una ruta sin un motivo especial y sin avisar al Soporte de WhatsApp con anticipación, podría perder su derecho a repartir."
+            text: "Si rechaza una ruta sin un motivo especial y sin avisarnos con anticipación, podría perder su derecho a repartir."
           },
           {
             type: "links",
@@ -622,7 +637,7 @@ window.DEL_CONTENT = {
             type: "step",
             id: "pickup-scan-own",
             photo: "escanear solo sus paquetes",
-            text: "Escanee solo los paquetes de su ruta. No escanee los paquetes de otro conductor, ni para ayudar."
+            text: "Escanee solo los paquetes de su propia ruta. Si escanea un paquete de otra persona, entrégueselo al encargado del almacén. Si su lugar de recogida está muy lleno, pida al personal del almacén que mueva sus paquetes a un área despejada."
           },
           {
             type: "step",
@@ -638,22 +653,9 @@ window.DEL_CONTENT = {
             text: "Escriba un número de conteo en cada paquete mientras escanea (1, 2, 3…), y luego póngalos en el piso en ese orden: 10 por columna, de arriba hacia abajo."
           },
           {
-            type: "step",
-            id: "pickup-damaged",
-            photo: "un paquete dañado",
-            text: "Si un paquete se ve dañado, anótelo y avise al encargado antes de irse."
-          },
-          {
-            type: "step",
-            id: "pickup-not-yours",
-            photo: "entregar un paquete al encargado",
-            text: "Un paquete que no es de su ruta se entrega al encargado. No se lo lleve y no se lo dé a otro conductor."
-          },
-          {
-            type: "step",
-            id: "pickup-after-out",
-            photo: "vehículo cargado saliendo del almacén",
-            text: "Cuando los paquetes ya están empacados, escaneados de salida y la ruta empezó, el almacén no se hace responsable de las pérdidas."
+            type: "banner",
+            tone: "important",
+            text: "⚠️ **Importante: Antes de salir del almacén, cuente sus paquetes y firme en el momento.** Una vez que los paquetes están cargados, escaneados y su ruta ha comenzado, el almacén no se hace responsable de ninguna pérdida, y cada paquete perdido puede tener una multa de hasta $65."
           },
           {
             type: "list",
@@ -947,12 +949,28 @@ window.DEL_CONTENT = {
             text: "Bienvenido a Desert Express Logistics (DEL). Usted entrega para SpeedX en el almacén de Fayetteville (FAY), rutas FAY001 a FAY017."
           },
           {
+            type: "hours",
+            items: [
+              {
+                kind: "morning",
+                label: "Recogida en la mañana",
+                time: "6:30 – 8:00 a. m.",
+                text: "Abre a las 6:30. Si no recoge antes de las 8:00, hoy no reparte. Si tiene un motivo especial, avise al Soporte de WhatsApp antes de las 8:00."
+              },
+              {
+                kind: "evening",
+                label: "Recogida en la tarde",
+                time: "Antes de las 7:00 p. m.",
+                text: "Después de las 7:00 p. m., la recolección pasa a la mañana siguiente."
+              }
+            ]
+          },
+          {
             type: "ol",
             tone: "info",
             title: "Su primer día, en orden",
             items: [
               "El almacén deja de entregar paquetes a las 8:00 AM todos los días. Si tienes una ruta en la app y no has recogido antes de las 8:00 AM, se considerará que no vas a repartir hoy y tu ruta se asignará a otro conductor. Si tienes un motivo especial, avisa al Soporte de WhatsApp antes de las 8:00 AM. Los conductores sin ruta que quieran repartir pueden contactar al Soporte de WhatsApp o venir al almacén después de las 8:00 AM para ver si quedan rutas disponibles (por orden de llegada).",
-              "Llegue a tiempo. La recolección de la tarde es antes de las 7:00 p. m. Después de las 7:00 p. m., la recolección pasa a la mañana siguiente. El almacén abre a las 6:30 a. m. El almacén deja de entregar paquetes a las 8:00 AM.",
               "Pida al encargado del almacén la Driver Assignment Sheet (hoja de asignación).",
               "Toque Optimize y luego escanee solo sus paquetes. Escriba su número de ruta en cada uno, por ejemplo B-27.",
               "Ponga los paquetes en columnas de 10, de arriba hacia abajo.",
@@ -1056,14 +1074,20 @@ zh: {
             text: "仓库每天早上 8:00 停止取货。如果你在 App 里有线路，但 8:00 前没有取货，将默认你今天不派送，该线路会安排给其他司机。如有特殊原因，请在 8:00 前告知 WhatsApp 客服。没有线路但想派送的司机，可以联系 WhatsApp 客服，或 8:00 后到仓库看是否还有剩余线路（先到先得）。"
           },
           {
-            type: "list",
-            tone: "info",
-            title: "仓库时间",
+            type: "hours",
             items: [
-              "下午取货：晚上 7:00 前到仓库。",
-              "晚上 7:00 以后，所有取货改到第二天早上。",
-              "仓库早上 6:30 开门。",
-              "仓库每天早上 8:00 停止取货。"
+              {
+                kind: "morning",
+                label: "早上取货",
+                time: "6:30 – 8:00",
+                text: "6:30 开门。8:00 前没取货，就视为今天不派送。有特殊原因，请在 8:00 前告诉 WhatsApp 客服。"
+              },
+              {
+                kind: "evening",
+                label: "晚上取货",
+                time: "晚上 7:00 前到达",
+                text: "晚上 7:00 以后，取货改到第二天早上。"
+              }
             ]
           },
           {
@@ -1086,13 +1110,13 @@ zh: {
             type: "step",
             id: "pickup-route",
             photo: "司机应用里的路线",
-            text: "路线和货量由系统根据你的出勤和妥投率安排。周末出勤的司机优先选最好的路线，出勤越稳定，优先级越高。当天的路线不能更改。"
+            text: "路线和货量由系统根据你的出勤和妥投率安排，区域由系统画线分配。周末出勤的司机优先选路线。当天路线不能更改。**到了仓库再点「接受路线」，没到仓库前不要点。**"
           },
           {
             type: "banner",
             tone: "fine",
             title: "配送资格",
-            text: "拒绝线路的司机，如果没有特殊理由、也没有提前通知 WhatsApp 客服，可能失去配送资格。"
+            text: "拒绝线路的司机，如果没有特殊理由、也没有提前通知，可能失去配送资格。"
           },
           {
             type: "links",
@@ -1110,7 +1134,7 @@ zh: {
             type: "step",
             id: "pickup-scan-own",
             photo: "只扫描自己的包裹",
-            text: "只扫描自己路线上的包裹。即使是帮忙，也不要扫描其他司机的包裹。"
+            text: "只扫你自己路线上的包裹。扫到别人的包裹，交给仓库管理人员。取货位置太挤的话，可以找仓库工作人员把你的货挪到宽敞的地方。"
           },
           {
             type: "step",
@@ -1126,22 +1150,9 @@ zh: {
             text: "扫描时按顺序在每个包裹上写计数（1、2、3……），再按这个顺序摆在地上：每列 10 个，从上往下。"
           },
           {
-            type: "step",
-            id: "pickup-damaged",
-            photo: "破损的包裹",
-            text: "如果包裹看起来破损，先记下来，离开前告诉经理。"
-          },
-          {
-            type: "step",
-            id: "pickup-not-yours",
-            photo: "把包裹交给经理",
-            text: "不属于您路线的包裹交给经理。不要带走，也不要交给其他司机。"
-          },
-          {
-            type: "step",
-            id: "pickup-after-out",
-            photo: "装满货离开仓库的车",
-            text: "包裹一旦打包、扫出库并且路线已经开始，之后如果丢失，仓库不再负责。"
+            type: "banner",
+            tone: "important",
+            text: "⚠️ **重要：离开仓库前，必须当场清点包裹数量并签字。** 一旦包裹装车、扫描出库、路线开始后，再有丢失仓库不负责，每个丢失包裹最高罚款 $65。"
           },
           {
             type: "list",
@@ -1435,12 +1446,28 @@ zh: {
             text: "欢迎加入 Desert Express Logistics（DEL）。您在费耶特维尔（FAY）仓库为 SpeedX 派送，路线是 FAY001 到 FAY017。"
           },
           {
+            type: "hours",
+            items: [
+              {
+                kind: "morning",
+                label: "早上取货",
+                time: "6:30 – 8:00",
+                text: "6:30 开门。8:00 前没取货，就视为今天不派送。有特殊原因，请在 8:00 前告诉 WhatsApp 客服。"
+              },
+              {
+                kind: "evening",
+                label: "晚上取货",
+                time: "晚上 7:00 前到达",
+                text: "晚上 7:00 以后，取货改到第二天早上。"
+              }
+            ]
+          },
+          {
             type: "ol",
             tone: "info",
             title: "第一天按这个顺序做",
             items: [
               "仓库每天早上 8:00 停止取货。如果你在 App 里有线路，但 8:00 前没有取货，将默认你今天不派送，该线路会安排给其他司机。如有特殊原因，请在 8:00 前告知 WhatsApp 客服。没有线路但想派送的司机，可以联系 WhatsApp 客服，或 8:00 后到仓库看是否还有剩余线路（先到先得）。",
-              "准时到达。下午取货要在晚上 7:00 前到。晚上 7:00 以后，取货改到第二天早上。仓库早上 6:30 开门。仓库每天早上 8:00 停止取货。",
               "向仓库经理领取司机分配表（Driver Assignment Sheet）。",
               "先点优化（Optimize），再只扫描自己的包裹，并在每个包裹上写下路线编号，例如 B-27。",
               "把包裹按每列 10 个、从上往下摆放。",

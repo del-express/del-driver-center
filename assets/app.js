@@ -285,6 +285,17 @@
       "<" + tag + ">" + lis + "</" + tag + "></section>";
   }
 
+  function renderHours(block) {
+    var cards = (block.items || []).map(function (item, index) {
+      var kind = item.kind || (index === 0 ? "morning" : "evening");
+      return '<article class="hour-card hour-card-' + esc(kind) + '">' +
+        '<p class="hour-label">' + esc(item.label) + "</p>" +
+        '<p class="hour-time">' + rich(item.time) + "</p>" +
+        '<p class="hour-line">' + rich(item.text) + "</p></article>";
+    }).join("");
+    return '<div class="hours">' + cards + "</div>";
+  }
+
   function renderLinks(block) {
     var cards = (block.items || []).map(function (item) {
       return '<a class="home-card" href="' + esc(item.href) + '">' +
@@ -381,6 +392,7 @@
     if (block.type === "pay") return payBlock(block);
     if (block.type === "prose") return '<p class="prose">' + rich(block.text) + "</p>";
     if (block.type === "gallery") return renderGallery(block);
+    if (block.type === "hours") return renderHours(block);
     if (block.type === "bank") return bankBlock();
     return "";
   }

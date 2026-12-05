@@ -370,9 +370,64 @@ button { -webkit-tap-highlight-color: transparent; }
   overflow-wrap: anywhere;
 }
 
-.step, .panel, .banner, .todo, .diagram-card {
+.step, .panel, .banner, .todo, .diagram-card, .hours {
   margin: 0 12px 14px;
 }
+
+.hours {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hour-card {
+  border-radius: var(--radius);
+  padding: 14px 16px 15px;
+}
+
+.hour-card-morning {
+  background: var(--tint);
+  border: 1px solid var(--tint-3);
+  border-left: 6px solid var(--blue);
+}
+
+.hour-card-evening {
+  background: var(--navy);
+  color: #fff;
+  border: 1px solid var(--navy);
+}
+
+.hour-label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hour-card-morning .hour-label { color: #056199; }
+.hour-card-evening .hour-label { color: #7cc8ff; }
+
+.hour-time {
+  margin: 2px 0 6px;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.hour-card-morning .hour-time { color: var(--navy); }
+
+.hour-line {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.hour-card-morning .hour-line { color: #1c2833; }
+.hour-card-evening .hour-line { color: #e8f6ff; }
+.hour-card-evening .wa-inline { color: #fff; }
 
 .step, .panel {
   border: 1px solid var(--card-line);
@@ -554,8 +609,13 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .step-important .step-text, .banner-important .banner-text {
   font-size: 1.28rem;
+  font-weight: 600;
   line-height: 1.35;
   color: #3d1c19;
+}
+
+.banner-important .banner-text strong {
+  font-weight: 800;
 }
 
 .step-fine, .banner-fine {
