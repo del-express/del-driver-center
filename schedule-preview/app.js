@@ -631,11 +631,8 @@
           zh: "预览页——还不是正式网站上的每周排班页。"
         }[lang] || "") + "</p>"
       : "";
-    var scheduleLead = pageId === "schedule" ? '<p class="lede">' + esc({
-      en: "Tap This week or Next week to fill in your availability. New drivers can use This week for the days still ahead. Next week opens Thursday; you can submit again until Sunday 11:59 PM ET, and the latest answer counts.",
-      es: "Toque Esta semana o Próxima semana para llenar su disponibilidad. Los conductores nuevos pueden usar Esta semana para los días que faltan. La próxima semana abre el jueves; puede enviar otra vez hasta el domingo a las 11:59 p. m., hora del Este, y cuenta la última respuesta.",
-      zh: "点本周或下周填写排班。新司机可以用本周补填今天之后的日期。下周周四开放，可重复提交到周日晚上 11:59（美东），以最后一次为准。"
-    }[lang] || "") + "</p>" : lead;
+    // Explanatory copy lives below the week cards / form (availability.js help block).
+    var scheduleLead = pageId === "schedule" ? "" : lead;
     var scheduleBlocks = pageId === "schedule"
       ? '<div id="wa-root"></div>' + renderBlocks((page.blocks || []).filter(function (b) { return b.type === "contact"; }))
       : (scheduleFormsHtml() + blocks);

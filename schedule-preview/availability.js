@@ -21,7 +21,7 @@
       again: "Change and submit again", home: "Back to home", backup: "Having trouble? Use the backup form",
       packages: "packages", wa: "WhatsApp Support",
       thisWeek: "This week", nextWeek: "Next week",
-      pickSub: "Tap a week to fill in your availability. New drivers who missed last week's form can use This week for the days still ahead.",
+      pickSub: "Tap This week or Next week to fill in your availability. New drivers who missed last week's form can use This week for the days still ahead. Next week opens Thursday; you can submit again until Sunday 11:59 PM ET, and the latest answer counts.",
       lateNote: "Today and earlier days can't be changed here.",
       firstOnly: "You can only submit once for this week. To change it, contact WhatsApp Support.",
       noFuture: "No remaining days this week.",
@@ -43,7 +43,7 @@
       again: "Cambiar y enviar otra vez", home: "Volver al inicio", backup: "¿Problemas? Use el formulario de respaldo",
       packages: "paquetes", wa: "Soporte de WhatsApp",
       thisWeek: "Esta semana", nextWeek: "Próxima semana",
-      pickSub: "Toque una semana para llenar su disponibilidad. Los conductores nuevos que no enviaron el formulario la semana pasada pueden usar Esta semana para los días que faltan.",
+      pickSub: "Toque Esta semana o Próxima semana para llenar su disponibilidad. Los conductores nuevos que no enviaron el formulario la semana pasada pueden usar Esta semana para los días que faltan. La próxima semana abre el jueves; puede enviar otra vez hasta el domingo a las 11:59 p. m., hora del Este, y cuenta la última respuesta.",
       lateNote: "Hoy y los días anteriores no se pueden cambiar aquí.",
       firstOnly: "Solo puede enviar una vez esta semana. Para cambiarlo, contacte al Soporte de WhatsApp.",
       noFuture: "No quedan días esta semana.",
@@ -65,7 +65,7 @@
       again: "修改后重新提交", home: "回到首页", backup: "提交有问题？用备用表单",
       packages: "件", wa: "WhatsApp 客服",
       thisWeek: "本周", nextWeek: "下周",
-      pickSub: "先点本周或下周再填写。新司机如果错过了上周提交，可以用本周补填今天之后的日期。",
+      pickSub: "点本周或下周填写排班。新司机如果错过了上周提交，可以用本周补填今天之后的日期。下周周四开放，可重复提交到周日晚上 11:59（美东），以最后一次为准。",
       lateNote: "今天和之前的日期不能在这里改。",
       firstOnly: "本周只能提交一次。要修改请联系 WhatsApp 客服。",
       noFuture: "本周已经没有可填的日期。",
@@ -272,6 +272,15 @@
     var u = String((w && w.backupFormUrl) || (S.payload && S.payload.backupFormUrl) || "").trim();
     return /^https:\/\//.test(u) ? '<p class="wa-backup"><a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t().backup) + "</a></p>" : "";
   }
+  function helpBlock(w) {
+    var x = t();
+    var html = '<div class="wa-help">';
+    html += "<p>" + esc(x.pickSub) + "</p>";
+    if (w && w.firstSubmitOnly) html += "<p>" + waText(x.firstOnly) + "</p>";
+    if (w && w.firstSubmitOnly && (w.lockedDays || []).length) html += '<p class="wa-late-note">' + esc(x.lateNote) + "</p>";
+    html += "</div>";
+    return html;
+  }
   function backLink() {
     return '<button type="button" class="wa-back" data-wa="back">' + esc(t().backWeeks) + "</button>";
   }
@@ -292,12 +301,13 @@
   }
   function pickerView() {
     var x = t(), p = S.payload || {};
-    return header(null) + '<p class="wa-sub">' + esc(x.pickSub) + "</p>" +
+    return (S.err ? '<p class="wa-err" role="alert">' + waText(S.err) + "</p>" : "") +
       '<div class="wa-weeks" role="group" aria-label="' + esc(x.chooseWeek) + '">' +
       weekCard("this", p.thisWeek) +
       weekCard("next", p.nextWeek) +
-      "</div>" + backupLink({ backupFormUrl: p.backupFormUrl }) +
-      (S.err ? '<p class="wa-err" role="alert">' + waText(S.err) + "</p>" : "");
+      "</div>" +
+      helpBlock(null) +
+      backupLink({ backupFormUrl: p.backupFormUrl });
   }
   function formView(w) {
     var x = t();
@@ -305,10 +315,9 @@
     var kindLabel = S.selected === "this"
       ? '<p class="wa-week-kind">' + esc(x.thisWeek) + "</p>"
       : '<p class="wa-week-kind">' + esc(x.nextWeek) + "</p>";
-    var html = backLink() + header(w, kindLabel) + '<p class="wa-sub">' + esc(x.sub) + "</p>" + stateLine(w);
-    if (!w || !w.open) return html + backupLink(w);
-    if (w.firstSubmitOnly) html += '<p class="wa-sub">' + waText(x.firstOnly) + "</p>";
-    if (w.firstSubmitOnly && (w.lockedDays || []).length) html += '<p class="wa-late-note">' + esc(x.lateNote) + "</p>";
+    // Compact head: week name, dates, open/closed. Rules go below the form.
+    var html = backLink() + kindLabel + (w ? '<p class="wa-week">' + esc(weekLabel(w)) + "</p>" : "") + stateLine(w);
+    if (!w || !w.open) return html + helpBlock(w) + backupLink(w);
     html += '<form class="wa-form" novalidate autocomplete="on">' +
       '<label class="wa-field">' + esc(x.name) + '<input name="fullName" autocomplete="name" maxlength="80" value="' + esc(S.name) + '"><span class="wa-hint">' + esc(x.nameHint) + "</span></label>" +
       '<label class="wa-field">' + esc(x.phone) + '<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="' + esc(S.phone) + '"></label>' +
@@ -327,7 +336,8 @@
         }).join("") + "</div></div>";
     });
     html += (S.err ? '<p class="wa-err" role="alert">' + waText(S.err) + "</p>" : "") +
-      '<button class="wa-submit" type="submit"' + (S.sending ? " disabled" : "") + ">" + esc(S.sending ? x.sending : x.submit) + "</button></form>" + backupLink(w);
+      '<button class="wa-submit" type="submit"' + (S.sending ? " disabled" : "") + ">" + esc(S.sending ? x.sending : x.submit) + "</button></form>" +
+      helpBlock(w) + backupLink(w);
     return html;
   }
   function doneView(r) {
