@@ -563,11 +563,7 @@
     var quick = ["pickup.html", "pod.html", "returns.html", "finish.html"];
     var rest = ["schedule.html", "onboarding.html", "unable-to-finish.html", "missing.html", "payment.html", "support.html"];
     var tiles = quick.map(function (href) { return tileHtml(cardByHref(href)); }).join("");
-    var rows = rest.map(function (href) {
-      var row = listRow(cardByHref(href));
-      if (href === "onboarding.html") row += applyButton();
-      return row;
-    }).join("") + extraNav();
+    var rows = rest.map(function (href) { return listRow(cardByHref(href)); }).join("") + extraNav();
     return announcementsHtml("home") + waHomeCard() +
       hoursCard() +
       '<section class="home-block"><h2>' + esc(C().quickTitle) + "</h2>" +
