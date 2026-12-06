@@ -31,13 +31,8 @@ img { max-width: 100%; }
   background: var(--navy); color: #fff;
 }
 .v4-logo { height: 16px; width: auto; max-width: 78px; background: #fff; border-radius: 4px; padding: 2px 4px; flex: 0 0 auto; }
-.v4-brand { min-width: 0; flex: 1; }
+.v4-brand { display: block; min-width: 0; flex: 1; }
 .v4-brand b { display: block; font-size: 14px; font-weight: 650; letter-spacing: -.01em; line-height: 1.15; }
-.v4-preview-mark {
-  display: inline-block; margin-top: 1px;
-  font-size: 10px; font-weight: 650; letter-spacing: .04em;
-  color: rgba(255,255,255,.62);
-}
 .v4-lang { display: flex; background: rgba(255,255,255,.12); border-radius: 10px; padding: 2px; flex: 0 0 auto; }
 .v4-lang button {
   min-width: 32px; min-height: 32px; border: 0; background: transparent; color: rgba(255,255,255,.75);
@@ -745,3 +740,40 @@ body.lb-open { overflow: hidden; }
 .shot-real { background: transparent; }
 .shot-real .zoom img { border-radius: 12px; border: 1px solid var(--line); }
 .shot-real figcaption { padding: 6px 2px 0; }
+
+/* V7: one header everywhere; logo + title go home */
+.v4-home { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; min-height: 44px; color: #fff; text-decoration: none; }
+.v4-home:active { opacity: .8; }
+/* V7: parent back button, directly under the header */
+.navback-wrap { margin: 4px 0 10px; }
+.navback {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; box-sizing: border-box;
+  min-height: 44px; padding: 0 18px 0 12px;
+  border: 2px solid var(--navy); border-radius: 999px; background: #fff; color: var(--navy);
+  font-size: 15px; font-weight: 750; line-height: 1.2; text-decoration: none;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .1);
+  transition: transform .08s ease, background .08s ease;
+}
+.navback .ic { width: 20px; height: 20px; flex: 0 0 auto; }
+.navback:active { transform: scale(0.98); background: #EEF2F7; }
+/* V7: next / previous step at the end of the work-flow pages */
+.flow-nav { display: flex; flex-direction: column; gap: 6px; margin: 24px 0 8px; }
+.pk-leave + .flow-nav { margin: 20px 0 24px; }
+.flow-next {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box;
+  min-height: 56px; padding: 8px 18px; border: 2px solid var(--navy); border-radius: 14px;
+  background: var(--navy); color: #fff; font-size: 16px; font-weight: 750; line-height: 1.2; text-decoration: none;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .16);
+  transition: transform .08s ease, filter .08s ease;
+}
+.flow-next:active { transform: scale(0.98); filter: brightness(.95); }
+.flow-arrow { font-size: 20px; flex: 0 0 auto; }
+.flow-prev {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; align-self: center; max-width: 100%;
+  min-height: 44px; padding: 0 14px; color: var(--navy); font-size: 14px; font-weight: 650; text-decoration: none;
+}
+.flow-prev .ic { width: 18px; height: 18px; flex: 0 0 auto; }
+.flow-prev:active { opacity: .7; }
+
+/* V7: real app screenshots (cropped, red highlight boxes drawn in the image) */
+.pk-photo.is-shot .zoom img { aspect-ratio: auto; object-fit: contain; background: #fff; }

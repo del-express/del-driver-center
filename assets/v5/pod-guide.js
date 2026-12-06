@@ -36,13 +36,13 @@
     var m = meta(name), alt = cap(name) || "";
     var full = alt.replace(/[。.]$/, "") + " · " + pg(m[2]);
     var badge = mark === "ok" ? '<span class="pm pm-ok" aria-hidden="true">' + ic("check") + "</span>" : mark === "bad" ? '<span class="pm pm-bad" aria-hidden="true">' + ic("x") + "</span>" : "";
-    return '<button type="button" class="zoom pz' + (cls ? " " + cls : "") + (mark ? " z-" + mark : "") + '" data-src="assets/podguide/' + name + '.webp?v=2" data-alt="' + esc(full) + '" aria-label="' + esc(T.zoom + ": " + alt) + '">' +
-      '<img loading="lazy" decoding="async" src="assets/podguide/' + name + '.webp?v=2" width="' + m[0] + '" height="' + m[1] + '" alt="' + esc(alt) + '">' + badge + '<span class="zoom-badge">' + ic("zoom") + "</span></button>";
+    return '<button type="button" class="zoom pz' + (cls ? " " + cls : "") + (mark ? " z-" + mark : "") + '" data-src="assets/podguide/' + name + '.webp?v=20261206v7" data-alt="' + esc(full) + '" aria-label="' + esc(T.zoom + ": " + alt) + '">' +
+      '<img loading="lazy" decoding="async" src="assets/podguide/' + name + '.webp?v=20261206v7" width="' + m[0] + '" height="' + m[1] + '" alt="' + esc(alt) + '">' + badge + '<span class="zoom-badge">' + ic("zoom") + "</span></button>";
   }
   function route() { var h = (location.hash || "").replace(/^#/, ""); return h; }
   function backBtn() { return '<a class="act act-solid pg-back" href="pod.html">' + ic("left") + "<span>" + esc(T.back) + "</span></a>"; }
   function topBack() { return ""; }
-  function maskNote() { return '<div class="pmask" role="note">' + ic("info") + "<div><b>" + esc(T.maskTitle) + "</b><p>" + esc(T.mask) + "</p></div></div>"; }
+  function maskNote() { return '<div class="pmask" role="note">' + ic("info") + "<div>" + (T.maskTitle ? "<b>" + esc(T.maskTitle) + "</b>" : "") + "<p>" + esc(T.mask) + "</p></div></div>"; }
   function returnsLink(ex) {
     var r = ex.returns || {};
     if (!r.title) return "";

@@ -8,6 +8,7 @@ window.DEL_PICKUP = {
   address: "100 Ivan Dr, Fayetteville, NC",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=100+Ivan+Dr+Fayetteville+NC",
   imgBase: "assets/v5/pickup/",
+  shotBase: "assets/v5/pickup/",
   en: {
     title: "Package Pickup",
     lede: "Follow these steps before leaving the warehouse.",
@@ -25,6 +26,36 @@ window.DEL_PICKUP = {
     prev: "Previous",
     next: "Next",
     shotSlot: "Real app screenshot to be added",
+    shots: {
+          "s1": {
+                "photo": "route-card-accept.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 439,
+                "photoAlt": "Route card in the driver app, with the route number and the blue Accept button outlined in red",
+                "caption": "Red boxes: your route number (for example 1204-FAY008-batch15221:B) and the blue Accept button."
+          },
+          "s3": {
+                "photo": "loading-scan-tabs.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 308,
+                "photoAlt": "Loading Scan screen in the driver app, with the Not scanned and Scanned tabs outlined in red",
+                "caption": "Red boxes: the Not scanned and Scanned tabs on the Loading Scan screen."
+          },
+          "s5": {
+                "photo": "scanned-tab-todo.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 307,
+                "photoAlt": "Loading Scan screen with the Scanned (147/155) tab outlined in red",
+                "caption": "Red box: Scanned (147/155). The first number, 147, is your TO-DO number."
+          },
+          "s6": {
+                "photo": "start-route-alert.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 609,
+                "photoAlt": "Start Route alert in the driver app, with the approve_code box and the Submit button outlined in red",
+                "caption": "Red boxes: the approve_code box and the Submit button."
+          }
+    },
     sheetSlot: "Real Driver Assignment Sheet photo to be added",
     diagram: "Diagram (not a real screenshot)",
     fromSite: "Rule from the current site",
@@ -43,7 +74,7 @@ window.DEL_PICKUP = {
       why: "How routes are assigned"
     },
     s2: {
-      how: "The warehouse has fixed areas for each route. Find the bin for your route first, then scan one package to confirm it is your number series. For example, in bin **7B** every package should be marked **B-** plus a number.",
+      how: "The warehouse has fixed areas for each route. Find the bin for your route first, then scan one package to confirm it is your number series. For example, in bin **4-E** every package should be marked **E-** plus a number.",
       photo: "route-box-4e.webp?v=20261206",
       photoW: 1200,
       photoH: 900,
@@ -98,7 +129,7 @@ window.DEL_PICKUP = {
     leaveTitle: "Before You Leave",
     leave: [
       ["All packages counted", "Step 4"],
-      ["Missing packages reported", "Step 6 · Miss packages#: handwritten numbers, e.g. 29/64"],
+      ["Missing packages reported", "Step 5 · Miss packages#: handwritten numbers, e.g. 29/64"],
       ["Assignment Sheet signed", "Step 6 · NAME, SCAN-VOLUME, SIGN"],
       ["Exit code received", "Step 6 · approve_code from the dispatcher"]
     ],
@@ -140,6 +171,36 @@ window.DEL_PICKUP = {
     prev: "Anterior",
     next: "Siguiente",
     shotSlot: "Captura real de la app pendiente",
+    shots: {
+          "s1": {
+                "photo": "route-card-accept.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 439,
+                "photoAlt": "Tarjeta de ruta en la app, con el número de ruta y el botón azul Accept marcados con cuadros rojos",
+                "caption": "Cuadros rojos: el número de su ruta (por ejemplo 1204-FAY008-batch15221:B) y el botón azul Accept."
+          },
+          "s3": {
+                "photo": "loading-scan-tabs.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 308,
+                "photoAlt": "Pantalla Loading Scan de la app, con las pestañas Not scanned y Scanned marcadas con cuadros rojos",
+                "caption": "Cuadros rojos: las pestañas Not scanned y Scanned en la pantalla Loading Scan."
+          },
+          "s5": {
+                "photo": "scanned-tab-todo.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 307,
+                "photoAlt": "Pantalla Loading Scan con la pestaña Scanned (147/155) marcada con un cuadro rojo",
+                "caption": "Cuadro rojo: Scanned (147/155). El primer número, 147, es su número TO-DO."
+          },
+          "s6": {
+                "photo": "start-route-alert.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 609,
+                "photoAlt": "Alerta de Start Route en la app, con el campo approve_code y el botón Submit marcados con cuadros rojos",
+                "caption": "Cuadros rojos: el campo approve_code y el botón Submit."
+          }
+    },
     sheetSlot: "Foto real de la hoja de asignación pendiente",
     diagram: "Diagrama (no es una captura real)",
     fromSite: "Regla del sitio actual",
@@ -158,7 +219,7 @@ window.DEL_PICKUP = {
       why: "Cómo se asignan las rutas"
     },
     s2: {
-      how: "El almacén tiene zonas fijas para cada ruta. Primero encuentre la zona de su ruta, luego escanee un paquete para confirmar que es su serie de números. Por ejemplo, en la zona **7B** todos los paquetes deben estar marcados **B-** más un número.",
+      how: "El almacén tiene zonas fijas para cada ruta. Primero encuentre la zona de su ruta, luego escanee un paquete para confirmar que es su serie de números. Por ejemplo, en la zona **4-E** todos los paquetes deben estar marcados **E-** más un número.",
       photo: "route-box-4e.webp?v=20261206",
       photoW: 1200,
       photoH: 900,
@@ -213,7 +274,7 @@ window.DEL_PICKUP = {
     leaveTitle: "Antes de salir",
     leave: [
       ["Todos los paquetes contados", "Paso 4"],
-      ["Paquetes que faltan reportados", "Paso 6 · Miss packages#: números escritos a mano, p. ej. 29/64"],
+      ["Paquetes que faltan reportados", "Paso 5 · Miss packages#: números escritos a mano, p. ej. 29/64"],
       ["Hoja de asignación firmada", "Paso 6 · NAME, SCAN-VOLUME, SIGN"],
       ["Código de salida recibido", "Paso 6 · approve_code del despachador"]
     ],
@@ -255,6 +316,36 @@ window.DEL_PICKUP = {
     prev: "上一张",
     next: "下一张",
     shotSlot: "真实 App 截图待放入",
+    shots: {
+          "s1": {
+                "photo": "route-card-accept.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 439,
+                "photoAlt": "司机 App 里的线路卡片，线路号和蓝色 Accept 按钮用红框标出",
+                "caption": "红框：你的线路号（例如 1204-FAY008-batch15221:B）和蓝色的 Accept 按钮。"
+          },
+          "s3": {
+                "photo": "loading-scan-tabs.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 308,
+                "photoAlt": "司机 App 的 Loading Scan 页面，Not scanned 和 Scanned 标签用红框标出",
+                "caption": "红框：Loading Scan 页面里的 Not scanned 和 Scanned 两个标签。"
+          },
+          "s5": {
+                "photo": "scanned-tab-todo.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 307,
+                "photoAlt": "Loading Scan 页面，Scanned (147/155) 标签用红框标出",
+                "caption": "红框：Scanned (147/155)。第一个数字 147 就是你的 TO-DO 数。"
+          },
+          "s6": {
+                "photo": "start-route-alert.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 609,
+                "photoAlt": "Start Route 弹窗，approve_code 输入框和 Submit 按钮用红框标出",
+                "caption": "红框：approve_code 输入框和 Submit 按钮。"
+          }
+    },
     sheetSlot: "真实签字表照片待放入",
     diagram: "示意图（不是真实截图）",
     fromSite: "现有网站规定",
@@ -273,7 +364,7 @@ window.DEL_PICKUP = {
       why: "线路是怎么分配的"
     },
     s2: {
-      how: "仓库按线路分好了固定区域。先找到自己线路的框，再扫一个包裹确认是自己的号段。例如 **7B** 这个框里，应该都是 **B-** 加数字。",
+      how: "仓库按线路分好了固定区域。先找到自己线路的框，再扫一个包裹确认是自己的号段。例如 **4-E** 这个框里，应该都是 **E-** 加数字。",
       photo: "route-box-4e.webp?v=20261206",
       photoW: 1200,
       photoH: 900,
@@ -328,7 +419,7 @@ window.DEL_PICKUP = {
     leaveTitle: "离开前核对",
     leave: [
       ["所有包裹已清点", "第 4 步"],
-      ["缺件已报告", "第 6 步 · Miss packages#：包裹上手写的号，例如 29/64"],
+      ["缺件已报告", "第 5 步 · Miss packages#：包裹上手写的号，例如 29/64"],
       ["签字表已签字", "第 6 步 · NAME、SCAN-VOLUME、SIGN"],
       ["已拿到出门码", "第 6 步 · 向调度员要 approve_code"]
     ],

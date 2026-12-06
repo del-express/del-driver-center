@@ -131,16 +131,45 @@
 
   function bar() {
     var l = lang();
-    if (pageId() === "pod" && window.DEL_PODG && window.DEL_PODG.isSub()) {
-      return '<header class="v4-bar v4-bar-c"><a class="v4-back" href="pod.html">' + window.DEL_PODG.iconLeft() + "<span>" + esc(window.DEL_PODG.backLabel(l)) + '</span></a><div class="v4-lang" role="group">' +
-        LANGS.map(function (code) {
-          return '<button type="button" data-lang="' + code + '" aria-pressed="' + (code === l) + '">' + (code === "zh" ? "中" : code.toUpperCase()) + "</button>";
-        }).join("") + "</div></header>";
-    }
-    return '<header class="v4-bar"><img class="v4-logo" src="assets/speedx-logo.svg" alt="SpeedX"><div class="v4-brand"><b>' + esc(centerName()) + '</b></div><div class="v4-lang" role="group">' +
+    return '<header class="v4-bar"><a class="v4-home" href="index.html" aria-label="' + esc(centerName() + " — " + navLabel("home")) + '"><img class="v4-logo" src="assets/speedx-logo.svg" alt="SpeedX"><span class="v4-brand"><b>' + esc(centerName()) + '</b></span></a><div class="v4-lang" role="group">' +
       LANGS.map(function (code) {
         return '<button type="button" data-lang="' + code + '" aria-pressed="' + (code === l) + '">' + (code === "zh" ? "中" : code.toUpperCase()) + "</button>";
       }).join("") + "</div></header>";
+  }
+  /* ---- Navigation: parent back button + next/previous step (links only, no history.back) ---- */
+  var FLOW = ["pickup.html", "pod.html", "returns.html", "finish.html"];
+  function backTo(name) {
+    return { en: "Back to ", es: "Volver a ", zh: "返回" }[lang()] + name;
+  }
+  function navBack() {
+    var id = pageId();
+    if (id === "home") return "";
+    var href = "index.html", label = backTo(navLabel("home"));
+    if (id === "pod" && window.DEL_PODG && window.DEL_PODG.isSub()) {
+      href = "pod.html";
+      label = window.DEL_PODG.backLabel(lang());
+    }
+    return '<nav class="navback-wrap" aria-label="' + esc(label) + '"><a class="navback" data-nav="back" href="' + href + '">' + pi("left") + "<span>" + esc(label) + "</span></a></nav>";
+  }
+  function flowNav() {
+    var id = pageId();
+    var i = FLOW.indexOf(id + ".html");
+    if (i < 0) return "";
+    if (id === "pod" && window.DEL_PODG && window.DEL_PODG.isSub()) return "";
+    var l = lang();
+    var title = function (h) { return displayTitle(h, (cardBy(h) || {}).title || h); };
+    var html = '<nav class="flow-nav" aria-label="' + esc({ en: "Next step", es: "Siguiente paso", zh: "下一项" }[l]) + '">';
+    if (i < FLOW.length - 1) {
+      var nx = FLOW[i + 1];
+      html += '<a class="flow-next" data-nav="next" href="' + nx + '"><span>' + esc({ en: "Next: ", es: "Siguiente: ", zh: "下一项：" }[l] + title(nx)) + '</span><span class="flow-arrow" aria-hidden="true">→</span></a>';
+    } else {
+      html += '<a class="flow-next" data-nav="home" href="index.html"><span>' + esc(backTo(navLabel("home"))) + '</span><span class="flow-arrow" aria-hidden="true">→</span></a>';
+    }
+    if (i > 0) {
+      var pv = FLOW[i - 1];
+      html += '<a class="flow-prev" data-nav="prev" href="' + pv + '">' + pi("left") + "<span>" + esc({ en: "Previous: ", es: "Anterior: ", zh: "上一项：" }[l] + title(pv)) + "</span></a>";
+    }
+    return html + "</nav>";
   }
   function nav() {
     var cur = pageId();
@@ -166,13 +195,20 @@
       var card = cardBy(href) || {};
       return '<a class="tile" href="' + href + '">' + icon(GRID[href]) + "<b>" + esc(card.title || href) + "</b>" + icon("chev") + "</a>";
     }).join("");
-    var rows = ["schedule.html", "unable-to-finish.html", "missing.html"].map(function (href) {
+    var rows = ["unable-to-finish.html", "missing.html"].map(function (href) {
       var card = cardBy(href) || {};
-      return '<a href="' + href + '">' + icon(href === "schedule.html" ? "calendar" : "file") + '<div class="grow"><b>' + esc(displayTitle(href, card.title || "")) + "</b>" + (card.sub ? "<span>" + esc(card.sub) + "</span>" : "") + "</div>" + icon("chev") + "</a>";
+      return '<a href="' + href + '">' + icon("file") + '<div class="grow"><b>' + esc(displayTitle(href, card.title || "")) + "</b>" + (card.sub ? "<span>" + esc(card.sub) + "</span>" : "") + "</div>" + icon("chev") + "</a>";
     }).join("");
     var pol = { en: ["Policies & Safety", "Rules already on this site"], es: ["Políticas y seguridad", "Reglas que ya están en el sitio"], zh: ["规章与安全", "网站上已有的规矩"] }[lang()];
     rows += '<a href="policies.html">' + icon("file") + '<div class="grow"><b>' + esc(pol[0]) + "</b><span>" + esc(pol[1]) + "</span></div>" + icon("chev") + "</a>";
-    return pair + notices("home") + hours + '<div class="grid4">' + tiles + '</div>' + pudoEntry("home") + '<div class="list">' + rows + '</div><div class="callout warn"><strong>' + esc(c.reminderTitle || "") + "</strong><br>" + esc(c.reminder || "") + "</div>";
+    var schedCard = cardBy("schedule.html") || {};
+    var schedTitle = displayTitle("schedule.html", schedCard.title || "");
+    var schedSub = schedCard.sub || "";
+    var openLbl = (P().entryCta) || { en: "Open", es: "Abrir", zh: "打开" }[lang()] || "Open";
+    var sched = '<section class="special" data-where="home-schedule"><a class="entry" href="schedule.html"><span class="entry-ic">' + icon("calendar") + '</span><span class="grow"><b>' + esc(schedTitle) + "</b>" + (schedSub ? "<span>" + esc(schedSub) + "</span>" : "") + '</span><span class="entry-go">' + esc(openLbl) + " →</span></a></section>";
+    var tPudo = P();
+    var pudoRow = tPudo.entryTitle ? ('<section class="special" data-where="home"><h2 class="sec-h">' + esc(tPudo.sectionTitle) + '</h2><div class="list"><a href="' + esc(pudoHref()) + '">' + icon("store") + '<div class="grow"><b>' + esc(tPudo.entryTitle) + "</b>" + (tPudo.entrySub ? "<span>" + esc(tPudo.entrySub) + "</span>" : "") + "</div>" + icon("chev") + "</a></div></section>") : "";
+    return pair + notices("home") + hours + '<div class="grid4">' + tiles + '</div>' + sched + pudoRow + '<div class="list">' + rows + '</div><div class="callout warn"><strong>' + esc(c.reminderTitle || "") + "</strong><br>" + esc(c.reminder || "") + "</div>";
   }
 
   function diagramHtml() {
@@ -801,7 +837,10 @@
     var root = document.getElementById("app");
     if (!root) return;
     document.documentElement.lang = lang() === "zh" ? "zh-Hans" : lang();
-    root.innerHTML = '<div class="v4 v4-frame">' + bar() + '<div class="v4-layout"><main class="v4-main">' + page() + "</main>" + nav() + "</div>" + shotLightbox() + "</div>";
+    root.innerHTML = '<div class="v4 v4-frame">' + bar() + '<div class="v4-layout"><main class="v4-main">' + navBack() + page() + flowNav() + "</main>" + nav() + "</div>" + shotLightbox() + "</div>";
+    var slot = root.querySelector(".flow-nav-slot");
+    var flow = root.querySelector(".flow-nav");
+    if (slot && flow) slot.replaceWith(flow);
     root.querySelectorAll("[data-lang]").forEach(function (b) {
       b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
     });
