@@ -188,10 +188,104 @@
     });
     return html + '</div><p class="muted">' + esc(C().diagramNote) + "</p></figure>";
   }
+  function previewPhoto(id) {
+    var all = {
+      "returns-bring": {
+        src: "img/returns-cage.webp?v=6",
+        w: 1200,
+        h: 1600,
+        alt: {
+          en: "Blue warehouse cage labeled Returns, under an EXIT sign",
+          es: "Jaula azul del almacén etiquetada Returns, bajo un letrero de EXIT",
+          zh: "仓库里标着 Returns 的蓝色退货框，上方有 EXIT 指示灯"
+        },
+        caption: {
+          en: "The warehouse Returns cage. Put undelivered packages here.",
+          es: "La jaula de devoluciones (Returns) del almacén. Deje aquí los paquetes no entregados.",
+          zh: "仓库的退货框（Returns），未送出的包裹放这里。"
+        }
+      }
+    };
+    return all[id] || null;
+  }
+  function shotLabels() {
+    return {
+      zoom: { en: "Zoom", es: "Ampliar", zh: "放大" }[lang()] || "Zoom",
+      close: { en: "Close", es: "Cerrar", zh: "关闭" }[lang()] || "Close",
+      prev: { en: "Previous", es: "Anterior", zh: "上一张" }[lang()] || "Previous",
+      next: { en: "Next", es: "Siguiente", zh: "下一张" }[lang()] || "Next"
+    };
+  }
   function shot(id, alt, badge) {
+    var prev = previewPhoto(id);
+    if (prev) {
+      var cap = (prev.caption && (prev.caption[lang()] || prev.caption.en)) || "";
+      var a = (prev.alt && (prev.alt[lang()] || prev.alt.en)) || alt || cap;
+      var L = shotLabels();
+      return '<figure class="shot shot-real" id="photo-' + esc(id) + '"><button type="button" class="zoom" data-zoom-group="shot" data-src="' + esc(prev.src) + '" data-alt="' + esc(a) + '" aria-label="' + esc(L.zoom + ": " + a) + '">' +
+        '<img loading="lazy" decoding="async" src="' + esc(prev.src) + '" width="' + (prev.w || "") + '" height="' + (prev.h || "") + '" alt="' + esc(a) + '">' +
+        '<span class="zoom-badge">' + pi("zoom") + "</span></button>" +
+        (cap ? "<figcaption>" + esc(cap) + "</figcaption>" : (badge ? "<figcaption>" + esc(badge) + "</figcaption>" : "")) + "</figure>";
+    }
     var path = photoPath(id);
     if (!path) return "";
     return '<figure class="shot"><img src="' + esc(assetSrc(path)) + '" alt="' + esc(alt || "") + '">' + (badge ? "<figcaption>" + esc(badge) + "</figcaption>" : "") + "</figure>";
+  }
+  function shotLightbox() {
+    var L = shotLabels();
+    return '<div class="lb" id="shot-lb" hidden role="dialog" aria-modal="true" aria-label="' + esc(L.zoom) + '"><div class="lb-top"><span class="lb-count" id="shot-lb-count"></span><button type="button" class="lb-btn" id="shot-lb-close" aria-label="' + esc(L.close) + '">' + icon("x") + "<span>" + esc(L.close) + "</span></button></div>" +
+      '<div class="lb-stage"><img id="shot-lb-img" alt=""></div><p class="lb-cap" id="shot-lb-cap"></p>' +
+      '<div class="lb-nav"><button type="button" class="lb-btn" id="shot-lb-prev">' + pi("left") + "<span>" + esc(L.prev) + "</span></button>" +
+      '<button type="button" class="lb-btn" id="shot-lb-next"><span>' + esc(L.next) + "</span>" + icon("chev") + "</button></div></div>";
+  }
+  function bindShotZoom(root) {
+    var lb = document.getElementById("shot-lb"), lbImg = document.getElementById("shot-lb-img"), lbCap = document.getElementById("shot-lb-cap"), lbCount = document.getElementById("shot-lb-count");
+    if (!lb || !lbImg) return;
+    var cur = { list: [], i: 0, opener: null };
+    function show(i) {
+      var n = cur.list.length; if (!n) return;
+      cur.i = (i + n) % n;
+      var b = cur.list[cur.i];
+      lbImg.src = b.getAttribute("data-src"); lbImg.alt = b.getAttribute("data-alt") || "";
+      lbCap.textContent = b.getAttribute("data-alt") || "";
+      lbCount.textContent = (cur.i + 1) + " / " + n;
+      var multi = n > 1;
+      document.getElementById("shot-lb-prev").hidden = !multi;
+      document.getElementById("shot-lb-next").hidden = !multi;
+    }
+    function openLb(btn) {
+      cur.list = Array.prototype.slice.call(root.querySelectorAll('.shot .zoom[data-zoom-group="shot"]'));
+      cur.opener = btn;
+      lb.hidden = false; document.body.classList.add("lb-open");
+      var idx = cur.list.indexOf(btn);
+      show(idx < 0 ? 0 : idx);
+      document.getElementById("shot-lb-close").focus();
+    }
+    function closeLb() {
+      lb.hidden = true; document.body.classList.remove("lb-open"); lbImg.removeAttribute("src");
+      if (cur.opener) try { cur.opener.focus({ preventScroll: true }); } catch (e) {}
+    }
+    root.querySelectorAll(".shot .zoom").forEach(function (b) { b.addEventListener("click", function () { openLb(b); }); });
+    document.getElementById("shot-lb-close").addEventListener("click", closeLb);
+    document.getElementById("shot-lb-prev").addEventListener("click", function () { show(cur.i - 1); });
+    document.getElementById("shot-lb-next").addEventListener("click", function () { show(cur.i + 1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("lb-stage")) closeLb(); });
+    var sx = null;
+    lb.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 50 && cur.list.length > 1) show(cur.i + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    if (!window.__shotLbKeys) {
+      window.__shotLbKeys = true;
+      document.addEventListener("keydown", function (e) {
+        var box = document.getElementById("shot-lb");
+        if (!box || box.hidden) return;
+        if (e.key === "Escape") document.getElementById("shot-lb-close").click();
+        if (e.key === "ArrowLeft") document.getElementById("shot-lb-prev").click();
+        if (e.key === "ArrowRight") document.getElementById("shot-lb-next").click();
+      });
+    }
   }
   function blocks(list) {
     var total = 0, index = 0;
@@ -707,7 +801,7 @@
     var root = document.getElementById("app");
     if (!root) return;
     document.documentElement.lang = lang() === "zh" ? "zh-Hans" : lang();
-    root.innerHTML = '<div class="v4 v4-frame">' + bar() + '<div class="v4-layout"><main class="v4-main">' + page() + "</main>" + nav() + "</div></div>";
+    root.innerHTML = '<div class="v4 v4-frame">' + bar() + '<div class="v4-layout"><main class="v4-main">' + page() + "</main>" + nav() + "</div>" + shotLightbox() + "</div>";
     root.querySelectorAll("[data-lang]").forEach(function (b) {
       b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
     });
@@ -719,6 +813,7 @@
     if (pageId() === "pod" && window.DEL_PODG) bindPod(root);
     if (pageId() === "pickup" && pickupApi()) pickupApi().bind(root);
     if (pageId() === "policies") bindPolicies();
+    bindShotZoom(root);
     var shown = (pageId() === "pod" && window.DEL_PODG) ? window.DEL_PODG.title() : pageId() === "home" ? centerName() : (document.querySelector(".v4-title") || {}).textContent || centerName();
     document.title = shown + " · DEL × SpeedX FAY";
   }
