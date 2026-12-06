@@ -8,6 +8,7 @@ window.DEL_PICKUP = {
   address: "100 Ivan Dr, Fayetteville, NC",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=100+Ivan+Dr+Fayetteville+NC",
   imgBase: "../assets/v5/pickup/",
+  shotBase: "appshots/",
   en: {
     title: "Package Pickup",
     lede: "Follow these steps before leaving the warehouse.",
@@ -25,6 +26,36 @@ window.DEL_PICKUP = {
     prev: "Previous",
     next: "Next",
     shotSlot: "Real app screenshot to be added",
+    shots: {
+          "s1": {
+                "photo": "route-card-accept.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 439,
+                "photoAlt": "Route card in the driver app, with the route number and the blue Accept button outlined in red",
+                "caption": "Red boxes: your route number (for example 1204-FAY008-batch15221:B) and the blue Accept button."
+          },
+          "s3": {
+                "photo": "loading-scan-tabs.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 308,
+                "photoAlt": "Loading Scan screen in the driver app, with the Not scanned and Scanned tabs outlined in red",
+                "caption": "Red boxes: the Not scanned and Scanned tabs on the Loading Scan screen."
+          },
+          "s5": {
+                "photo": "scanned-tab-todo.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 307,
+                "photoAlt": "Loading Scan screen with the Scanned (147/155) tab outlined in red",
+                "caption": "Red box: Scanned (147/155). The first number, 147, is your TO-DO number."
+          },
+          "s6": {
+                "photo": "start-route-alert.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 609,
+                "photoAlt": "Start Route alert in the driver app, with the approve_code box and the Submit button outlined in red",
+                "caption": "Red boxes: the approve_code box and the Submit button."
+          }
+    },
     sheetSlot: "Real Driver Assignment Sheet photo to be added",
     diagram: "Diagram (not a real screenshot)",
     fromSite: "Rule from the current site",
@@ -140,6 +171,36 @@ window.DEL_PICKUP = {
     prev: "Anterior",
     next: "Siguiente",
     shotSlot: "Captura real de la app pendiente",
+    shots: {
+          "s1": {
+                "photo": "route-card-accept.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 439,
+                "photoAlt": "Tarjeta de ruta en la app, con el número de ruta y el botón azul Accept marcados con cuadros rojos",
+                "caption": "Cuadros rojos: el número de su ruta (por ejemplo 1204-FAY008-batch15221:B) y el botón azul Accept."
+          },
+          "s3": {
+                "photo": "loading-scan-tabs.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 308,
+                "photoAlt": "Pantalla Loading Scan de la app, con las pestañas Not scanned y Scanned marcadas con cuadros rojos",
+                "caption": "Cuadros rojos: las pestañas Not scanned y Scanned en la pantalla Loading Scan."
+          },
+          "s5": {
+                "photo": "scanned-tab-todo.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 307,
+                "photoAlt": "Pantalla Loading Scan con la pestaña Scanned (147/155) marcada con un cuadro rojo",
+                "caption": "Cuadro rojo: Scanned (147/155). El primer número, 147, es su número TO-DO."
+          },
+          "s6": {
+                "photo": "start-route-alert.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 609,
+                "photoAlt": "Alerta de Start Route en la app, con el campo approve_code y el botón Submit marcados con cuadros rojos",
+                "caption": "Cuadros rojos: el campo approve_code y el botón Submit."
+          }
+    },
     sheetSlot: "Foto real de la hoja de asignación pendiente",
     diagram: "Diagrama (no es una captura real)",
     fromSite: "Regla del sitio actual",
@@ -255,6 +316,36 @@ window.DEL_PICKUP = {
     prev: "上一张",
     next: "下一张",
     shotSlot: "真实 App 截图待放入",
+    shots: {
+          "s1": {
+                "photo": "route-card-accept.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 439,
+                "photoAlt": "司机 App 里的线路卡片，线路号和蓝色 Accept 按钮用红框标出",
+                "caption": "红框：你的线路号（例如 1204-FAY008-batch15221:B）和蓝色的 Accept 按钮。"
+          },
+          "s3": {
+                "photo": "loading-scan-tabs.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 308,
+                "photoAlt": "司机 App 的 Loading Scan 页面，Not scanned 和 Scanned 标签用红框标出",
+                "caption": "红框：Loading Scan 页面里的 Not scanned 和 Scanned 两个标签。"
+          },
+          "s5": {
+                "photo": "scanned-tab-todo.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 307,
+                "photoAlt": "Loading Scan 页面，Scanned (147/155) 标签用红框标出",
+                "caption": "红框：Scanned (147/155)。第一个数字 147 就是你的 TO-DO 数。"
+          },
+          "s6": {
+                "photo": "start-route-alert.webp?v=20261206",
+                "photoW": 1000,
+                "photoH": 609,
+                "photoAlt": "Start Route 弹窗，approve_code 输入框和 Submit 按钮用红框标出",
+                "caption": "红框：approve_code 输入框和 Submit 按钮。"
+          }
+    },
     sheetSlot: "真实签字表照片待放入",
     diagram: "示意图（不是真实截图）",
     fromSite: "现有网站规定",

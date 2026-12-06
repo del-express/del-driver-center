@@ -55,6 +55,18 @@
         '<span class="zoom-badge">' + ic("zoom") + "</span></button>" +
         (cap ? "<figcaption>" + esc(cap) + "</figcaption>" : "") + "</figure>";
     }
+    function shotFig(key) {
+      var t = T();
+      var step = (t.shots || {})[key];
+      if (!step || !step.photo) return slot(t.shotSlot);
+      var src = ((window.DEL_PICKUP || {}).shotBase || "") + step.photo;
+      var alt = step.photoAlt || step.caption || "";
+      var cap = step.caption || "";
+      return '<figure class="pk-photo is-shot"><button type="button" class="zoom" data-zoom-group="pickup" data-src="' + esc(src) + '" data-alt="' + esc(alt) + '" aria-label="' + esc((t.zoom || "Zoom") + ": " + alt) + '">' +
+        '<img loading="lazy" decoding="async" src="' + esc(src) + '" width="' + (step.photoW || 1000) + '" height="' + (step.photoH || 600) + '" alt="' + esc(alt) + '">' +
+        '<span class="zoom-badge">' + ic("zoom") + "</span></button>" +
+        (cap ? "<figcaption>" + esc(cap) + "</figcaption>" : "") + "</figure>";
+    }
     function lightboxHtml() {
       var t = T();
       return '<div class="lb" id="pk-lb" hidden role="dialog" aria-modal="true" aria-label="' + esc(t.zoom || "Zoom") + '"><div class="lb-top"><span class="lb-count" id="pk-lb-count"></span><button type="button" class="lb-btn" id="pk-lb-close" aria-label="' + esc(t.close || "Close") + '">' + ic("x") + "<span>" + esc(t.close || "Close") + "</span></button></div>" +
@@ -120,14 +132,14 @@
       return [
         '<p class="pk-key">' + esc(t.s1.dont) + "</p><p>" + rich(t.s1.screen) + "</p><p>" + esc(t.s1.fixed) + "</p>" + site(r.elig) +
           site(ready) +
-          '<a class="btn2" href="policies.html#route">' + esc(t.s1.why) + " →</a>" + slot(t.shotSlot),
+          '<a class="btn2" href="policies.html#route">' + esc(t.s1.why) + " →</a>" + shotFig("s1"),
         '<p class="pk-key">' + rich(t.s2.how) + "</p>" + site(r.step("pickup-crowd")) + photoFig("s2"),
-        "<p>" + rich(t.s3.screen) + "</p>" + site(r.step("pickup-optimize")) + site(r.step("pickup-scan-own")) + "<p>" + esc(t.s3.ask) + "</p>" + slot(t.shotSlot),
+        "<p>" + rich(t.s3.screen) + "</p>" + site(r.step("pickup-optimize")) + site(r.step("pickup-scan-own")) + "<p>" + esc(t.s3.ask) + "</p>" + shotFig("s3"),
         site(r.step("pickup-count")) + h.diagramHtml() + "<p>" + esc(t.s4.then) + "</p>" + photoFig("s4"),
-        "<p>" + rich(t.s5.read) + "</p>" + loadingDiagram() + '<p class="pk-key">' + rich(t.s5.rule) + "</p>" + countExample() + site(r.defs) + site(r.sheet) +
+        "<p>" + rich(t.s5.read) + "</p>" + shotFig("s5") + '<p class="pk-key">' + rich(t.s5.rule) + "</p>" + countExample() + site(r.defs) + site(r.sheet) +
           "<p>" + rich(t.s5.toSheet) + "</p>" + stepLink(6),
         "<h4>" + esc(t.s6.sheetH) + "</h4><p>" + rich(t.s6.sheetName) + "</p>" + ol(t.s6.rows) + sheetDiagram() + slot(t.sheetSlot) +
-          "<h4>" + esc(t.s6.codeH) + "</h4>" + ol(t.s6.code) + '<p class="pk-key">' + esc(t.s6.must) + "</p>" + alertDiagram() + slot(t.shotSlot) + site(r.fine65)
+          "<h4>" + esc(t.s6.codeH) + "</h4>" + ol(t.s6.code) + '<p class="pk-key">' + esc(t.s6.must) + "</p>" + shotFig("s6") + site(r.fine65)
       ];
     }
     function acc(id, numHtml, title, short, body) {
