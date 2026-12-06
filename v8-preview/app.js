@@ -64,6 +64,31 @@
   function weeklyName() {
     return { en: "Weekly Schedule", es: "Horario semanal", zh: "每周排班" }[lang()];
   }
+  /* SCHEDULE_MODE in assets/availability-config.js: "external" opens the Google Form, "builtin" uses schedule.html */
+  function scheduleExternalUrl() {
+    var c = window.DEL_AVAILABILITY_CONFIG || {};
+    var u = String(c.SCHEDULE_EXTERNAL_URL || "").trim();
+    if (c.SCHEDULE_MODE === "external" && /^https:\/\/(forms\.gle\/|docs\.google\.com\/forms\/)/i.test(u)) return u;
+    return "";
+  }
+  function scheduleHref() { return scheduleExternalUrl() || "schedule.html"; }
+  function linkHref(href) {
+    var path = String(href || "").split("?")[0].split("#")[0];
+    return /(^|\/)schedule\.html$/.test(path) ? scheduleHref() : href;
+  }
+  function rewriteScheduleLinks(root) {
+    if (!root || !scheduleExternalUrl()) return;
+    root.querySelectorAll("a[href]").forEach(function (a) {
+      a.setAttribute("href", linkHref(a.getAttribute("href") || ""));
+    });
+  }
+  function extFormButton() {
+    var u = scheduleExternalUrl();
+    if (!u) return "";
+    var label = { en: "Open the weekly schedule form", es: "Abrir el formulario de horario semanal", zh: "打开每周排班表" }[lang()];
+    var hint = { en: "If the form did not open, tap the button below.", es: "Si el formulario no se abrió, toque el botón.", zh: "如果表格没有打开，请点下面的按钮。" }[lang()];
+    return '<div class="schedule-ext"><p class="wa-sub">' + esc(hint) + '</p><p><a class="btn" href="' + esc(u) + '">' + esc(label) + "</a></p></div>";
+  }
   function displayTitle(href, title) {
     var file = String(href || "").split("#")[0].split("?")[0];
     if (file === "schedule.html") return weeklyName();
@@ -187,7 +212,8 @@
     var items = [["home", "index.html", "home"], ["schedule", "schedule.html", "calendar"], ["payment", "payment.html", "wallet"], ["support", "support.html", "headset"]];
     return '<nav class="v4-nav">' + items.map(function (it) {
       var on = cur === it[0];
-      return '<a href="' + it[1] + '"' + (on ? ' aria-current="page"' : "") + ">" + icon(it[2]) + "<span>" + esc(navLabel(it[0])) + "</span></a>";
+      var href = it[0] === "schedule" ? scheduleHref() : it[1];
+      return '<a href="' + esc(href) + '"' + (on ? ' aria-current="page"' : "") + ">" + icon(it[2]) + "<span>" + esc(navLabel(it[0])) + "</span></a>";
     }).join("") + "</nav>";
   }
 
@@ -216,7 +242,7 @@
     var schedTitle = displayTitle("schedule.html", schedCard.title || "");
     var schedSub = schedCard.sub || "";
     var openLbl = (P().entryCta) || { en: "Open", es: "Abrir", zh: "打开" }[lang()] || "Open";
-    var sched = '<section class="special" data-where="home-schedule"><a class="entry" href="schedule.html"><span class="entry-ic">' + icon("calendar") + '</span><span class="grow"><b>' + esc(schedTitle) + "</b>" + (schedSub ? "<span>" + esc(schedSub) + "</span>" : "") + '</span><span class="entry-go">' + esc(openLbl) + " →</span></a></section>";
+    var sched = '<section class="special" data-where="home-schedule"><a class="entry" href="' + esc(scheduleHref()) + '"><span class="entry-ic">' + icon("calendar") + '</span><span class="grow"><b>' + esc(schedTitle) + "</b>" + (schedSub ? "<span>" + esc(schedSub) + "</span>" : "") + '</span><span class="entry-go">' + esc(openLbl) + " →</span></a></section>";
     var tPudo = P();
     var pudoRow = tPudo.entryTitle ? ('<section class="special" data-where="home"><h2 class="sec-h">' + esc(tPudo.sectionTitle) + '</h2><div class="list"><a href="' + esc(pudoHref()) + '">' + icon("store") + '<div class="grow"><b>' + esc(tPudo.entryTitle) + "</b>" + (tPudo.entrySub ? "<span>" + esc(tPudo.entrySub) + "</span>" : "") + "</div>" + icon("chev") + "</a></div></section>") : "";
     return pair + notices("home") + hours + '<div class="grid4">' + tiles + '</div>' + sched + pudoRow + '<div class="list">' + rows + '</div><div class="callout warn"><strong>' + esc(c.reminderTitle || "") + "</strong><br>" + esc(c.reminder || "") + "</div>";
@@ -367,7 +393,7 @@
       }
       if (b.type === "links") {
         return '<div class="list">' + (b.items || []).map(function (item) {
-          return '<a href="' + esc(item.href) + '"><div class="grow"><b>' + esc(displayTitle(item.href, item.title || "")) + "</b>" + (item.sub ? "<span>" + esc(item.sub) + "</span>" : "") + "</div>" + icon("chev") + "</a>";
+          return '<a href="' + esc(linkHref(item.href)) + '"><div class="grow"><b>' + esc(displayTitle(item.href, item.title || "")) + "</b>" + (item.sub ? "<span>" + esc(item.sub) + "</span>" : "") + "</div>" + icon("chev") + "</a>";
         }).join("") + "</div>";
       }
       if (b.type === "gallery") {
@@ -511,7 +537,7 @@
       if (!row[2]) return "";
       var pageName = row[0].replace(".html", "");
       return '<div class="card"><h2>' + esc(row[1][lang()] || row[1].en) + "</h2>" + row[2] +
-        '<p><a href="' + esc(row[0]) + '">' + esc(displayTitle(row[0], ((C().pages || {})[pageName] || {}).title || "")) + "</a></p></div>";
+        '<p><a href="' + esc(linkHref(row[0])) + '">' + esc(displayTitle(row[0], ((C().pages || {})[pageName] || {}).title || "")) + "</a></p></div>";
     }).join("") + '<div class="card"><p>' + esc(unanswered[lang()] || unanswered.en) + "</p></div>";
   }
   function exceptionForm() {
@@ -842,7 +868,10 @@
     if (!p) return '<p class="prose">This page is missing from assets/content.js (' + esc(id) + ").</p>";
     var title = id === "schedule" ? weeklyName() : p.title;
     var head = '<h1 class="v4-title">' + esc(title) + "</h1>" + (p.lede ? '<p class="v4-lede">' + esc(p.lede) + "</p>" : "");
-    if (id === "schedule") return head + '<div id="wa-root"></div><div class="rules">' + blocks(p.blocks) + "</div>";
+    if (id === "schedule") {
+      if (scheduleExternalUrl()) return head + extFormButton() + '<div class="rules">' + blocks(p.blocks) + "</div>";
+      return head + '<div id="wa-root"></div><div class="rules">' + blocks(p.blocks) + "</div>";
+    }
     if (id === "payment") return head + timeline() + blocks(p.blocks);
     if (id === "pickup" && pickupApi()) return pickupApi().render();
     if (id === "pickup") return head + notices("pickup") + blocks(p.blocks);
@@ -860,7 +889,8 @@
     root.querySelectorAll("[data-lang]").forEach(function (b) {
       b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
     });
-    if (pageId() === "schedule" && window.DEL_AVAILABILITY) {
+    rewriteScheduleLinks(root);
+    if (pageId() === "schedule" && window.DEL_AVAILABILITY && !scheduleExternalUrl()) {
       window.DEL_AVAILABILITY.mount(document.getElementById("wa-root"), lang());
     }
     if (pageId() === "exception") bindException();

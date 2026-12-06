@@ -194,3 +194,6 @@ body[data-page="schedule"] .pager { margin-top: 8px; }
 .wa-upd { margin:8px 0 0; color:var(--muted); font-size:13px; }
 .wa-upd.is-fail { color:#8a5a00; }
 @media (prefers-reduced-motion: reduce) { .wa-skel div { animation:none; } }
+
+.schedule-ext { margin: 16px 0 24px; }
+.schedule-ext .btn { display: inline-block; }

@@ -250,12 +250,18 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
     return JSON.stringify(w ? [w.weekId, !!w.open, w.editableDays || null, w.pin || "", w.options || null] : null);
   }
   function fetchExec(url) {
+    if (isExternalMode()) return Promise.reject(new Error("external"));
     var pre = window.__availPre; window.__availPre = null;
     if (pre && pre.p && Date.now() - pre.t < 60000) return pre.p;
     return fetch(url + "?t=" + Date.now(), { method: "GET", redirect: "follow", cache: "no-store" }).then(function (r) { return r.json(); });
   }
+  function isExternalMode() {
+    var c = cfg(), u = String(c.SCHEDULE_EXTERNAL_URL || "").trim();
+    return c.SCHEDULE_MODE === "external" && /^https:\/\/(forms\.gle\/|docs\.google\.com\/forms\/)/i.test(u);
+  }
   function load() {
     S.selected = null; S.done = null; S.err = ""; S.picks = {}; S.missing = {};
+    if (isExternalMode()) { S.load = "none"; return; }
     var url = String(cfg().execUrl || "").trim();
     if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(url)) { S.load = "none"; draw(); return; }
     var first = S.load === "idle", cached = first ? readCache() : null;
