@@ -16,7 +16,7 @@ window.DEL_PICKUP = {
     evening: "Evening",
     warehouse: "FAY Warehouse",
     directions: "Directions",
-    safetyMore: "Also in the warehouse",
+    safetyMore: "Other warehouse rules",
     stepsTitle: "6 Pickup Steps",
     stepsHint: "Tap any step to view instructions.",
     open: "Show details",
@@ -161,7 +161,7 @@ window.DEL_PICKUP = {
     evening: "Recogida en la tarde",
     warehouse: "Almacén FAY",
     directions: "Cómo llegar",
-    safetyMore: "También en el almacén",
+    safetyMore: "Otras reglas del almacén",
     stepsTitle: "6 pasos de recogida",
     stepsHint: "Toque un paso para ver las instrucciones.",
     open: "Ver detalles",
@@ -306,7 +306,7 @@ window.DEL_PICKUP = {
     evening: "晚上取货",
     warehouse: "FAY 仓库",
     directions: "导航",
-    safetyMore: "仓库内还要遵守",
+    safetyMore: "仓库里的其他规定",
     stepsTitle: "取货 6 步",
     stepsHint: "点任意一步查看说明。",
     open: "展开说明",
@@ -322,7 +322,7 @@ window.DEL_PICKUP = {
                 "photoW": 1000,
                 "photoH": 439,
                 "photoAlt": "司机 App 里的线路卡片，线路号和蓝色 Accept 按钮用红框标出",
-                "caption": "红框：你的线路号（例如 1204-FAY008-batch15221:B）和蓝色的 Accept 按钮。"
+                "caption": "红框：您的线路号（例如 1204-FAY008-batch15221:B）和蓝色的 Accept 按钮。"
           },
           "s3": {
                 "photo": "loading-scan-tabs.webp?v=20261206",
@@ -336,7 +336,7 @@ window.DEL_PICKUP = {
                 "photoW": 1000,
                 "photoH": 307,
                 "photoAlt": "Loading Scan 页面，Scanned (147/155) 标签用红框标出",
-                "caption": "红框：Scanned (147/155)。第一个数字 147 就是你的 TO-DO 数。"
+                "caption": "红框：Scanned (147/155)。第一个数字 147 就是您的 TO-DO 数。"
           },
           "s6": {
                 "photo": "start-route-alert.webp?v=20261206",
@@ -351,7 +351,7 @@ window.DEL_PICKUP = {
     fromSite: "现有网站规定",
     steps: [
       { title: "接受线路", short: "到了仓库再点 Accept。" },
-      { title: "找到你的包裹", short: "先找到自己线路的框，再扫一个包裹确认号段。" },
+      { title: "找到您的包裹", short: "先找到自己线路的框，再扫一个包裹确认号段。" },
       { title: "扫描并写编号", short: "只扫自己的包裹，每个包裹写上线路编号。" },
       { title: "清点包裹", short: "边扫边给包裹编号，每列 10 个摆好。" },
       { title: "报告缺件", short: "包裹比 TO-DO 数少？装车前就要报告。" },
@@ -376,7 +376,7 @@ window.DEL_PICKUP = {
       ask: "不确定今天写什么编号？问仓库经理。"
     },
     s4: {
-      then: "摆完以后，数一下你一共有多少件。",
+      then: "摆完以后，数一下您一共有多少件。",
       photo: "sorting-floor.webp?v=20261206",
       photoW: 1200,
       photoH: 900,
@@ -384,24 +384,24 @@ window.DEL_PICKUP = {
       caption: "在仓库地上把自己的包裹摆开清点。"
     },
     s5: {
-      read: "打开 **Loading Scan**，看 **Scanned** 那个标签。比如 **Scanned (147/155)**，前面的 **147** 就是你的 TO-DO 数，也就是你今天应该拿到的包裹数。",
-      rule: "数一下你手上实际有多少件。比 TO-DO 数少，就是缺件。出发前要在 Assignment Sheet 的 **Miss packages#** 里报备。",
+      read: "打开 **Loading Scan**，看 **Scanned** 那个标签。比如 **Scanned (147/155)**，前面的 **147** 就是您的 TO-DO 数，也就是您今天应该拿到的包裹数。",
+      rule: "数一下您手上实际有多少件。比 TO-DO 数少，就是缺件。出发前要在 Assignment Sheet 的 **Miss packages#** 里报备。",
       exH: "举例",
       exTodo: "TO-DO 数",
-      exCount: "你数出来",
+      exCount: "您数出来",
       exMiss: "缺件",
       exDo: "出发前在 Assignment Sheet 上报备缺的 2 件。**Miss packages#** 里写包裹上手写的号（例如 29/64）。",
-      toSheet: "**Miss packages#** 里写缺件包裹上手写的号。比如你的线路是 B，包裹上手写 **B-29**，就填 **29**。例如 29/64。",
-      callout: "147 = 你的 TO-DO 数"
+      toSheet: "**Miss packages#** 里写缺件包裹上手写的号。比如您的线路是 B，包裹上手写 **B-29**，就填 **29**。例如 29/64。",
+      callout: "147 = 您的 TO-DO 数"
     },
     s6: {
       sheetH: "签字表怎么填",
       sheetName: "签字表就是司机分配表（Driver Assignment Sheet），表头是 **SpeedX Driver Route Assignment Summary – batch#**，每一行是一条线路。",
       rows: [
-        "找到你的 **route** 和 **SUB** 那一行（例如 15 和 C）。",
-        "**NAME**：写你的名字。",
-        "**SCAN-VOLUME**：写你的 TO-DO 数，也就是 Loading Scan 里 **Scanned** 的数字，例如 147。",
-        "**Miss packages#**：写缺件包裹上手写的号。比如你的线路是 B，包裹上手写 **B-29**，就填 **29**。例如 29/64。没有缺件就留空。",
+        "找到您的 **route** 和 **SUB** 那一行（例如 15 和 C）。",
+        "**NAME**：写您的名字。",
+        "**SCAN-VOLUME**：写您的 TO-DO 数，也就是 Loading Scan 里 **Scanned** 的数字，例如 147。",
+        "**Miss packages#**：写缺件包裹上手写的号。比如您的线路是 B，包裹上手写 **B-29**，就填 **29**。例如 29/64。没有缺件就留空。",
         "**SIGN**：签名。"
       ],
       codeH: "领取出门码",
@@ -411,7 +411,7 @@ window.DEL_PICKUP = {
         "把码填进输入框，点 **Submit**。"
       ],
       fill: "司机填写",
-      missHow: "**Miss packages#** 里写缺件包裹上手写的号。比如你的线路是 B，包裹上手写 **B-29**，就填 **29**。例如 29/64。没有缺件就留空。",
+      missHow: "**Miss packages#** 里写缺件包裹上手写的号。比如您的线路是 B，包裹上手写 **B-29**，就填 **29**。例如 29/64。没有缺件就留空。",
       must: "没有出门码就不能出发配送。",
       sample: "Alex Sample"
     },
@@ -424,7 +424,7 @@ window.DEL_PICKUP = {
       ["已拿到出门码", "第 6 步 · 向调度员要 approve_code"]
     ],
     probTitle: "遇到问题？",
-    probHint: "点你遇到的问题，查看怎么处理。",
+    probHint: "点您遇到的问题，查看怎么处理。",
     probs: {
       late: "我要迟到了",
       noroute: "我没有线路",
@@ -436,7 +436,7 @@ window.DEL_PICKUP = {
     },
     noroute: "没有线路但想派送的司机，可以联系 WhatsApp 客服，或 8:00 后到仓库看是否还有剩余线路（先到先得）。",
     notfound: "先把找不到的包裹记下来。出库时，在 Assignment Sheet 的 **Miss packages#** 写上报备。",
-    notfoundStep: "**Miss packages#** 里写缺件包裹上手写的号。比如你的线路是 B，包裹上手写 **B-29**，就填 **29**。例如 29/64。",
+    notfoundStep: "**Miss packages#** 里写缺件包裹上手写的号。比如您的线路是 B，包裹上手写 **B-29**，就填 **29**。例如 29/64。",
     exitcode: "签完字才能拿到出门码（**approve_code**）。找当地调度员要码，在 **Start Route** 弹框里填进去，再点 **Submit**。**没有出门码就不能出发配送。**",
     goStep: "去第 {n} 步",
     morePages: "更多",

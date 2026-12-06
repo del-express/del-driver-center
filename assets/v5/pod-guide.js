@@ -29,12 +29,14 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   var D, T, L;
   function pg(p) { return T.pg.replace("%s", p); }
-  function tag(p) { return '<span class="pg">' + esc(pg(p)) + "</span>"; }
+  function cardTitle(k) { var loc = (T.cardNames || {})[k]; return loc && loc !== D.names[k] ? loc + " (" + D.names[k] + ")" : D.names[k]; }
+  function cardSub(k) { var loc = (T.cardNames || {})[k], sub = T.sc[k].sub; return loc && sub === loc ? "" : '<span class="pcard-sub">' + esc(sub) + "</span>"; }
+  function tag(p) { return ""; } /* V8: book page numbers hidden; drivers do not have the guide */
   function meta(name) { return (window.DEL_POD_IMG || {})[name] || [600, 688, 0]; }
   function cap(name) { return name.indexOf("x-") === 0 ? T.x[name] : T.cap[name]; }
   function zimg(name, mark, cls) {
     var m = meta(name), alt = cap(name) || "";
-    var full = alt.replace(/[。.]$/, "") + " · " + pg(m[2]);
+    var full = alt.replace(/[。.]$/, "");
     var badge = mark === "ok" ? '<span class="pm pm-ok" aria-hidden="true">' + ic("check") + "</span>" : mark === "bad" ? '<span class="pm pm-bad" aria-hidden="true">' + ic("x") + "</span>" : "";
     return '<button type="button" class="zoom pz' + (cls ? " " + cls : "") + (mark ? " z-" + mark : "") + '" data-src="assets/podguide/' + name + '.webp?v=20261206v7" data-alt="' + esc(full) + '" aria-label="' + esc(T.zoom + ": " + alt) + '">' +
       '<img loading="lazy" decoding="async" src="assets/podguide/' + name + '.webp?v=20261206v7" width="' + m[0] + '" height="' + m[1] + '" alt="' + esc(alt) + '">' + badge + '<span class="zoom-badge">' + ic("zoom") + "</span></button>";
@@ -58,7 +60,7 @@
     var grid = '<h2 class="ph2">' + esc(T.whereTitle) + '</h2><p class="psub">' + esc(T.whereSub) + '</p><div class="pgrid">' +
       D.order.map(function (k) {
         var href = k === "pudo" ? D.pudoHref : "#" + k;
-        return '<a class="pcard" href="' + esc(href) + '" data-sc="' + k + '">' + ic(D.icons[k], "pcard-ic") + '<b>' + esc(D.names[k]) + '</b><span class="pcard-sub">' + esc(T.sc[k].sub) + "</span>" + ic("chev", "pcard-go") + "</a>";
+        return '<a class="pcard" href="' + esc(href) + '" data-sc="' + k + '">' + ic(D.icons[k], "pcard-ic") + '<b>' + esc(cardTitle(k)) + '</b>' + cardSub(k) + ic("chev", "pcard-go") + "</a>";
       }).join("") + "</div>";
     var mist = '<a class="pmist" href="#never">' + ic("shield") + '<span class="grow"><b>' + esc(T.mistakesTitle) + "</b><span>" + esc(T.mistakesSub) + "</span></span>" + ic("chev") + "</a>";
     return '<h1 class="v4-title">' + esc(T.title) + '</h1><p class="v4-lede">' + esc(T.lede) + "</p>" + req + grid + mist +

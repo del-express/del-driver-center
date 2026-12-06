@@ -238,7 +238,7 @@ window.DEL_PUDO = {
     "entrySub": "Escaneo QR de la tienda PUDO, fotos POD, tienda cerrada",
     "entryCta": "Abrir",
     "faqQ": "¿Cómo entrego en una tienda PUDO?",
-    "faqA": "Cada parada PUDO: 1 Escanea la tienda (su QR, con la fecha de hoy). 2 Escanea los paquetes (Delivery Scan, como siempre). 3 Entrégalo (a una persona, dentro de la tienda).",
+    "faqA": "Cada parada PUDO: 1 Escanee la tienda (su QR, con la fecha de hoy). 2 Escanee los paquetes (Delivery Scan, como siempre). 3 Entréguelo (a una persona, dentro de la tienda).",
     "policyNote": "Las tiendas PUDO tienen sus propios pasos del video de capacitación de SpeedX: escaneo QR de la tienda, entrega dentro de la tienda, tienda cerrada = Undeliverable.",
     "fine": "Dejar un paquete PUDO fuera de la tienda: multa de $50",
     "fineNote": "Según el video de capacitación de SpeedX.",
@@ -247,7 +247,7 @@ window.DEL_PUDO = {
     "legend": "Círculo rojo = dónde tocar.",
     "steps": [
       {
-        "title": "Identifica el PUDO Code",
+        "title": "Identifique el PUDO Code",
         "text": [
           "El PUDO Code aparece en el paquete, en la lista de la ruta."
         ],
@@ -259,22 +259,22 @@ window.DEL_PUDO = {
         ]
       },
       {
-        "title": "Pulsa Arrived",
+        "title": "Toque Arrived",
         "text": [
-          "En la tienda, pulsa **Arrived** al final de **Stop Information**."
+          "En la tienda, toque **Arrived** al final de **Stop Information**."
         ],
         "img": [
           [
             "step2-arrived.jpg",
-            "Stop Information: pulsa Arrived"
+            "Stop Information: toque Arrived"
           ]
         ]
       },
       {
-        "title": "Verifica la tienda",
+        "title": "Verifique la tienda",
         "text": [
           "Aparece **Verify the store first**, con el código PUDO de esta parada y la fecha de hoy.",
-          "Compruébalo: el código es de esta parada. La fecha es la de hoy. Un código QR de la tienda de ayer no sirve."
+          "Compruébelo: el código es de esta parada. La fecha es la de hoy. Un código QR de la tienda de ayer no sirve."
         ],
         "img": [
           [
@@ -284,16 +284,16 @@ window.DEL_PUDO = {
         ]
       },
       {
-        "title": "Escanea el QR de la tienda",
+        "title": "Escanee el QR de la tienda",
         "text": [
-          "En su terminal: pide al personal que abra **Driver QR code** en su aplicación.",
-          "En su terminal: pulsan **Show QR code** y el código aparece en su pantalla.",
-          "En tu teléfono: escanea su pantalla con la ventana de la ventana emergente."
+          "En su terminal: pida al personal que abra **Driver QR code** en su aplicación.",
+          "En su terminal: tocan **Show QR code** y el código aparece en su pantalla.",
+          "En su teléfono: escanee su pantalla con el recuadro de la ventana emergente."
         ],
         "img": [
           [
             "step4a-store-menu.jpg",
-            "Terminal de la tienda: Driver QR code, pulsa Show QR code"
+            "Terminal de la tienda: Driver QR code, toque Show QR code"
           ],
           [
             "step4b-store-qr.jpg",
@@ -301,7 +301,7 @@ window.DEL_PUDO = {
           ],
           [
             "step4c-scan.jpg",
-            "Tu teléfono: escanea la pantalla de la tienda dentro de la ventana"
+            "Su teléfono: escanee la pantalla de la tienda dentro de la ventana"
           ]
         ]
       },
@@ -325,7 +325,7 @@ window.DEL_PUDO = {
         "img": [
           [
             "step6-complete-stop.jpg",
-            "Complete Stop: tres fotos y luego pulsa Save"
+            "Complete Stop: tres fotos y luego toque Save"
           ]
         ]
       }
@@ -349,7 +349,7 @@ window.DEL_PUDO = {
     "right": {
       "tag": "Correcto",
       "img": "pod3-handed.jpg",
-      "text": "Entrégalo: a una persona, dentro de la tienda."
+      "text": "Entréguelo: a una persona, dentro de la tienda."
     },
     "wrong": {
       "tag": "Incorrecto · Fuera de la tienda",
@@ -361,24 +361,24 @@ window.DEL_PUDO = {
       {
         "title": "¿No hay código QR?",
         "lines": [
-          "No entregues el paquete.",
-          "Cancela la ventana.",
-          "Marca la parada **Undeliverable**.",
-          "Devuelve el paquete a la estación."
+          "No entregue el paquete.",
+          "Cancele la ventana.",
+          "Marque la parada **Undeliverable**.",
+          "Devuelva el paquete a la estación."
         ]
       },
       {
         "title": "¿El código no es de esta parada o no es de hoy?",
         "lines": [
           "El código debe ser de esta parada y la fecha debe ser la de hoy. Un código QR de la tienda de ayer no sirve.",
-          "No entregues el paquete sin un escaneo de tienda que pase."
+          "No entregue el paquete sin un escaneo de tienda que pase."
         ]
       },
       {
         "title": "¿Tienda cerrada?",
         "lines": [
           "Cerrada significa **Undeliverable**.",
-          "Nunca lo dejes en la puerta, al lado de la puerta ni con un vecino."
+          "Nunca lo deje en la puerta, al lado de la puerta ni con un vecino."
         ]
       }
     ],
@@ -386,34 +386,34 @@ window.DEL_PUDO = {
     "source": "Fuente: el video de capacitación PUDO de SpeedX (texto en pantalla).",
     "title": "Entregas PUDO",
     "subtitle": "Verificación QR de la tienda",
-    "checkQ": "¿Tu parada tiene PUDO Code?",
-    "checkSub": "Revisa tu lista de ruta de SpeedX. El PUDO Code aparece en el paquete.",
+    "checkQ": "¿Su parada tiene PUDO Code?",
+    "checkSub": "Revise su lista de ruta de SpeedX. El PUDO Code aparece en el paquete.",
     "noPudo": "No — Entrega normal",
     "modeQuick": "Guía rápida",
     "modeFull": "Capacitación completa",
     "modeLabel": "Modo de guía",
-    "mustTitle": "3 cosas que debes hacer",
+    "mustTitle": "3 cosas que debe hacer",
     "must": [
       [
         "qr",
         "Paso 1",
-        "Escanea el QR de la tienda",
+        "Escanee el QR de la tienda",
         "Su QR, con la fecha de hoy."
       ],
       [
         "scan",
         "Paso 2",
-        "Escanea los paquetes",
+        "Escanee los paquetes",
         "Delivery Scan, como siempre."
       ],
       [
         "hand",
         "Paso 3",
-        "Entrégalo al personal",
-        "A una persona, dentro de la tienda, y toma 3 fotos POD."
+        "Entréguelo al personal",
+        "A una persona, dentro de la tienda, y tome 3 fotos POD."
       ]
     ],
-    "stopTitle": "ALTO — NO ENTREGUES",
+    "stopTitle": "ALTO — NO ENTREGUE",
     "stops": [
       "No hay código QR válido de la tienda",
       "La tienda está cerrada",
@@ -429,7 +429,7 @@ window.DEL_PUDO = {
     "videoNote": "Sin sonido. Los pasos están escritos en pantalla.",
     "videoLangLabel": "Idioma del video",
     "play": "Reproducir video",
-    "tapZoom": "Toca una imagen para ampliarla.",
+    "tapZoom": "Toque una imagen para ampliarla.",
     "swipe": "Desliza para ver más",
     "prev": "Anterior",
     "next": "Siguiente",
@@ -491,7 +491,7 @@ window.DEL_PUDO = {
         "text": [
           "门店设备：请店员在自己的 App 中打开 **Driver QR code**。",
           "门店设备：店员点击 **Show QR code**，二维码会显示在屏幕上。",
-          "你的手机：用提示框里的扫描窗口对准门店屏幕扫描。"
+          "您的手机：用提示框里的扫描窗口对准门店屏幕扫描。"
         ],
         "img": [
           [
@@ -504,7 +504,7 @@ window.DEL_PUDO = {
           ],
           [
             "step4c-scan.jpg",
-            "你的手机：用提示框里的窗口扫门店屏幕"
+            "您的手机：用提示框里的窗口扫门店屏幕"
           ]
         ]
       },
@@ -589,7 +589,7 @@ window.DEL_PUDO = {
     "source": "来源：SpeedX PUDO 培训视频（画面文字）。",
     "title": "PUDO 派送",
     "subtitle": "门店二维码验证",
-    "checkQ": "你的站点有 PUDO Code 吗？",
+    "checkQ": "您的站点有 PUDO Code 吗？",
     "checkSub": "看 SpeedX 路线列表，PUDO Code 会显示在包裹上。",
     "noPudo": "没有 — 按普通派送",
     "modeQuick": "快速指南",

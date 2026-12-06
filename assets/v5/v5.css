@@ -33,6 +33,11 @@ img { max-width: 100%; }
 .v4-logo { height: 16px; width: auto; max-width: 78px; background: #fff; border-radius: 4px; padding: 2px 4px; flex: 0 0 auto; }
 .v4-brand { display: block; min-width: 0; flex: 1; }
 .v4-brand b { display: block; font-size: 14px; font-weight: 650; letter-spacing: -.01em; line-height: 1.15; }
+.v4-preview-mark {
+  display: inline-block; margin-top: 1px;
+  font-size: 10px; font-weight: 650; letter-spacing: .04em;
+  color: rgba(255,255,255,.62);
+}
 .v4-lang { display: flex; background: rgba(255,255,255,.12); border-radius: 10px; padding: 2px; flex: 0 0 auto; }
 .v4-lang button {
   min-width: 32px; min-height: 32px; border: 0; background: transparent; color: rgba(255,255,255,.75);

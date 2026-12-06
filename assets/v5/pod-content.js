@@ -157,6 +157,7 @@ window.DEL_POD = {
   },
 
   es: {
+    cardNames: { house: "Casa", apartment: "Apartamento", mailroom: "Sala de paquetes", business: "Negocio", frontdesk: "Recepción", locker: "Casillero", farm: "Granja / zona rural", mobile: "Casa móvil / RV", multi: "Varios paquetes", pudo: "PUDO" },
     pg: "pág. %s", title: "Entrega y POD", lede: "Paquete correcto. Dirección correcta. Entrega segura.",
     reqTitle: "3 fotos obligatorias", reqSub: "Etiqueta · Dirección · Lugar de entrega", reqCta: "Ver guía de fotos",
     reqItems: [["Etiqueta", "Toda la etiqueta, con el número de rastreo legible."], ["Dirección", "Número de casa, unidad o edificio."], ["Lugar de entrega", "El paquete y dónde lo dejó."]],
@@ -265,7 +266,8 @@ window.DEL_POD = {
   },
 
   zh: {
-    pg: "第 %s 页", title: "派送和 POD", lede: "包裹对、地址对、放得安全。",
+    cardNames: { house: "独立住宅", apartment: "公寓", mailroom: "包裹收发室", business: "商业地址", frontdesk: "前台", locker: "快递柜", farm: "农村及农场", mobile: "移动住宅", multi: "同址多件", pudo: "PUDO" },
+    pg: "第 %s 页", title: "派送和 POD", lede: "包裹对、地址对、投递安全。",
     reqTitle: "3 张必拍照片", reqSub: "面单 · 地址 · 投递位置", reqCta: "查看拍照指南",
     reqItems: [["面单", "整张面单入镜，运单号看得清。"], ["地址", "门牌号、单元号或楼号。"], ["投递位置", "拍到包裹和放置的地方。"]],
     whereTitle: "您在哪里投递？", whereSub: "选择投递地点类型。",

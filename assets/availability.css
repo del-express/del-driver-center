@@ -185,3 +185,15 @@ body[data-page="schedule"] .pager { margin-top: 8px; }
 .wa-week-btn.is-this .wa-week-btn-state { font-size: 12px; }
 .wa-help { margin-top: 10px; font-size: 13px; }
 .wa-back { margin: 0 0 6px; font-size: 13px; }
+
+/* V8: loading placeholder + background-update hint */
+.wa-skel { margin-top:16px; display:grid; gap:12px; }
+.wa-skel div { height:92px; border-radius:16px; background:linear-gradient(90deg,#eef1f5 25%,#f8f9fb 50%,#eef1f5 75%); background-size:200% 100%; animation:wa-shimmer 1.2s ease-in-out infinite; }
+.wa-skel div + div { height:56px; }
+@keyframes wa-shimmer { from { background-position:200% 0; } to { background-position:-200% 0; } }
+.wa-upd { margin:8px 0 0; color:var(--muted); font-size:13px; }
+.wa-upd.is-fail { color:#8a5a00; }
+@media (prefers-reduced-motion: reduce) { .wa-skel div { animation:none; } }
+
+.schedule-ext { margin: 16px 0 24px; }
+.schedule-ext .btn { display: inline-block; }

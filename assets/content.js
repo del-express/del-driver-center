@@ -620,8 +620,8 @@ window.DEL_CONTENT = {
           {
             type: "banner",
             tone: "important",
-            title: "La recolección termina a las 8:00 AM",
-            text: "El almacén deja de entregar paquetes a las 8:00 AM todos los días. Si tienes una ruta en la app y no has recogido antes de las 8:00 AM, se considerará que no vas a repartir hoy y tu ruta se asignará a otro conductor. Si tienes un motivo especial, avisa al Soporte de WhatsApp antes de las 8:00 AM. Los conductores sin ruta que quieran repartir pueden contactar al Soporte de WhatsApp o venir al almacén después de las 8:00 AM para ver si quedan rutas disponibles (por orden de llegada)."
+            title: "La recolección termina a las 8:00 a. m.",
+            text: "El almacén deja de entregar paquetes a las 8:00 a. m. todos los días. Si tiene una ruta en la app y no ha recogido antes de las 8:00 a. m., se considerará que no va a repartir hoy y su ruta se asignará a otro conductor. Si tiene un motivo especial, avise al Soporte de WhatsApp antes de las 8:00 a. m. Los conductores sin ruta que quieran repartir pueden contactar al Soporte de WhatsApp o venir al almacén después de las 8:00 a. m. para ver si quedan rutas disponibles (por orden de llegada)."
           },
           {
             type: "hours",
@@ -900,14 +900,14 @@ window.DEL_CONTENT = {
           {
             type: "list",
             tone: "info",
-            title: "Cómo te pagamos: NET 7",
+            title: "Cómo le pagamos: NET 7",
             items: [
-              "El pago se envía por depósito directo. Aquí te mostramos cuándo esperar tu dinero.",
+              "El pago se envía por depósito directo. Aquí le mostramos cuándo esperar su dinero.",
               "Paso 1. Semana de trabajo. sáb. – vie. Entregas durante esta semana de facturación. ej. sáb. 28/11 – vie. 4/12",
-              "Paso 2. Se inicia el pago. El viernes siguiente. Finanzas de DEL envía tu pago. ej. vie. 11/12",
-              "Paso 3. El dinero llega a tu banco. lun. – mié. de la semana siguiente. El depósito directo llega a tu cuenta. ej. lun. 14/12 – mié. 16/12",
-              "Ejemplo: trabajas sáb. 28/11 – vie. 4/12 → el pago se envía el vie. 11/12 → llega aprox. lun. 14/12 – mié. 16/12.",
-              "¿Cuándo me pagan? (NET 7) Te pagamos por cada semana de trabajo de sábado a viernes. Finanzas de DEL inicia el pago el viernes siguiente, y el dinero suele llegar de lunes a miércoles de la semana posterior, por depósito directo."
+              "Paso 2. Se inicia el pago. El viernes siguiente. Finanzas de DEL envía su pago. ej. vie. 11/12",
+              "Paso 3. El dinero llega a su banco. lun. – mié. de la semana siguiente. El depósito directo llega a su cuenta. ej. lun. 14/12 – mié. 16/12",
+              "Ejemplo: usted trabaja sáb. 28/11 – vie. 4/12 → el pago se envía el vie. 11/12 → llega aprox. lun. 14/12 – mié. 16/12.",
+              "¿Cuándo me pagan? (NET 7) Le pagamos por cada semana de trabajo de sábado a viernes. Finanzas de DEL inicia el pago el viernes siguiente, y el dinero suele llegar de lunes a miércoles de la semana posterior, por depósito directo."
             ]
           },
           {
@@ -1002,7 +1002,7 @@ window.DEL_CONTENT = {
             tone: "info",
             title: "Su primer día, en orden",
             items: [
-              "El almacén deja de entregar paquetes a las 8:00 AM todos los días. Si tienes una ruta en la app y no has recogido antes de las 8:00 AM, se considerará que no vas a repartir hoy y tu ruta se asignará a otro conductor. Si tienes un motivo especial, avisa al Soporte de WhatsApp antes de las 8:00 AM. Los conductores sin ruta que quieran repartir pueden contactar al Soporte de WhatsApp o venir al almacén después de las 8:00 AM para ver si quedan rutas disponibles (por orden de llegada).",
+              "El almacén deja de entregar paquetes a las 8:00 a. m. todos los días. Si tiene una ruta en la app y no ha recogido antes de las 8:00 a. m., se considerará que no va a repartir hoy y su ruta se asignará a otro conductor. Si tiene un motivo especial, avise al Soporte de WhatsApp antes de las 8:00 a. m. Los conductores sin ruta que quieran repartir pueden contactar al Soporte de WhatsApp o venir al almacén después de las 8:00 a. m. para ver si quedan rutas disponibles (por orden de llegada).",
               "Pida al encargado del almacén la Driver Assignment Sheet (hoja de asignación).",
               "Toque Optimize y luego escanee solo sus paquetes. Escriba su número de ruta en cada uno, por ejemplo B-27.",
               "Ponga los paquetes en columnas de 10, de arriba hacia abajo.",
@@ -1064,7 +1064,7 @@ zh: {
     reminder: "晚上 10 点前做完路线。所有未送达的包裹在 24 小时内退回。",
     stepShort: {
       "pickup-ready": "准备好",
-      "pickup-route": "你的路线",
+      "pickup-route": "您的路线",
       "pickup-optimize": "先点优化",
       "pickup-scan-own": "只扫自己的包裹",
       "pickup-crowd": "如果太挤",
@@ -1077,7 +1077,7 @@ zh: {
       "pod-place": "第三张：放置位置",
       "missing-report": "马上报告",
       "missing-damaged": "包裹破损",
-      "missing-wrong": "不是你的包裹",
+      "missing-wrong": "不是您的包裹",
       "unable-mark": "标成未送达",
       "unable-complete": "结束路线",
       "unable-return": "第二天带回",
@@ -1096,7 +1096,7 @@ zh: {
       support: "联系司机支持",
       cards: [
         { href: "onboarding.html", icon: "start", prominent: true, title: "新司机？从这里开始", sub: "第一天按这个顺序做" },
-        { href: "schedule.html", icon: "schedule", title: "预约取货", sub: "下周的送货统计表" },
+        { href: "schedule.html", icon: "schedule", title: "预约取货", sub: "下周排班表" },
         { href: "pickup.html", icon: "pickup", title: "取货", sub: "取货、清点并签字" },
         { href: "pod.html", icon: "pod", title: "派送和 POD", sub: "每个投递点拍三张照片" },
         { href: "finish.html", icon: "signoff", title: "收工", sub: "派送结束后核对" },
@@ -1110,15 +1110,15 @@ zh: {
     pages: {
       schedule: {
         title: "预约取货",
-        lede: "下周的送货统计表",
+        lede: "下周排班表",
         blocks: [
           {
             type: "ol",
             tone: "info",
             items: [
-              "每周周中，我们会发送下周的送货统计表。如果没有收到，请联系 WhatsApp 客服。",
+              "每周周中，我们会发送下周排班表。如果没有收到，请联系 WhatsApp 客服。",
               "请按自己的实际情况填写能出勤的日子。",
-              "路线和货量由系统根据你的出勤和妥投率安排。",
+              "路线和货量由系统根据您的出勤和妥投率安排。",
               "周末出勤的司机优先选最好的路线，出勤越稳定，优先级越高。",
               "拒绝线路的司机，如果没有特殊理由、也没有提前通知，可能失去配送资格。"
             ]
@@ -1134,7 +1134,7 @@ zh: {
             type: "banner",
             tone: "important",
             title: "早上 8:00 停止取货",
-            text: "仓库每天早上 8:00 停止取货。如果你在 App 里有线路，但 8:00 前没有取货，将默认你今天不派送，该线路会安排给其他司机。如有特殊原因，请在 8:00 前告知 WhatsApp 客服。没有线路但想派送的司机，可以联系 WhatsApp 客服，或 8:00 后到仓库看是否还有剩余线路（先到先得）。"
+            text: "仓库每天早上 8:00 停止取货。如果您在 App 里有线路，但 8:00 前没有取货，将默认您今天不派送，该线路会安排给其他司机。如有特殊原因，请在 8:00 前告知 WhatsApp 客服。没有线路但想派送的司机，可以联系 WhatsApp 客服，或 8:00 后到仓库看是否还有剩余线路（先到先得）。"
           },
           {
             type: "hours",
@@ -1148,7 +1148,7 @@ zh: {
               {
                 kind: "evening",
                 label: "晚上取货",
-                time: "晚上 7:00 前到达",
+                time: "晚上 7:00 前",
                 text: "晚上 7:00 以后，取货改到第二天早上。"
               }
             ]
@@ -1173,7 +1173,7 @@ zh: {
             type: "step",
             id: "pickup-route",
             photo: "司机应用里的路线",
-            text: "路线和货量由系统根据你的出勤和妥投率安排，区域由系统画线分配。周末出勤的司机优先选路线。当天路线不能更改。**到了仓库再点「接受路线」，没到仓库前不要点。**"
+            text: "路线和货量由系统根据您的出勤和妥投率安排，区域由系统画线分配。周末出勤的司机优先选路线。当天路线不能更改。**到了仓库再点「接受路线」，没到仓库前不要点。**"
           },
           {
             type: "banner",
@@ -1184,7 +1184,7 @@ zh: {
           {
             type: "links",
             items: [
-              { href: "schedule.html", title: "预约取货", sub: "下周的送货统计表" }
+              { href: "schedule.html", title: "预约取货", sub: "下周排班表" }
             ]
           },
           {
@@ -1197,7 +1197,7 @@ zh: {
             type: "step",
             id: "pickup-scan-own",
             photo: "只扫描自己的包裹",
-            text: "只扫你自己路线上的包裹。扫到别人的包裹，交给仓库管理人员。取货位置太挤的话，可以找仓库工作人员把你的货挪到宽敞的地方。"
+            text: "只扫您自己路线上的包裹。扫到别人的包裹，交给仓库管理人员。取货位置太挤的话，可以找仓库工作人员把您的货挪到宽敞的地方。"
           },
           {
             type: "step",
@@ -1505,7 +1505,7 @@ zh: {
               {
                 kind: "evening",
                 label: "晚上取货",
-                time: "晚上 7:00 前到达",
+                time: "晚上 7:00 前",
                 text: "晚上 7:00 以后，取货改到第二天早上。"
               }
             ]
@@ -1515,7 +1515,7 @@ zh: {
             tone: "info",
             title: "第一天按这个顺序做",
             items: [
-              "仓库每天早上 8:00 停止取货。如果你在 App 里有线路，但 8:00 前没有取货，将默认你今天不派送，该线路会安排给其他司机。如有特殊原因，请在 8:00 前告知 WhatsApp 客服。没有线路但想派送的司机，可以联系 WhatsApp 客服，或 8:00 后到仓库看是否还有剩余线路（先到先得）。",
+              "仓库每天早上 8:00 停止取货。如果您在 App 里有线路，但 8:00 前没有取货，将默认您今天不派送，该线路会安排给其他司机。如有特殊原因，请在 8:00 前告知 WhatsApp 客服。没有线路但想派送的司机，可以联系 WhatsApp 客服，或 8:00 后到仓库看是否还有剩余线路（先到先得）。",
               "向仓库经理领取司机分配表（Driver Assignment Sheet）。",
               "先点优化（Optimize），再只扫描自己的包裹，并在每个包裹上写下路线编号，例如 B-27。",
               "把包裹按每列 10 个、从上往下摆放。",
