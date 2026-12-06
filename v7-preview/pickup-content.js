@@ -129,7 +129,7 @@ window.DEL_PICKUP = {
     leaveTitle: "Before You Leave",
     leave: [
       ["All packages counted", "Step 4"],
-      ["Missing packages reported", "Step 6 · Miss packages#: handwritten numbers, e.g. 29/64"],
+      ["Missing packages reported", "Step 5 · Miss packages#: handwritten numbers, e.g. 29/64"],
       ["Assignment Sheet signed", "Step 6 · NAME, SCAN-VOLUME, SIGN"],
       ["Exit code received", "Step 6 · approve_code from the dispatcher"]
     ],
@@ -274,7 +274,7 @@ window.DEL_PICKUP = {
     leaveTitle: "Antes de salir",
     leave: [
       ["Todos los paquetes contados", "Paso 4"],
-      ["Paquetes que faltan reportados", "Paso 6 · Miss packages#: números escritos a mano, p. ej. 29/64"],
+      ["Paquetes que faltan reportados", "Paso 5 · Miss packages#: números escritos a mano, p. ej. 29/64"],
       ["Hoja de asignación firmada", "Paso 6 · NAME, SCAN-VOLUME, SIGN"],
       ["Código de salida recibido", "Paso 6 · approve_code del despachador"]
     ],
@@ -419,7 +419,7 @@ window.DEL_PICKUP = {
     leaveTitle: "离开前核对",
     leave: [
       ["所有包裹已清点", "第 4 步"],
-      ["缺件已报告", "第 6 步 · Miss packages#：包裹上手写的号，例如 29/64"],
+      ["缺件已报告", "第 5 步 · Miss packages#：包裹上手写的号，例如 29/64"],
       ["签字表已签字", "第 6 步 · NAME、SCAN-VOLUME、SIGN"],
       ["已拿到出门码", "第 6 步 · 向调度员要 approve_code"]
     ],
