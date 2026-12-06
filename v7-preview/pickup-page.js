@@ -176,6 +176,7 @@
         ["crowded", site(r.step("pickup-crowd"))],
         ["exitcode", "<p>" + rich(t.exitcode) + "</p>" + site(r.fine65) + stepLink(6)]
       ];
+      html += '<div class="flow-nav-slot"></div>';
       html += '<section class="pk-prob" id="problems"><h2 class="pk-h2">' + ic("help") + esc(t.probTitle) + '</h2><p class="hint">' + esc(t.probHint) + '</p><div class="accs">' + probs.map(function (row) {
         return acc("problem-" + row[0], '<span class="pk-qi" aria-hidden="true">!</span>', p[row[0]], "", row[1] + h.contact());
       }).join("") + "</div></section>";

@@ -838,6 +838,9 @@
     if (!root) return;
     document.documentElement.lang = lang() === "zh" ? "zh-Hans" : lang();
     root.innerHTML = '<div class="v4 v4-frame">' + bar() + '<div class="v4-layout"><main class="v4-main">' + navBack() + page() + flowNav() + "</main>" + nav() + "</div>" + shotLightbox() + "</div>";
+    var slot = root.querySelector(".flow-nav-slot");
+    var flow = root.querySelector(".flow-nav");
+    if (slot && flow) slot.replaceWith(flow);
     root.querySelectorAll("[data-lang]").forEach(function (b) {
       b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
     });

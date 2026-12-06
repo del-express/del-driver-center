@@ -763,6 +763,7 @@ body.lb-open { overflow: hidden; }
 .navback:active { transform: scale(0.98); background: #EEF2F7; }
 /* V7: next / previous step at the end of the work-flow pages */
 .flow-nav { display: flex; flex-direction: column; gap: 6px; margin: 24px 0 8px; }
+.pk-leave + .flow-nav { margin: 20px 0 24px; }
 .flow-next {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box;
   min-height: 56px; padding: 8px 18px; border: 2px solid var(--navy); border-radius: 14px;
