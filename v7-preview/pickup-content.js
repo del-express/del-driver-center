@@ -43,7 +43,7 @@ window.DEL_PICKUP = {
       why: "How routes are assigned"
     },
     s2: {
-      how: "The warehouse has fixed areas for each route. Find the bin for your route first, then scan one package to confirm it is your number series. For example, in bin **7B** every package should be marked **B-** plus a number.",
+      how: "The warehouse has fixed areas for each route. Find the bin for your route first, then scan one package to confirm it is your number series. For example, in bin **4-E** every package should be marked **E-** plus a number.",
       photo: "route-box-4e.webp?v=20261206",
       photoW: 1200,
       photoH: 900,
@@ -158,7 +158,7 @@ window.DEL_PICKUP = {
       why: "Cómo se asignan las rutas"
     },
     s2: {
-      how: "El almacén tiene zonas fijas para cada ruta. Primero encuentre la zona de su ruta, luego escanee un paquete para confirmar que es su serie de números. Por ejemplo, en la zona **7B** todos los paquetes deben estar marcados **B-** más un número.",
+      how: "El almacén tiene zonas fijas para cada ruta. Primero encuentre la zona de su ruta, luego escanee un paquete para confirmar que es su serie de números. Por ejemplo, en la zona **4-E** todos los paquetes deben estar marcados **E-** más un número.",
       photo: "route-box-4e.webp?v=20261206",
       photoW: 1200,
       photoH: 900,
@@ -273,7 +273,7 @@ window.DEL_PICKUP = {
       why: "线路是怎么分配的"
     },
     s2: {
-      how: "仓库按线路分好了固定区域。先找到自己线路的框，再扫一个包裹确认是自己的号段。例如 **7B** 这个框里，应该都是 **B-** 加数字。",
+      how: "仓库按线路分好了固定区域。先找到自己线路的框，再扫一个包裹确认是自己的号段。例如 **4-E** 这个框里，应该都是 **E-** 加数字。",
       photo: "route-box-4e.webp?v=20261206",
       photoW: 1200,
       photoH: 900,
