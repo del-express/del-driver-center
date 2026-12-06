@@ -7,7 +7,23 @@
   <meta name="theme-color" content="#172B45">
   <title>Weekly Schedule · V8 Preview</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/availability.css?v=7">
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <link rel="stylesheet" href="availability.css?v=2">
+  <script src="../assets/availability-config.js?v=5"></script>
+  <script>
+    /* V8: start the schedule request right away (read-only GET), before the rest of the page loads */
+    (function () {
+      try {
+        var u = String((window.DEL_AVAILABILITY_CONFIG || {}).execUrl || "");
+        if (/^https:\/\/script\.google\.com\/macros\/s\/[^\/]+\/exec$/.test(u)) {
+          var p = fetch(u + "?t=" + Date.now(), { method: "GET", redirect: "follow", cache: "no-store" }).then(function (r) { return r.json(); });
+          p.catch(function () {});
+          window.__availPre = { t: Date.now(), p: p };
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="v5.css?v=11">
 </head>
 <body data-page="schedule">
@@ -23,8 +39,7 @@
   <script src="../assets/announcements.js?v=2"></script>
   <script src="../assets/schedule-links.js?v=2"></script>
   <script src="../v3/settings.js?v=2"></script>
-  <script src="../assets/availability-config.js?v=5"></script>
-  <script src="availability.js?v=1"></script>
+  <script src="availability.js?v=2"></script>
   <script src="content.js?v=1"></script>
   <script src="pudo-content.js?v=7"></script>
   <script src="pickup-content.js?v=10"></script>

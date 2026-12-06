@@ -33,6 +33,8 @@
       workingDaysLabel: "Working Days",
       capacityLabel: "Minimum Capacity",
       startBtn: "Start Schedule →",
+      updating: "Updating… Last updated {t}",
+      updFail: "Couldn't update. Showing the schedule saved {t}.",
       startNote: "Start Schedule only opens the form. Nothing is sent until you tap Submit Availability.",
       lateBtn: "Submit Late Schedule →",
       closedBtn: "Closed",
@@ -69,6 +71,8 @@
       workingDaysLabel: "Días de trabajo",
       capacityLabel: "Capacidad mínima",
       startBtn: "Empezar horario →",
+      updating: "Actualizando… Última actualización: {t}",
+      updFail: "No se pudo actualizar. Se muestra el horario guardado el {t}.",
       startNote: "Empezar horario solo abre el formulario. No se envía nada hasta que toque Enviar disponibilidad.",
       lateBtn: "Enviar horario atrasado →",
       closedBtn: "Cerrado",
@@ -105,6 +109,8 @@
       workingDaysLabel: "出勤天数",
       capacityLabel: "最低运力",
       startBtn: "开始排班 →",
+      updating: "更新中…上次更新：{t}",
+      updFail: "暂时无法更新，显示的是 {t} 保存的排班。",
       startNote: "点「开始排班」只是打开表格。点「提交排班」后才会发送。",
       lateBtn: "补交本周排班 →",
       closedBtn: "已截止",
@@ -135,7 +141,7 @@
       locked_record: "要修改这份排班，请联系 WhatsApp 客服。" }
   };
 
-  var S = { lang: "en", payload: null, selected: null, load: "idle", picks: {}, name: "", phone: "", pin: "", err: "", missing: {}, sending: false, done: null };
+  var S = { lang: "en", payload: null, selected: null, load: "idle", picks: {}, name: "", phone: "", pin: "", err: "", missing: {}, sending: false, done: null, refreshing: false, refreshFail: false, stamp: 0, pending: null, changed: false };
   var root = null;
 
   function cfg() { return window.DEL_AVAILABILITY_CONFIG || {}; }
@@ -217,15 +223,75 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
     }
     throw new Error(legacyHint || "bad");
   }
+  // ---- V8 speed-up: show the last saved schedule at once, refresh in the background
+  var CACHE_KEY = "del.avail.v1";
+  function nyToday() { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date()); }
+  function readCache() {
+    try {
+      var c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+      if (!c || !c.j || !c.t) return null;
+      var pl = adaptPayload(c.j), today = nyToday(), ok = true;
+      [pl.thisWeek, pl.nextWeek].forEach(function (w) {
+        if (!w) return;
+        var d = w.dates || [], last = d.length ? (d[d.length - 1].iso || d[d.length - 1]) : "";
+        if (!last || String(last) < today) ok = false;
+        if (w.open && w.closesAt && Date.parse(w.closesAt) < Date.now()) { w.open = false; w.reason = ""; w.nextOpensAt = ""; }
+      });
+      if (pl.thisWeek) {
+        var d0 = (pl.thisWeek.dates || [])[0]; d0 = d0 && (d0.iso || d0);
+        if (!d0 || String(d0) > today) ok = false;
+      }
+      return ok ? { payload: pl, t: c.t } : null;
+    } catch (e) { return null; }
+  }
+  function writeCache(j) { try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), j: j })); } catch (e) {} }
+  function weekKey(w) {
+    w = w && attachMeta(w);
+    return JSON.stringify(w ? [w.weekId, !!w.open, w.editableDays || null, w.pin || "", w.options || null] : null);
+  }
+  function fetchExec(url) {
+    var pre = window.__availPre; window.__availPre = null;
+    if (pre && pre.p && Date.now() - pre.t < 60000) return pre.p;
+    return fetch(url + "?t=" + Date.now(), { method: "GET", redirect: "follow", cache: "no-store" }).then(function (r) { return r.json(); });
+  }
   function load() {
     S.selected = null; S.done = null; S.err = ""; S.picks = {}; S.missing = {};
     var url = String(cfg().execUrl || "").trim();
     if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(url)) { S.load = "none"; draw(); return; }
-    S.load = "loading"; draw();
-    fetch(url + "?t=" + Date.now(), { method: "GET", redirect: "follow", cache: "no-store" })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j || !j.ok) throw new Error("bad"); S.payload = adaptPayload(j); S.load = "ok"; draw(); })
-      .catch(function () { S.load = "fail"; draw(); });
+    var first = S.load === "idle", cached = first ? readCache() : null;
+    S.refreshFail = false;
+    if (cached) { S.payload = cached.payload; S.stamp = cached.t; S.load = "ok"; S.refreshing = true; }
+    else { S.load = "loading"; S.refreshing = false; }
+    draw();
+    S.pending = fetchExec(url)
+      .then(function (j) {
+        if (!j || !j.ok) throw new Error("bad");
+        var before = S.selected && !S.done ? weekKey(currentWeek()) : null;
+        S.payload = adaptPayload(j); S.load = "ok"; S.refreshing = false; S.refreshFail = false; S.stamp = Date.now();
+        writeCache(j);
+        if (S.done) return;
+        if (S.selected) {
+          if (before !== weekKey(currentWeek())) { S.changed = true; S.err = (ERR[S.lang] || ERR.en).wrong_week; if (!S.sending) draw(); }
+          else if (!S.sending) hintOnly();
+          return;
+        }
+        draw();
+      })
+      .catch(function () {
+        if (S.refreshing) { S.refreshing = false; S.refreshFail = true; if (S.selected && !S.sending) { hintOnly(); return; } } else { S.load = "fail"; }
+        draw();
+      });
+  }
+  /* update only the small hint line, so a form being typed in keeps its focus */
+  function hintOnly() {
+    var el = root && root.querySelector(".wa-upd");
+    if (el) { var h = updLine(); if (h) el.outerHTML = h; else el.remove(); }
+  }
+  function updLine() {
+    var x = t(), ts = S.stamp ? when(new Date(S.stamp).toISOString(), true) : "";
+    if (S.refreshing) return '<p class="wa-upd" role="status">' + esc(x.updating.replace("{t}", ts)) + "</p>";
+    if (S.refreshFail) return '<p class="wa-upd is-fail" role="status">' + esc(x.updFail.replace("{t}", ts)) + "</p>";
+    return "";
   }
   function attachMeta(w) {
     if (!w || !S.payload) return w;
@@ -236,6 +302,20 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
     return w;
   }
   function send() {
+    /* V8: if the page is still showing the saved copy, wait for the fresh data first, then send */
+    if (S.refreshing && S.pending) {
+      S.sending = true; S.changed = false; draw();
+      var gate = Promise.race([S.pending, new Promise(function (res) { setTimeout(res, 8000); })]);
+      gate.then(function () {
+        S.sending = false;
+        if (S.changed) { draw(); return; }
+        doSend();
+      });
+      return;
+    }
+    doSend();
+  }
+  function doSend() {
     var w = attachMeta(currentWeek()), x = t();
     if (!w) return;
     S.err = ""; S.missing = {};
@@ -350,7 +430,7 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
   }
   function pickerView() {
     var x = t(), p = S.payload || {};
-    return (S.err ? '<p class="wa-err" role="alert">' + waText(S.err) + "</p>" : "") +
+    return updLine() + (S.err ? '<p class="wa-err" role="alert">' + waText(S.err) + "</p>" : "") +
       '<div class="wa-weeks" role="group" aria-label="' + esc(x.chooseWeek) + '">' +
       weekCard("next", p.nextWeek) +
       weekCard("this", p.thisWeek) +
@@ -364,7 +444,7 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
     w = attachMeta(w);
     var html = backLink() +
       '<h2 class="wa-title">' + esc(x.title) + "</h2>" +
-      (w ? '<p class="wa-form-sub">' + esc(weekLabel(w)) + "</p>" : "");
+      (w ? '<p class="wa-form-sub">' + esc(weekLabel(w)) + "</p>" : "") + updLine();
     if (!w || !w.open) return html + stateLine(w) + helpBlock(w) + backupLink(w);
     html += '<form class="wa-form" novalidate autocomplete="on">' +
       '<label class="wa-field">' + esc(x.name) + '<input name="fullName" autocomplete="name" maxlength="80" value="' + esc(S.name) + '"><span class="wa-hint">' + esc(x.nameHint) + "</span></label>" +
@@ -435,7 +515,7 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
     if (!root) return;
     var x = t(), body;
     if (S.load === "none") body = header(null) + '<p class="wa-sub">' + waText(x.notConnected) + "</p>";
-    else if (S.load === "loading" || S.load === "idle") body = header(null) + '<p class="wa-sub">' + esc(x.loading) + "</p>";
+    else if (S.load === "loading" || S.load === "idle") body = header(null) + '<p class="wa-sub">' + esc(x.loading) + '</p><div class="wa-skel" aria-hidden="true"><div></div><div></div></div>';
     else if (S.load === "fail") body = header(null) + '<p class="wa-err">' + esc(x.loadFail) + '</p><div class="wa-actions"><button type="button" class="wa-btn2" data-wa="retry">' + esc(x.retry) + "</button></div>";
     else if (S.done) body = doneView(S.done);
     else if (S.selected) body = formView(currentWeek());
