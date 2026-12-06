@@ -7,6 +7,7 @@
 window.DEL_PICKUP = {
   address: "100 Ivan Dr, Fayetteville, NC",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=100+Ivan+Dr+Fayetteville+NC",
+  imgBase: "assets/v5/pickup/",
   en: {
     title: "Package Pickup",
     lede: "Follow these steps before leaving the warehouse.",
@@ -19,6 +20,10 @@ window.DEL_PICKUP = {
     stepsHint: "Tap any step to view instructions.",
     open: "Show details",
     photoSlot: "Real photo to be added",
+    zoom: "Zoom",
+    close: "Close",
+    prev: "Previous",
+    next: "Next",
     shotSlot: "Real app screenshot to be added",
     sheetSlot: "Real Driver Assignment Sheet photo to be added",
     diagram: "Diagram (not a real screenshot)",
@@ -38,14 +43,24 @@ window.DEL_PICKUP = {
       why: "How routes are assigned"
     },
     s2: {
-      how: "The warehouse has fixed areas for each route. Find the bin for your route first, then scan one package to confirm it is your number series. For example, in bin **7B** every package should be marked **B-** plus a number."
+      how: "The warehouse has fixed areas for each route. Find the bin for your route first, then scan one package to confirm it is your number series. For example, in bin **7B** every package should be marked **B-** plus a number.",
+      photo: "route-box-4e.webp?v=20261206",
+      photoW: 1200,
+      photoH: 900,
+      photoAlt: "Wire bin labeled 4-E with packages inside",
+      caption: "Each route has a fixed bin, with the route number on it (for example 4-E)."
     },
     s3: {
       screen: "You scan on the **Loading Scan** screen. Look at the **Not scanned** and **Scanned** tabs.",
       ask: "Not sure what number to write today? Ask the warehouse manager."
     },
     s4: {
-      then: "When you finish, count how many packages you have."
+      then: "When you finish, count how many packages you have.",
+      photo: "sorting-floor.webp?v=20261206",
+      photoW: 1200,
+      photoH: 900,
+      photoAlt: "Drivers scanning and laying out packages on the warehouse floor",
+      caption: "Lay out your packages on the warehouse floor to count them."
     },
     s5: {
       read: "Open **Loading Scan** and look at the **Scanned** tab. In **Scanned (147/155)**, the first number, **147**, is your TO-DO number: how many packages you should have today.",
@@ -120,6 +135,10 @@ window.DEL_PICKUP = {
     stepsHint: "Toque un paso para ver las instrucciones.",
     open: "Ver detalles",
     photoSlot: "Foto real pendiente",
+    zoom: "Ampliar",
+    close: "Cerrar",
+    prev: "Anterior",
+    next: "Siguiente",
     shotSlot: "Captura real de la app pendiente",
     sheetSlot: "Foto real de la hoja de asignación pendiente",
     diagram: "Diagrama (no es una captura real)",
@@ -139,14 +158,24 @@ window.DEL_PICKUP = {
       why: "Cómo se asignan las rutas"
     },
     s2: {
-      how: "El almacén tiene zonas fijas para cada ruta. Primero encuentre la zona de su ruta, luego escanee un paquete para confirmar que es su serie de números. Por ejemplo, en la zona **7B** todos los paquetes deben estar marcados **B-** más un número."
+      how: "El almacén tiene zonas fijas para cada ruta. Primero encuentre la zona de su ruta, luego escanee un paquete para confirmar que es su serie de números. Por ejemplo, en la zona **7B** todos los paquetes deben estar marcados **B-** más un número.",
+      photo: "route-box-4e.webp?v=20261206",
+      photoW: 1200,
+      photoH: 900,
+      photoAlt: "Contenedor de alambre etiquetado 4-E, con paquetes adentro",
+      caption: "Cada ruta tiene un contenedor fijo, con el número de ruta escrito en él (por ejemplo 4-E)."
     },
     s3: {
       screen: "Se escanea en la pantalla **Loading Scan**. Mire las pestañas **Not scanned** y **Scanned**.",
       ask: "¿No sabe qué número escribir hoy? Pregunte al encargado del almacén."
     },
     s4: {
-      then: "Al terminar, cuente cuántos paquetes tiene."
+      then: "Al terminar, cuente cuántos paquetes tiene.",
+      photo: "sorting-floor.webp?v=20261206",
+      photoW: 1200,
+      photoH: 900,
+      photoAlt: "Conductores escaneando y acomodando paquetes en el piso del almacén",
+      caption: "Extienda sus paquetes en el piso del almacén para contarlos."
     },
     s5: {
       read: "Abra **Loading Scan** y mire la pestaña **Scanned**. En **Scanned (147/155)**, el primer número, **147**, es su número TO-DO: los paquetes que debe tener hoy.",
@@ -221,6 +250,10 @@ window.DEL_PICKUP = {
     stepsHint: "点任意一步查看说明。",
     open: "展开说明",
     photoSlot: "真实照片待放入",
+    zoom: "放大",
+    close: "关闭",
+    prev: "上一张",
+    next: "下一张",
     shotSlot: "真实 App 截图待放入",
     sheetSlot: "真实签字表照片待放入",
     diagram: "示意图（不是真实截图）",
@@ -240,14 +273,24 @@ window.DEL_PICKUP = {
       why: "线路是怎么分配的"
     },
     s2: {
-      how: "仓库按线路分好了固定区域。先找到自己线路的框，再扫一个包裹确认是自己的号段。例如 **7B** 这个框里，应该都是 **B-** 加数字。"
+      how: "仓库按线路分好了固定区域。先找到自己线路的框，再扫一个包裹确认是自己的号段。例如 **7B** 这个框里，应该都是 **B-** 加数字。",
+      photo: "route-box-4e.webp?v=20261206",
+      photoW: 1200,
+      photoH: 900,
+      photoAlt: "标着 4-E 的铁框，里面装着包裹",
+      caption: "每条线路有固定的框，框上写着线路号（例如 4-E）。"
     },
     s3: {
       screen: "扫描在 **Loading Scan** 页面进行。看 **Not scanned**（未扫）和 **Scanned**（已扫）这两个标签。",
       ask: "不确定今天写什么编号？问仓库经理。"
     },
     s4: {
-      then: "摆完以后，数一下你一共有多少件。"
+      then: "摆完以后，数一下你一共有多少件。",
+      photo: "sorting-floor.webp?v=20261206",
+      photoW: 1200,
+      photoH: 900,
+      photoAlt: "司机在仓库地上摆开包裹并扫描",
+      caption: "在仓库地上把自己的包裹摆开清点。"
     },
     s5: {
       read: "打开 **Loading Scan**，看 **Scanned** 那个标签。比如 **Scanned (147/155)**，前面的 **147** 就是你的 TO-DO 数，也就是你今天应该拿到的包裹数。",

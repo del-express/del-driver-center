@@ -732,3 +732,16 @@ body.lb-open { overflow: hidden; }
 .pk-sheet th:nth-child(4) { width: 15%; } .pk-sheet th:nth-child(5) { width: 16%; } .pk-sheet th:nth-child(6) { width: 18%; } .pk-sheet th:nth-child(7) { width: 12%; }
 /* Pickup: language buttons reach the 44px minimum touch size */
 .v4-lang button { min-width: 44px; min-height: 44px; }
+
+/* Real warehouse photos on Package Pickup and Package Returns */
+.pk-photo { margin: 6px 0 12px; }
+.pk-photo .zoom { width: 100%; }
+.pk-photo .zoom img {
+  display: block; width: 100%; height: auto;
+  border-radius: 12px; border: 1px solid var(--line);
+  aspect-ratio: 4 / 3; object-fit: cover;
+}
+.pk-photo figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+.shot-real { background: transparent; }
+.shot-real .zoom img { border-radius: 12px; border: 1px solid var(--line); }
+.shot-real figcaption { padding: 6px 2px 0; }
