@@ -197,3 +197,5 @@ body[data-page="schedule"] .pager { margin-top: 8px; }
 
 .schedule-ext { margin: 16px 0 24px; }
 .schedule-ext .btn { display: inline-block; }
+
+.v4 a.wa-cta { text-decoration: none; box-sizing: border-box; }

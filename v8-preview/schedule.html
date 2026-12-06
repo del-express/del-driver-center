@@ -9,27 +9,14 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
-  <link rel="stylesheet" href="availability.css?v=2">
-  <script src="../assets/availability-config.js?v=6"></script>
+  <link rel="stylesheet" href="availability.css?v=3">
+  <script src="../assets/availability-config.js?v=7"></script>
   <script>
-    /* If SCHEDULE_MODE is "external", go to the Google Form and do not call /exec.
-       If it is "builtin", start the /exec request right away (read-only GET). */
+    /* Start the schedule request right away (read-only GET), before the rest of the page loads. */
     (function () {
-      var c = window.DEL_AVAILABILITY_CONFIG || {};
-      var form = String(c.SCHEDULE_EXTERNAL_URL || "").trim();
-      var ext = c.SCHEDULE_MODE === "external" && /^https:\/\/(forms\.gle\/|docs\.google\.com\/forms\/)/i.test(form);
-      window.__scheduleExternal = ext ? form : "";
-      if (ext) {
-        var m = document.createElement("meta");
-        m.httpEquiv = "refresh";
-        m.content = "0;url=" + form;
-        document.head.appendChild(m);
-        location.replace(form);
-        return;
-      }
       try {
-        var u = String(c.execUrl || "");
-        if (/^https:\/\/script\.google\.com\/macros\/s\/[^\/]+\/exec$/.test(u)) {
+        var u = String((window.DEL_AVAILABILITY_CONFIG || {}).execUrl || "");
+        if (/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(u)) {
           var p = fetch(u + "?t=" + Date.now(), { method: "GET", redirect: "follow", cache: "no-store" }).then(function (r) { return r.json(); });
           p.catch(function () {});
           window.__availPre = { t: Date.now(), p: p };
@@ -41,47 +28,22 @@
 </head>
 <body data-page="schedule">
   <div id="app"></div>
-  <div id="schedule-ext" class="schedule-ext" hidden>
-    <p class="lede" id="schedule-ext-msg"></p>
-    <p><a class="btn" id="schedule-ext-btn" href="https://forms.gle/YYy21yLoNy1YFLpXA"></a></p>
-  </div>
-  <script>
-    (function () {
-      var u = window.__scheduleExternal;
-      if (!u) return;
-      var lang = "en";
-      try {
-        var q = /(?:^|[?&])lang=(en|es|zh)/.exec(location.search);
-        if (q) lang = q[1];
-        else { var s = localStorage.getItem("del-driver-lang"); if (/^(en|es|zh)$/.test(s)) lang = s; }
-      } catch (e) {}
-      var msg = { en: "If the form did not open, tap the button below.", es: "Si el formulario no se abrió, toque el botón.", zh: "如果表格没有打开，请点下面的按钮。" };
-      var lab = { en: "Open the weekly schedule form", es: "Abrir el formulario de horario semanal", zh: "打开每周排班表" };
-      var box = document.getElementById("schedule-ext");
-      var p = document.getElementById("schedule-ext-msg");
-      var a = document.getElementById("schedule-ext-btn");
-      if (p) p.textContent = msg[lang] || msg.en;
-      if (a) { a.href = u; a.textContent = lab[lang] || lab.en; }
-      if (box) box.hidden = false;
-    })();
-  </script>
   <noscript>
     <div class="noscript">
       <p><strong>DEL × SpeedX FAY Driver Center</strong></p>
       <p>Turn on JavaScript to read these instructions.</p>
       <p>Active JavaScript para leer estas instrucciones.</p>
-      <p><a href="https://forms.gle/YYy21yLoNy1YFLpXA">Open the weekly schedule form / Abrir el formulario de horario semanal / 打开每周排班表</a></p>
     </div>
   </noscript>
   <script src="../assets/config.js?v=10"></script>
   <script src="../assets/announcements.js?v=2"></script>
   <script src="../assets/schedule-links.js?v=2"></script>
   <script src="../v3/settings.js?v=2"></script>
-  <script src="availability.js?v=3"></script>
+  <script src="availability.js?v=4"></script>
   <script src="content.js?v=1"></script>
   <script src="pudo-content.js?v=7"></script>
   <script src="pickup-content.js?v=10"></script>
   <script src="pickup-page.js?v=10"></script>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

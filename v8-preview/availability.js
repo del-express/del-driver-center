@@ -33,6 +33,7 @@
       workingDaysLabel: "Working Days",
       capacityLabel: "Minimum Capacity",
       startBtn: "Start Schedule →",
+      extBtn: "Use this form for next week's schedule →",
       updating: "Updating… Last updated {t}",
       updFail: "Couldn't update. Showing the schedule saved {t}.",
       startNote: "Start Schedule only opens the form. Nothing is sent until you tap Submit Availability.",
@@ -71,6 +72,7 @@
       workingDaysLabel: "Días de trabajo",
       capacityLabel: "Capacidad mínima",
       startBtn: "Empezar horario →",
+      extBtn: "Use este formulario para el horario de la próxima semana →",
       updating: "Actualizando… Última actualización: {t}",
       updFail: "No se pudo actualizar. Se muestra el horario guardado el {t}.",
       startNote: "Empezar horario solo abre el formulario. No se envía nada hasta que toque Enviar disponibilidad.",
@@ -109,6 +111,7 @@
       workingDaysLabel: "出勤天数",
       capacityLabel: "最低运力",
       startBtn: "开始排班 →",
+      extBtn: "下周排班请用这个表单 →",
       updating: "更新中…上次更新：{t}",
       updFail: "暂时无法更新，显示的是 {t} 保存的排班。",
       startNote: "点「开始排班」只是打开表格。点「提交排班」后才会发送。",
@@ -249,19 +252,31 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
     w = w && attachMeta(w);
     return JSON.stringify(w ? [w.weekId, !!w.open, w.editableDays || null, w.pin || "", w.options || null] : null);
   }
+  function weekLastIso(w) {
+    if (!w) return "";
+    var d = (w.dates || [])[(w.dates || []).length - 1];
+    if (d) return String(d.iso || d);
+    if (w.weekId && /^\d{4}-\d{2}-\d{2}$/.test(w.weekId)) {
+      var ms = Date.parse(w.weekId + "T12:00:00Z");
+      if (!isNaN(ms)) return new Date(ms + 6 * 86400000).toISOString().slice(0, 10);
+    }
+    return "";
+  }
+  function externalUrlFor(w) {
+    if (!w || !w.weekId) return "";
+    var u = String(((cfg().EXTERNAL_WEEKS) || {})[w.weekId] || "").trim();
+    if (!/^https:\/\/(forms\.gle\/|docs\.google\.com\/forms\/)/i.test(u)) return "";
+    var last = weekLastIso(w);
+    if (last && last < nyToday()) return "";
+    return u;
+  }
   function fetchExec(url) {
-    if (isExternalMode()) return Promise.reject(new Error("external"));
     var pre = window.__availPre; window.__availPre = null;
     if (pre && pre.p && Date.now() - pre.t < 60000) return pre.p;
     return fetch(url + "?t=" + Date.now(), { method: "GET", redirect: "follow", cache: "no-store" }).then(function (r) { return r.json(); });
   }
-  function isExternalMode() {
-    var c = cfg(), u = String(c.SCHEDULE_EXTERNAL_URL || "").trim();
-    return c.SCHEDULE_MODE === "external" && /^https:\/\/(forms\.gle\/|docs\.google\.com\/forms\/)/i.test(u);
-  }
   function load() {
     S.selected = null; S.done = null; S.err = ""; S.picks = {}; S.missing = {};
-    if (isExternalMode()) { S.load = "none"; return; }
     var url = String(cfg().execUrl || "").trim();
     if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(url)) { S.load = "none"; draw(); return; }
     var first = S.load === "idle", cached = first ? readCache() : null;
@@ -427,11 +442,14 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
       '<span class="wa-week-btn-kicker">' + esc(title) + "</span>" +
       '<span class="wa-week-btn-title">' + esc(w ? weekLabel(w) : "—") + "</span>" +
       '<span class="wa-week-btn-state">' + esc(stateText(w)) + "</span></div>";
-    var action = open
-      ? (kind === "next"
-        ? '<button type="button" class="wa-cta" data-wa="pick-next">' + esc(x.startBtn) + "</button>"
-        : '<button type="button" class="wa-cta wa-cta-late" data-wa="pick-this">' + esc(x.lateBtn) + "</button>")
-      : '<div class="wa-closed" aria-disabled="true">' + LOCK + "<span>" + esc(x.closedBtn) + "</span></div>";
+    var ext = externalUrlFor(w);
+    var action = ext
+      ? '<a class="wa-cta" href="' + esc(ext) + '">' + esc(x.extBtn) + "</a>"
+      : (open
+        ? (kind === "next"
+          ? '<button type="button" class="wa-cta" data-wa="pick-next">' + esc(x.startBtn) + "</button>"
+          : '<button type="button" class="wa-cta wa-cta-late" data-wa="pick-this">' + esc(x.lateBtn) + "</button>")
+        : '<div class="wa-closed" aria-disabled="true">' + LOCK + "<span>" + esc(x.closedBtn) + "</span></div>");
     return '<div class="wa-week' + kindClass + (open ? " is-open" : " is-closed") + '">' + info + action + "</div>";
   }
   function pickerView() {
@@ -551,6 +569,9 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
         return;
       }
       if (act === "pick-this" || act === "pick-next") {
+        var picked = act === "pick-this" ? (S.payload && S.payload.thisWeek) : (S.payload && S.payload.nextWeek);
+        var extTo = externalUrlFor(picked);
+        if (extTo) { location.assign(extTo); return; }
         S.selected = act === "pick-this" ? "this" : "next";
         S.err = ""; S.picks = {}; S.missing = {}; S.done = null;
         window.scrollTo(0, 0);
