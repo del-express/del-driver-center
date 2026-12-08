@@ -2,9 +2,22 @@
   var LANGS = ["en", "es", "zh"];
   var KEY = "del-driver-lang";
   var WA = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path fill="#fff" transform="translate(3.6 3.6) scale(0.7)" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
+  var WA_GLYPH = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" transform="translate(3.6 3.6) scale(0.7)" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
+  var WA_ARROW = '<svg class="wa-go" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+  function waSupportLink(cls, wa) {
+    var t = {
+      en: ["Contact Driver Support", "Chat with us on WhatsApp"],
+      es: ["Contactar soporte para conductores", "Chatea con nosotros por WhatsApp"],
+      zh: ["联系司机客服", "在 WhatsApp 上和我们聊天"]
+    }[lang()];
+    return '<a class="' + cls + ' wa-support" href="' + esc(wa) + '" target="_blank" rel="noopener noreferrer">' +
+      '<span class="wa-txt"><span class="wa-head"><span class="wa-ic">' + WA_GLYPH + '</span><b>' + esc(t[0]) + '</b>' + WA_ARROW + '</span>' +
+      '<small>' + esc(t[1]) + '</small></span></a>';
+  }
   var PATHS = {
     home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+    card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
     wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
     headset: '<path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 0 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/>',
     package: '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/>',
@@ -197,7 +210,7 @@
     var slots = hoursBlock.items || [];
     var wa = (cfg().support || {}).whatsapp || "";
     var pair = '<div class="pair">' +
-      (wa ? '<a class="wa" href="' + esc(wa) + '" target="_blank" rel="noopener noreferrer">' + WA + "<span>" + esc(c.whatsapp || "WhatsApp") + "</span></a>" : "") +
+      (wa ? waSupportLink("wa", wa) : "") +
       '<a class="apply" href="https://is.gd/AKMsfH" target="_blank" rel="noopener noreferrer"><span>' + esc(applyLabel()) + " →</span></a></div>";
     var hours = '<section class="hours"><h2>' + esc(c.hoursTitle || "") + '</h2><div class="hour-row">' + slots.map(function (item, i) {
       return '<div class="hour"><div class="when">' + icon(i === 0 ? "sun" : "moon") + esc(item.label || "") + '</div><div class="time">' + esc(item.time || "") + "</div></div>";
@@ -217,6 +230,16 @@
     var schedSub = schedCard.sub || "";
     var openLbl = (P().entryCta) || { en: "Open", es: "Abrir", zh: "打开" }[lang()] || "Open";
     var sched = '<section class="special" data-where="home-schedule"><a class="entry" href="schedule.html"><span class="entry-ic">' + icon("calendar") + '</span><span class="grow"><b>' + esc(schedTitle) + "</b>" + (schedSub ? "<span>" + esc(schedSub) + "</span>" : "") + '</span><span class="entry-go">' + esc(openLbl) + " →</span></a></section>";
+    /* Home: "Enter your payment info" card directly under the Weekly Schedule card; opens the same direct-deposit form
+       (same URL + same-tab behaviour) as the Payment page's "Submit / update your bank info" button. */
+    var bankUrl = lang() === "es" ? (cfg().paymentFormUrlEs || cfg().paymentFormUrl) : cfg().paymentFormUrl;
+    var bankCopy = {
+      en: ["Enter Your Payment Info", "Required before you can get paid: direct deposit form", "Fill out"],
+      es: ["Ingresa tu información de pago", "Obligatorio para recibir tu pago: formulario de depósito directo", "Llenar"],
+      zh: ["填写您的收款信息", "领工资前必须填写银行直接转账表", "填写"]
+    }[lang()];
+    var bank = bankUrl ? '<a class="entry" data-where="home-bank" style="margin-top:10px" href="' + esc(bankUrl) + '"><span class="entry-ic">' + icon("card") + '</span><span class="grow"><b>' + esc(bankCopy[0]) + "</b><span>" + esc(bankCopy[1]) + '</span></span><span class="entry-go">' + esc(bankCopy[2]) + " →</span></a>" : "";
+    sched = sched.replace("</section>", bank + "</section>");
     var tPudo = P();
     var pudoRow = tPudo.entryTitle ? ('<section class="special" data-where="home"><h2 class="sec-h">' + esc(tPudo.sectionTitle) + '</h2><div class="list"><a href="' + esc(pudoHref()) + '">' + icon("store") + '<div class="grow"><b>' + esc(tPudo.entryTitle) + "</b>" + (tPudo.entrySub ? "<span>" + esc(tPudo.entrySub) + "</span>" : "") + "</div>" + icon("chev") + "</a></div></section>") : "";
     return pair + notices("home") + hours + '<div class="grid4">' + tiles + '</div>' + sched + pudoRow + '<div class="list">' + rows + '</div><div class="callout warn"><strong>' + esc(c.reminderTitle || "") + "</strong><br>" + esc(c.reminder || "") + "</div>";
@@ -384,7 +407,7 @@
   function contact() {
     var wa = (cfg().support || {}).whatsapp || "";
     if (!wa) return "";
-    return '<a class="wa-full" href="' + esc(wa) + '" target="_blank" rel="noopener noreferrer">' + WA + "<span>" + esc(C().whatsapp || "WhatsApp") + "</span></a>";
+    return waSupportLink("wa-full", wa);
   }
   /* V8: the bank form link, so the Policies payment fold points to the same form as the Payment page */
   function payLink() {
@@ -399,6 +422,14 @@
     var payday = ((cfg().payday || {})[lang()] || "").trim();
     if (payday) html += '<div class="card"><h2>' + esc(C().paydayHeading || "") + "</h2><p>" + rich(payday) + "</p></div>";
     return html;
+  }
+  /* Same content as payButton's bank card, but with a secondary outlined button so it does not compete with "Send code". */
+  function bankCard(b) {
+    var url = lang() === "es" ? (cfg().paymentFormUrlEs || cfg().paymentFormUrl) : cfg().paymentFormUrl;
+    var text = (b && b.text) || C().bankStep || "";
+    return '<div class="card bank-card"><p>' + rich(text) + "</p>" +
+      (url ? '<a class="btn2 wide bank-btn" href="' + esc(url) + '">' + esc(C().openForm || "") + " →</a>" : "") +
+      (b && b.note ? '<p class="muted bank-note">' + rich(b.note) + "</p>" : "") + "</div>";
   }
   function timeline() {
     var weekMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
@@ -843,7 +874,12 @@
     var title = id === "schedule" ? weeklyName() : p.title;
     var head = '<h1 class="v4-title">' + esc(title) + "</h1>" + (p.lede ? '<p class="v4-lede">' + esc(p.lede) + "</p>" : "");
     if (id === "schedule") return head + '<div id="wa-root"></div><div class="rules">' + blocks(p.blocks) + "</div>";
-    if (id === "payment") return head + timeline() + blocks(p.blocks);
+    if (id === "payment") {
+      /* Move the bank / direct-deposit block up, directly under the pay-lookup buttons; the timeline estimate goes below it. */
+      var bankBlocks = (p.blocks || []).filter(function (b) { return b && (b.type === "pay" || b.type === "bank"); });
+      var restBlocks = (p.blocks || []).filter(function (b) { return !(b && (b.type === "pay" || b.type === "bank")); });
+      return head + '<div id="pay-lookup"></div>' + bankBlocks.map(bankCard).join("") + timeline() + blocks(restBlocks);
+    }
     if (id === "pickup" && pickupApi()) return pickupApi().render();
     if (id === "pickup") return head + notices("pickup") + blocks(p.blocks);
     if (id === "pod" || id === "onboarding") return head + pudoEntry(id) + blocks(p.blocks);
@@ -862,6 +898,9 @@
     });
     if (pageId() === "schedule" && window.DEL_AVAILABILITY) {
       window.DEL_AVAILABILITY.mount(document.getElementById("wa-root"), lang());
+    }
+    if (pageId() === "payment" && window.DEL_PAY_LOOKUP) {
+      window.DEL_PAY_LOOKUP.mount(document.getElementById("pay-lookup"), lang());
     }
     if (pageId() === "exception") bindException();
     if (pageId() === "pudo") bindPudo();
