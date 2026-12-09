@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#172B45">
+  <title>Pay &amp; Bank Info · Preview</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/v5/v5.css?v=20261207p13">
+  <link rel="stylesheet" href="assets/v5/pay-lookup.css?v=20261207p13">
+  <style>
+    .pv-banner { margin: 0; padding: 4px 16px; text-align: center; font: 650 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .04em; color: #667085; background: #EEF2F6; }
+  </style>
+</head>
+<body data-page="payment">
+  <p class="pv-banner">Preview</p>
+  <div id="app"></div>
+  <noscript>
+    <div class="noscript">
+      <p><strong>DEL × SpeedX FAY Driver Center</strong></p>
+      <p>Turn on JavaScript to read these instructions.</p>
+      <p>Active JavaScript para leer estas instrucciones.</p>
+    </div>
+  </noscript>
+  <script src="assets/config.js?v=10"></script>
+  <script src="assets/announcements.js?v=2"></script>
+  <script src="assets/schedule-links.js?v=2"></script>
+  <script src="v3/settings.js?v=2"></script>
+  <script src="assets/availability-config.js?v=7"></script>
+  <script src="assets/content.js?v=13"></script>
+  <script src="assets/v5/pudo-content.js?v=20261206v8"></script>
+  <script src="assets/v5/pickup-content.js?v=20261206v8"></script>
+  <script src="assets/v5/pickup-page.js?v=20261206v8"></script>
+  <script src="assets/v5/pay-lookup.js?v=20261207p13"></script>
+  <script src="assets/v5/app.js?v=20261207p13"></script>
+  <script>
+    (function () {
+      var HOME = "index-preview.html?v=20261209c";
+      var LOOKUP = "[Payment / Pay Lookup]\nSpeedX-FAY driver.\nI worked this period but cannot view my pay.\nFull name: \nPhone: ";
+      var NONE = "[Payment / No Statement]\nSpeedX-FAY driver.\nNo pay statement was found for my email.\nFull name: \nPhone: ";
+      function wa(text) { return "https://wa.me/15558754974?text=" + encodeURIComponent(text); }
+      function retarget(sel, href) {
+        var a = document.querySelector(sel);
+        if (a && a.getAttribute("href") !== href) a.setAttribute("href", href);
+      }
+      function patch() {
+        retarget("#app a.pl-wa-btn", wa(LOOKUP));
+        retarget("#app a.pl-nf-wa", wa(NONE));
+        document.querySelectorAll("#app a[href='index.html'], #app a[href^='index.html?']").forEach(function (a) {
+          if (a.getAttribute("href") !== HOME) a.setAttribute("href", HOME);
+        });
+      }
+      var root = document.getElementById("app");
+      new MutationObserver(patch).observe(root, { childList: true, subtree: true });
+      patch();
+    })();
+  </script>
+</body>
+</html>
