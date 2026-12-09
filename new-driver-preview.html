@@ -139,11 +139,7 @@
       var PLAY = "https://play.google.com/store/apps/details?id=com.speedx.drivers&pcampaignid=web_share";
       var FORM = "https://is.gd/AKMsfH";
       var WA_NUM = "15558754974";
-      var WA_TEXT = {
-        en: "[New Driver - Onboarding Complete]\nSpeedX-FAY new driver. I have completed all 5 onboarding steps.\nFull name: \nPhone: ",
-        es: "[Nuevo conductor - Registro completo]\nNuevo conductor SpeedX-FAY. Completé los 5 pasos de registro.\nNombre completo: \nTeléfono: ",
-        zh: "【新司机-入职完成】\nSpeedX-FAY 新司机，5 个入职步骤已全部完成。\n姓名：\n电话："
-      };
+      var WA_TEXT = "[New Driver - Onboarding Complete]\nSpeedX-FAY new driver. I have completed all 5 onboarding steps.\nFull name: \nPhone: ";
       var ICONS = {
         clip: '<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
         down: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
@@ -217,7 +213,7 @@
         document.querySelectorAll("#langs button").forEach(function (b) {
           b.setAttribute("aria-pressed", b.getAttribute("data-lang") === code ? "true" : "false");
         });
-        document.getElementById("wa").href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(WA_TEXT[code]);
+        document.getElementById("wa").href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(WA_TEXT);
         var hs = hrefs(code);
         document.getElementById("steps").innerHTML = COPY[code].steps.map(function (row, i) {
           var ext = external(i) ? ' target="_blank" rel="noopener noreferrer"' : "";
