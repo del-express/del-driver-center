@@ -195,7 +195,7 @@
         return /iPad|iPhone|iPod/.test(navigator.userAgent) ? IOS : PLAY;
       }
       function sopUrl(code) {
-        return "guide/DEL-FAY-Driver-Guide-" + (code === "zh" ? "ZH" : code === "es" ? "ES" : "EN") + ".pdf";
+        return "pod.html?lang=" + code;
       }
       function svg(path) {
         return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + "</svg>";
@@ -203,7 +203,7 @@
       function hrefs(code) {
         return [FORM, appUrl(), bankUrl(code) || "https://del-express.github.io/del-driver-payment-info/", "schedule.html?lang=" + code, sopUrl(code)];
       }
-      function external(i) { return i !== 3; }
+      function external(i) { return i !== 3 && i !== 4; }
       function draw(code) {
         document.documentElement.lang = code === "zh" ? "zh-Hans" : code;
         document.querySelectorAll(".t").forEach(function (el) { el.textContent = el.getAttribute("data-" + code); });
