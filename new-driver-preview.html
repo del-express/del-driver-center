@@ -75,6 +75,16 @@
     .grow { flex: 1; min-width: 0; }
     .grow b { display: block; font-size: 15px; line-height: 1.2; font-weight: 700; }
     .grow span { display: block; margin-top: 1px; font-size: 12px; line-height: 1.25; color: var(--muted); }
+.code {
+  display: inline-flex; align-items: center; gap: 3px;
+  margin: 0; padding: 0 4px; border: 0; border-radius: 4px;
+  background: #F2F4F7; color: var(--navy);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px; font-weight: 750; letter-spacing: .04em; line-height: 1.3;
+  vertical-align: baseline;
+}
+.code svg { width: 12px; height: 12px; }
+.code.is-copied { background: #DCFCE7; color: #15803D; }
     .chev { color: #98A2B3; flex: 0 0 auto; }
     .chev svg { width: 18px; height: 18px; }
     .ready { margin: 12px 2px 8px; }
@@ -135,12 +145,15 @@
         cal: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
         book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'
       };
+      var CODE = "GNXQ";
+      var COPY_LBL = { en: "Copy register code", es: "Copiar código de registro", zh: "复制注册码" };
+      var COPIED = { en: "Copied", es: "Copiado", zh: "已复制" };
       var COPY = {
         en: {
           back: "Back to Driver Center",
           steps: [
             ["01. Complete Onboarding", "Driver information & W-9", "clip"],
-            ["02. Download APP", "Download RouteRunner", "down"],
+            ["02. Download APP", "Download RouteRunner · Register code: ", "down"],
             ["03. Set Up Direct Deposit", "Complete your banking information", "bank"],
             ["04. Weekly Schedule", "Submit your weekly availability", "cal"],
             ["05. Driver SOP", "Review delivery rules & procedures", "book"]
@@ -150,7 +163,7 @@
           back: "Volver al Centro de conductores",
           steps: [
             ["01. Completar el ingreso", "Información del conductor y W-9", "clip"],
-            ["02. Descargar la app", "Descargar RouteRunner", "down"],
+            ["02. Descargar la app", "Descargar RouteRunner · Código de registro: ", "down"],
             ["03. Configurar el depósito directo", "Complete su información bancaria", "bank"],
             ["04. Horario semanal", "Envíe su disponibilidad semanal", "cal"],
             ["05. SOP del conductor", "Revise las reglas y los procedimientos", "book"]
@@ -160,7 +173,7 @@
           back: "返回司机中心",
           steps: [
             ["01. 完成入职", "司机资料和 W-9", "clip"],
-            ["02. 下载 APP", "下载 RouteRunner", "down"],
+            ["02. 下载 APP", "下载 RouteRunner · 注册码：", "down"],
             ["03. 设置直接存款", "填写银行信息", "bank"],
             ["04. 每周排班", "提交每周可出勤时间", "cal"],
             ["05. 司机 SOP", "查看派送规则和流程", "book"]
@@ -203,8 +216,28 @@
         var hs = hrefs(code);
         document.getElementById("steps").innerHTML = COPY[code].steps.map(function (row, i) {
           var ext = external(i) ? ' target="_blank" rel="noopener noreferrer"' : "";
-          return '<a class="step" href="' + hs[i] + '"' + ext + '><span class="ic">' + svg(ICONS[row[2]]) + '</span><span class="grow"><b>' + row[0] + "</b><span>" + row[1] + '</span></span><span class="chev">' + svg('<path d="m9 18 6-6-6-6"/>') + "</span></a>";
+          var sub = row[1];
+          if (i === 1) {
+            sub += '<button type="button" class="code" data-copy="' + CODE + '" aria-label="' + COPY_LBL[code] + '">' + CODE + "</button>";
+          }
+          return '<a class="step" href="' + hs[i] + '"' + ext + '><span class="ic">' + svg(ICONS[row[2]]) + '</span><span class="grow"><b>' + row[0] + "</b><span>" + sub + '</span></span><span class="chev">' + svg('<path d="m9 18 6-6-6-6"/>') + "</span></a>";
         }).join("");
+        var copyBtn = document.querySelector("[data-copy]");
+        if (copyBtn) copyBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var done = function () {
+            copyBtn.classList.add("is-copied");
+            copyBtn.setAttribute("aria-label", COPIED[code]);
+            setTimeout(function () {
+              copyBtn.classList.remove("is-copied");
+              copyBtn.setAttribute("aria-label", COPY_LBL[code]);
+            }, 1200);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(CODE).then(done, function () {});
+          }
+        });
       }
       document.getElementById("langs").addEventListener("click", function (e) {
         var b = e.target.closest("[data-lang]");
