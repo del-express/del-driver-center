@@ -2,73 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="format-detection" content="telephone=no">
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#172B45">
-  <title>DEL × SpeedX FAY Driver Center · Preview</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="assets/v5/v5.css?v=20261207p13">
-  <style>
-    .pv-banner { margin: 0; padding: 4px 16px; text-align: center; font: 650 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .04em; color: #667085; background: #EEF2F6; }
-  </style>
+  <meta http-equiv="refresh" content="0; url=index.html">
+  <link rel="canonical" href="index.html">
+  <title>DEL × SpeedX FAY Driver Center</title>
+  <script>location.replace("index.html" + (location.search || "") + (location.hash || ""));</script>
 </head>
-<body data-page="home">
-  <p class="pv-banner">Preview</p>
-  <div id="app"></div>
-  <noscript>
-    <div class="noscript">
-      <p><strong>DEL × SpeedX FAY Driver Center</strong></p>
-      <p>Turn on JavaScript to read these instructions.</p>
-      <p>Active JavaScript para leer estas instrucciones.</p>
-    </div>
-  </noscript>
-  <script src="assets/config.js?v=10"></script>
-  <script src="assets/announcements.js?v=2"></script>
-  <script src="assets/schedule-links.js?v=2"></script>
-  <script src="v3/settings.js?v=2"></script>
-  <script src="assets/availability-config.js?v=7"></script>
-  <script src="assets/content.js?v=13"></script>
-  <script src="assets/v5/pudo-content.js?v=20261206v8"></script>
-  <script src="assets/v5/pickup-content.js?v=20261206v8"></script>
-  <script src="assets/v5/pickup-page.js?v=20261206v8"></script>
-  <script src="assets/v5/app.js?v=20261207p13"></script>
-  <script>
-    (function () {
-      var V = "20261209c";
-      var HOME = "index-preview.html?v=" + V;
-      var PAY = "payment-preview.html?v=" + V;
-      var ND = "new-driver-preview.html?v=" + V;
-      var LABEL = {
-        en: "New Drivers? Start here",
-        es: "¿Conductores nuevos? Empiece aquí",
-        zh: "新司机？从这里开始"
-      };
-      function lang() {
-        var b = document.querySelector("#app .v4-lang button[aria-pressed='true']");
-        return (b && b.getAttribute("data-lang")) || "en";
-      }
-      function retarget(a, next) {
-        if (a.getAttribute("href") !== next) a.setAttribute("href", next);
-      }
-      function patch() {
-        var apply = document.querySelector("#app a.apply");
-        if (apply) {
-          retarget(apply, ND);
-          apply.removeAttribute("target");
-          apply.removeAttribute("rel");
-          var span = apply.querySelector("span");
-          var text = (LABEL[lang()] || LABEL.en) + " →";
-          if (span && span.textContent !== text) span.textContent = text;
-        }
-        document.querySelectorAll("#app a[href='payment.html'], #app a[href^='payment.html?']").forEach(function (a) { retarget(a, PAY); });
-        document.querySelectorAll("#app a[href='index.html'], #app a[href^='index.html?']").forEach(function (a) { retarget(a, HOME); });
-      }
-      var root = document.getElementById("app");
-      new MutationObserver(patch).observe(root, { childList: true, subtree: true });
-      patch();
-    })();
-  </script>
+<body>
+  <p><a href="index.html">DEL × SpeedX FAY Driver Center</a></p>
 </body>
 </html>

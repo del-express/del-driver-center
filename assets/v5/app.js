@@ -89,7 +89,7 @@
     return null;
   }
   function applyLabel() {
-    return { en: "Fill the onboarding application", es: "Llenar la solicitud de ingreso", zh: "填写入职申请表" }[lang()];
+    return { en: "New Drivers? Start here", es: "¿Conductores nuevos? Empiece aquí", zh: "新司机？从这里开始" }[lang()];
   }
   function centerName() {
     return { en: "FAY Driver Center", es: "Centro de conductores FAY", zh: "FAY 司机中心" }[lang()];
@@ -211,7 +211,7 @@
     var wa = (cfg().support || {}).whatsapp || "";
     var pair = '<div class="pair">' +
       (wa ? waSupportLink("wa", wa) : "") +
-      '<a class="apply" href="https://is.gd/AKMsfH" target="_blank" rel="noopener noreferrer"><span>' + esc(applyLabel()) + " →</span></a></div>";
+      '<a class="apply" href="new-driver.html"><span>' + esc(applyLabel()) + " →</span></a></div>";
     var hours = '<section class="hours"><h2>' + esc(c.hoursTitle || "") + '</h2><div class="hour-row">' + slots.map(function (item, i) {
       return '<div class="hour"><div class="when">' + icon(i === 0 ? "sun" : "moon") + esc(item.label || "") + '</div><div class="time">' + esc(item.time || "") + "</div></div>";
     }).join("") + "</div></section>";

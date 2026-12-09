@@ -309,7 +309,7 @@
   var CHAT_ICON = '<svg class="pl-chat" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
   /* Step 1 support button under the divider: full-width green, chat icon + label + arrow, same wa.me link as home. */
   function step1WaButton(t) {
-    var wa = (((window.DEL_CONFIG || {}).support || {}).whatsapp) || "";
+    var wa = "https://wa.me/15558754974?text=" + encodeURIComponent("[Payment Question]\nI have a payment question.\nFull name: \nPhone: ");
     if (!wa) return "";
     return '<a class="pl-wa-btn" href="' + esc(wa) + '" target="_blank" rel="noopener noreferrer">' + CHAT_ICON +
       '<span>' + esc(t.contactWa) + '</span><span class="pl-wa-arrow" aria-hidden="true">→</span></a>';
@@ -317,7 +317,7 @@
 
   /* Same WhatsApp driver-support button as the home page (same markup/classes, same link from DEL_CONFIG.support.whatsapp). */
   function waSupportButton() {
-    var wa = (((window.DEL_CONFIG || {}).support || {}).whatsapp) || "";
+    var wa = "https://wa.me/15558754974?text=" + encodeURIComponent("[Payment Question]\nI have a payment question.\nFull name: \nPhone: ");
     if (!wa) return "";
     var t = {
       en: ["Contact Driver Support", "Chat with us on WhatsApp"],
