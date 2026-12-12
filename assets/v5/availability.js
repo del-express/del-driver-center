@@ -44,7 +44,10 @@
       instruct: "Tap one option for each day. Select OFF if you cannot work.",
       fillLabel: "Set the same quantity for all days",
       progress: "{n}/{t} completed",
-      missingDays: "Not filled: {d}"
+      missingDays: "Not filled: {d}",
+      commitTitle: "Schedule Commitment", commitSub: "Required before submitting your availability.",
+      commitText: "I understand that submitting my weekly schedule is a commitment to work on the selected days. Route assignments are based on operational needs. No-shows or last-minute cancellations may affect my future scheduling priority. Unexcused no-shows may result in a relocation driver fee being charged to me.",
+      needCommit: "Please check the Schedule Commitment box before submitting."
     },
     es: {
       kicker: "DEL × SpeedX · FAY", title: "Disponibilidad semanal", sub: "Seleccione cuántos paquetes puede entregar cada día",
@@ -83,7 +86,10 @@
       instruct: "Toque una opción para cada día. Elija LIBRE si no puede trabajar.",
       fillLabel: "Ponga la misma cantidad para todos los días",
       progress: "{n}/{t} completados",
-      missingDays: "Sin elegir: {d}"
+      missingDays: "Sin elegir: {d}",
+      commitTitle: "Compromiso de horario", commitSub: "Obligatorio antes de enviar su disponibilidad.",
+      commitText: "Entiendo que enviar mi horario semanal es un compromiso de trabajar los días seleccionados. La asignación de rutas depende de las necesidades operativas. Las ausencias o cancelaciones de último momento pueden afectar mi prioridad en la programación futura. Las ausencias injustificadas pueden resultar en un cargo por el conductor de reemplazo (relocation driver).",
+      needCommit: "Marque la casilla de Compromiso de horario antes de enviar."
     },
     zh: {
       kicker: "DEL × SpeedX · FAY", title: "每周排班", sub: "选择您每天能送多少件",
@@ -122,7 +128,10 @@
       instruct: "每天点一个选项。不能出勤就选休息。",
       fillLabel: "所有日期设成同一个件数",
       progress: "已完成 {n}/{t}",
-      missingDays: "还没选：{d}"
+      missingDays: "还没选：{d}",
+      commitTitle: "排班承诺", commitSub: "提交可出勤时间前必须勾选。",
+      commitText: "我明白，提交每周排班即表示承诺在所选日期出勤。路线安排以运营需要为准。缺勤或临时取消可能会影响我之后的排班优先级。无故不来可能会被收取调派替班司机的费用。",
+      needCommit: "请先勾选「排班承诺」再提交。"
     }
   };
   // Server error codes → localized text. The server's generic identity message is
@@ -144,7 +153,7 @@
       locked_record: "要修改这份排班，请联系 WhatsApp 客服。" }
   };
 
-  var S = { lang: "en", payload: null, selected: null, load: "idle", picks: {}, name: "", phone: "", pin: "", err: "", missing: {}, sending: false, done: null, refreshing: false, refreshFail: false, stamp: 0, pending: null, changed: false };
+  var S = { lang: "en", payload: null, selected: null, load: "idle", picks: {}, name: "", phone: "", pin: "", err: "", missing: {}, sending: false, done: null, refreshing: false, refreshFail: false, stamp: 0, pending: null, changed: false, commit: false, commitMiss: false };
   var root = null;
 
   function cfg() { return window.DEL_AVAILABILITY_CONFIG || {}; }
@@ -347,6 +356,8 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
     var keys = editableKeys(w);
     keys.forEach(function (k) { if (!S.picks[k]) S.missing[k] = true; });
     if (Object.keys(S.missing).length) { S.err = missingLine(attachMeta(w), x); return draw(); }
+    if (!S.commit) { S.err = x.needCommit; S.commitMiss = true; draw(); var cb = root.querySelector("#waCommit"); if (cb) { try { cb.focus({ preventScroll: true }); } catch (e) {} var card = root.querySelector(".wa-commit"); if (card && card.scrollIntoView) card.scrollIntoView({ block: "center", behavior: "smooth" }); } return; }
+    S.commitMiss = false;
     var hp = root.querySelector('input[name="company"]');
     var days = {};
     KEYS.forEach(function (k) { days[k] = keys.indexOf(k) >= 0 ? S.picks[k] : ""; });
@@ -505,9 +516,17 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
     keys.forEach(function (k) { if (S.picks[k]) filled++; });
     var gap = (filled && filled < keys.length) ? missingLine(w, x) : "";
     var alertText = S.err || gap;
+    /* Schedule Commitment: required checkbox before submitting. Not sent to the backend. */
+    html += '<div class="wa-commit' + (S.commitMiss && !S.commit ? " is-missing" : "") + '">' +
+      '<div class="wa-commit-title" id="waCommitTitle">' + esc(x.commitTitle) + "</div>" +
+      '<div class="wa-commit-sub">' + esc(x.commitSub) + "</div>" +
+      '<label class="wa-commit-row" for="waCommit"><input type="checkbox" id="waCommit" name="commitment"' + (S.commit ? " checked" : "") +
+      ' aria-describedby="waCommitTitle"><span class="wa-commit-box" aria-hidden="true">' + CHECK + '</span><span class="wa-commit-text">' + esc(x.commitText) + "</span></label>" +
+      "</div>";
     html += '<div class="wa-submit-bar">' +
       (alertText ? '<p class="wa-err" role="alert">' + waText(alertText) + "</p>" : "") +
-      '<button class="wa-submit" type="submit"' + (S.sending ? " disabled" : "") + ">" + esc(S.sending ? x.sending : x.submit) + "</button></div></form>" +
+      (S.commit || alertText === x.needCommit ? "" : '<p class="wa-commit-hint">' + esc(x.needCommit) + "</p>") +
+      '<button class="wa-submit" type="submit"' + (S.sending || !S.commit ? " disabled" : "") + (S.commit ? "" : ' aria-disabled="true"') + ">" + esc(S.sending ? x.sending : x.submit) + "</button></div></form>" +
       helpBlock(w) + backupLink(w);
     return html;
   }
@@ -569,17 +588,24 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
         var extTo = externalUrlFor(picked);
         if (extTo) { location.assign(extTo); return; }
         S.selected = act === "pick-this" ? "this" : "next";
-        S.err = ""; S.picks = {}; S.missing = {}; S.done = null;
+        S.err = ""; S.picks = {}; S.missing = {}; S.done = null; S.commit = false; S.commitMiss = false;
         window.scrollTo(0, 0);
         draw();
         return;
       }
-      if (act === "back") { S.selected = null; S.done = null; S.err = ""; S.picks = {}; S.missing = {}; draw(); return; }
+      if (act === "back") { S.selected = null; S.done = null; S.err = ""; S.picks = {}; S.missing = {}; S.commit = false; S.commitMiss = false; draw(); return; }
       if (act === "retry") load();
     });
     root.addEventListener("input", function (e) {
       var n = e.target.name;
       if (n === "fullName") S.name = e.target.value; else if (n === "phone") S.phone = e.target.value; else if (n === "pin") S.pin = e.target.value;
+    });
+    root.addEventListener("change", function (e) {
+      if (e.target && e.target.id === "waCommit") {
+        S.commit = !!e.target.checked;
+        if (S.commit) { S.commitMiss = false; if (S.err === t().needCommit) S.err = ""; }
+        var y = window.scrollY; draw(); window.scrollTo(0, y);
+      }
     });
     root.addEventListener("submit", function (e) { e.preventDefault(); if (!S.sending) send(); });
   }
