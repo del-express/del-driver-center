@@ -567,7 +567,7 @@
       es: "Llenar la solicitud de ingreso",
       zh: "填写入职申请表"
     }[lang];
-    return '<a class="btn" href="https://is.gd/AKMsfH" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
+    return '<a class="btn" href="https://caker2000.github.io/del-driver-onboarding/" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
   }
 
   function renderHome() {

@@ -152,7 +152,7 @@
     var wa = (cfg().support || {}).whatsapp || "";
     var pair = '<div class="pair">' +
       (wa ? '<a class="wa" href="' + esc(wa) + '" target="_blank" rel="noopener noreferrer">' + WA + "<span>" + esc(c.whatsapp || "WhatsApp") + "</span></a>" : "") +
-      '<a class="apply" href="https://is.gd/AKMsfH" target="_blank" rel="noopener noreferrer"><span>' + esc(applyLabel()) + " →</span></a></div>";
+      '<a class="apply" href="https://caker2000.github.io/del-driver-onboarding/" target="_blank" rel="noopener noreferrer"><span>' + esc(applyLabel()) + " →</span></a></div>";
     var hours = '<section class="hours"><h2>' + esc(c.hoursTitle || "") + '</h2><div class="hour-row">' + slots.map(function (item, i) {
       return '<div class="hour"><div class="when">' + icon(i === 0 ? "sun" : "moon") + esc(item.label || "") + '</div><div class="time">' + esc(item.time || "") + "</div></div>";
     }).join("") + "</div></section>";

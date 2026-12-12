@@ -211,7 +211,7 @@
     var wa = (cfg().support || {}).whatsapp || "";
     var pair = '<div class="pair">' +
       (wa ? waSupportLink("wa", wa) : "") +
-      '<a class="apply" href="new-driver.html"><span>' + esc(applyLabel()) + " →</span></a></div>";
+      '<a class="apply" href="new-driver.html?v=20261212a"><span>' + esc(applyLabel()) + " →</span></a></div>";
     var hours = '<section class="hours"><h2>' + esc(c.hoursTitle || "") + '</h2><div class="hour-row">' + slots.map(function (item, i) {
       return '<div class="hour"><div class="when">' + icon(i === 0 ? "sun" : "moon") + esc(item.label || "") + '</div><div class="time">' + esc(item.time || "") + "</div></div>";
     }).join("") + "</div></section>";
