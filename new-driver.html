@@ -16,6 +16,8 @@
       --line: #EAECF0;
       --blue: #1570EF;
       --blue-bg: #E8F1FF;
+      --green: #039855;
+      --green-bg: #D1FADF;
       --wa: #128C7E;
       --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
     }
@@ -24,75 +26,93 @@
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; }
     .top {
-      display: flex; align-items: center; gap: 8px;
-      padding: 8px 16px 6px;
-      padding-top: calc(8px + env(safe-area-inset-top));
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 12px 2px;
+      padding-top: calc(6px + env(safe-area-inset-top));
     }
     .back {
-      width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
-      color: var(--navy); border-radius: 10px;
+      width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+      color: var(--navy); border-radius: 8px;
     }
-    .back svg { width: 22px; height: 22px; }
-    .brand { flex: 1; font-size: 16px; font-weight: 750; letter-spacing: -.02em; color: var(--navy); }
+    .back svg { width: 20px; height: 20px; }
+    .brand { flex: 1; font-size: 15px; font-weight: 750; letter-spacing: -.02em; color: var(--navy); }
     .langs { display: flex; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 2px; }
     .langs button {
-      min-width: 36px; min-height: 32px; border: 0; background: transparent;
-      color: var(--muted); font-size: 13px; font-weight: 700; border-radius: 8px; padding: 0 6px;
+      min-width: 32px; min-height: 26px; border: 0; background: transparent;
+      color: var(--muted); font-size: 12px; font-weight: 700; border-radius: 7px; padding: 0 5px;
     }
     .langs button[aria-pressed="true"] { background: var(--navy); color: #fff; }
-    main { padding: 4px 16px calc(12px + env(safe-area-inset-bottom)); max-width: 480px; margin: 0 auto; }
+    main { padding: 4px 12px 10px; max-width: 480px; margin: 0 auto; }
     .hero {
-      background: var(--navy); color: #fff; border-radius: 16px;
-      padding: 16px 16px 14px; margin-bottom: 12px;
+      position: relative; background: var(--navy); color: #fff; border-radius: 16px;
+      padding: 12px 12px 11px;
     }
-    .hero h1 { margin: 0; font-size: 26px; line-height: 1.15; font-weight: 750; letter-spacing: -.02em; }
-    .hero p { margin: 4px 0 0; font-size: 14px; line-height: 1.35; color: rgba(255,255,255,.82); }
+    .hero-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .hero h1 { margin: 0; font-size: 22px; line-height: 1.15; font-weight: 750; letter-spacing: -.02em; }
+    .hero .lead { margin: 2px 0 0; font-size: 13px; line-height: 1.3; color: rgba(255,255,255,.84); }
+    .truck { width: 26px; height: 26px; flex: 0 0 auto; margin-top: 1px; color: rgba(255,255,255,.92); }
+    .clock {
+      display: flex; align-items: center; gap: 4px; margin-top: 6px;
+      font-size: 12px; line-height: 1.2; color: rgba(255,255,255,.72); font-weight: 600;
+    }
+    .clock svg { width: 13px; height: 13px; }
+    .prog { margin-top: 10px; }
+    .prog-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; }
+    .prog-row b { font-size: 13px; font-weight: 750; letter-spacing: .01em; }
+    .bar { height: 3px; margin-top: 6px; border-radius: 99px; background: rgba(255,255,255,.2); overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 0; background: #fff; border-radius: 99px; }
     .sec {
-      display: flex; align-items: center; margin: 0 0 8px;
-      font-size: 15px; font-weight: 750;
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin: 10px 2px 6px; font-size: 15px; font-weight: 750;
     }
-    .sec::after { content: ""; flex: 1; height: 1px; margin-left: 10px; background: #E4E7EC; }
-    .steps { display: flex; flex-direction: column; gap: 8px; }
+    .sec span { font-size: 12px; font-weight: 650; color: var(--muted); }
+    .steps { display: flex; flex-direction: column; gap: 6px; }
     .step {
-      display: flex; align-items: center; gap: 10px; min-height: 56px;
-      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-      padding: 8px 10px 8px 8px;
+      display: flex; align-items: center; gap: 2px;
+      min-height: 48px; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      padding: 4px 4px 4px 5px;
+    }
+    .go {
+      flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px;
+      padding: 2px 2px 2px 1px; border-radius: 10px;
       -webkit-tap-highlight-color: transparent;
     }
-    .step:active { transform: scale(.985); }
+    .go:active { opacity: .72; }
     .ic {
-      width: 36px; height: 36px; flex: 0 0 auto; border-radius: 10px;
+      width: 32px; height: 32px; flex: 0 0 auto; border-radius: 9px;
       background: var(--blue-bg); color: var(--blue);
       display: flex; align-items: center; justify-content: center;
     }
-    .ic svg { width: 20px; height: 20px; }
+    .ic svg { width: 18px; height: 18px; }
+    .step.is-done .ic { background: var(--green-bg); color: var(--green); }
     .grow { flex: 1; min-width: 0; }
-    .grow b { display: block; font-size: 15px; line-height: 1.2; font-weight: 700; }
-    .grow span { display: block; margin-top: 1px; font-size: 12px; line-height: 1.25; color: var(--muted); }
-.code {
-  display: inline-flex; align-items: center; gap: 3px;
-  margin: 0; padding: 0 4px; border: 0; border-radius: 4px;
-  background: #F2F4F7; color: var(--navy);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 13px; font-weight: 750; letter-spacing: .04em; line-height: 1.3;
-  vertical-align: baseline;
-}
-.code svg { width: 12px; height: 12px; }
-.code.is-copied { background: #DCFCE7; color: #15803D; }
-    .chev { color: #98A2B3; flex: 0 0 auto; }
-    .chev svg { width: 18px; height: 18px; }
-    .ready { margin: 12px 2px 8px; }
-    .ready b { display: block; font-size: 15px; }
-    .ready span { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
-    .wa {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 48px; border-radius: 12px; background: var(--wa); color: #fff;
-      font-size: 16px; font-weight: 750;
+    .grow b { display: block; font-size: 13.5px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+    .grow span { display: block; margin-top: 1px; font-size: 11px; line-height: 1.25; color: var(--muted); }
+    .chev { color: var(--blue); flex: 0 0 auto; display: flex; }
+    .chev svg { width: 16px; height: 16px; }
+    .tick {
+      width: 32px; height: 36px; flex: 0 0 auto; border: 0; background: transparent; padding: 0;
+      display: flex; align-items: center; justify-content: center;
       -webkit-tap-highlight-color: transparent;
     }
-    .wa svg { width: 20px; height: 20px; }
+    .tick i {
+      width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #D0D5DD; background: #fff;
+      display: flex; align-items: center; justify-content: center; color: transparent;
+    }
+    .tick svg { width: 12px; height: 12px; }
+    .tick[aria-pressed="true"] i { background: var(--green); border-color: var(--green); color: #fff; }
+    .tick:focus-visible i { outline: 2px solid var(--navy); outline-offset: 2px; }
+    .ready { margin: 8px 2px 6px; }
+    .ready b { display: block; font-size: 14px; line-height: 1.2; }
+    .ready span { display: block; margin-top: 1px; font-size: 12px; line-height: 1.3; color: var(--muted); }
+    .wa {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; border-radius: 12px; background: var(--wa); color: #fff;
+      font-size: 15px; font-weight: 750;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .wa svg { width: 18px; height: 18px; }
     .wa:active { filter: brightness(.94); }
-    .foot { margin: 8px 0 0; text-align: center; font-size: 12px; color: #98A2B3; }
   </style>
 </head>
 <body>
@@ -101,7 +121,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
     </a>
     <div class="brand">DEL | SpeedX</div>
-    <div class="langs" role="group" id="langs">
+    <div class="langs" role="group" id="langs" aria-label="Language">
       <button type="button" data-lang="en">EN</button>
       <button type="button" data-lang="es">ES</button>
       <button type="button" data-lang="zh">中文</button>
@@ -109,25 +129,35 @@
   </header>
   <main>
     <section class="hero">
-      <h1 class="t" data-en="Welcome to DEL!" data-es="¡Bienvenido a DEL!" data-zh="欢迎加入 DEL！">Welcome to DEL!</h1>
-      <p class="t" data-en="Complete the steps to start delivering." data-es="Complete los pasos para empezar a repartir." data-zh="完成这些步骤后即可开始派送。">Complete the steps to start delivering.</p>
+      <div class="hero-row">
+        <div>
+          <h1 class="t" data-en="Welcome to DEL!" data-es="¡Bienvenido a DEL!" data-zh="欢迎加入 DEL！">Welcome to DEL!</h1>
+          <p class="lead t" data-en="Complete 5 steps to start delivering." data-es="Complete 5 pasos para empezar a repartir." data-zh="完成 5 步即可开始派送。">Complete 5 steps to start delivering.</p>
+        </div>
+        <svg class="truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+      </div>
+      <p class="clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="t" data-en="15 min · FAY Station" data-es="15 min · Estación FAY" data-zh="15 分钟 · FAY 站点">15 min · FAY Station</span></p>
+      <div class="prog">
+        <div class="prog-row"><span class="t" data-en="Your Progress" data-es="Su progreso" data-zh="您的进度">Your Progress</span><b id="count">0/5</b></div>
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+      </div>
     </section>
-    <h2 class="sec t" data-en="Onboarding Progress" data-es="Progreso de ingreso" data-zh="入职进度">Onboarding Progress</h2>
+    <h2 class="sec"><span class="t" data-en="Getting Started" data-es="Para empezar" data-zh="开始入职">Getting Started</span><span class="t" data-en="5 steps" data-es="5 pasos" data-zh="5 步">5 steps</span></h2>
     <div class="steps" id="steps"></div>
     <div class="ready">
       <b class="t" data-en="Ready to Start?" data-es="¿Listo para empezar?" data-zh="准备开始了吗？">Ready to Start?</b>
-      <span class="t" data-en="Complete all 5 steps and notify management." data-es="Complete los 5 pasos y avise a la gerencia." data-zh="完成全部 5 步后通知管理人员。">Complete all 5 steps and notify management.</span>
+      <span class="t" data-en="Complete all 5 steps and notify our team." data-es="Complete los 5 pasos y avise a nuestro equipo." data-zh="完成全部 5 步后通知我们的团队。">Complete all 5 steps and notify our team.</span>
     </div>
     <a class="wa" id="wa" href="https://wa.me/15558754974" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       <span class="t" data-en="Notify via WhatsApp" data-es="Avisar por WhatsApp" data-zh="通过 WhatsApp 通知">Notify via WhatsApp</span>
     </a>
-    <p class="foot t" data-en="Driver activation requires management approval." data-es="La activación del conductor requiere la aprobación de la gerencia." data-zh="司机开通需要管理人员批准。">Driver activation requires management approval.</p>
   </main>
   <script src="assets/config.js?v=10"></script>
   <script>
     (function () {
-      var KEY = "del-driver-lang";
+      var LANG_KEY = "del-driver-lang";
+      var DONE_KEY = "del-nd-done";
       var IOS = "https://apps.apple.com/us/app/routerunner-by-speedx/id6474380723";
       var PLAY = "https://play.google.com/store/apps/details?id=com.speedx.drivers&pcampaignid=web_share";
       var FORM = "https://caker2000.github.io/del-driver-onboarding/";
@@ -135,50 +165,65 @@
       var WA_TEXT = "[New Driver - Onboarding Complete]\nSpeedX-FAY new driver. I have completed all 5 onboarding steps.\nFull name: \nPhone: ";
       var ICONS = {
         clip: '<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
-        down: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+        phone: '<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',
         bank: '<path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4z"/>',
         cal: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
-        book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'
+        book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+        check: '<path d="M20 6 9 17l-5-5"/>'
       };
-      var CODE = "GNXQ";
-      var COPY_LBL = { en: "Copy register code", es: "Copiar código de registro", zh: "复制注册码" };
-      var COPIED = { en: "Copied", es: "Copiado", zh: "已复制" };
+      var CHEV = '<path d="m9 18 6-6-6-6"/>';
+      var MARK = {
+        en: ["Mark step done", "Step done"],
+        es: ["Marcar paso como hecho", "Paso hecho"],
+        zh: ["标为已完成", "已完成"]
+      };
       var COPY = {
         en: {
           back: "Back to Driver Center",
           steps: [
             ["01. Complete Onboarding", "Driver information & W-9", "clip"],
-            ["02. Download APP", "Download RouteRunner · Register code: ", "down"],
-            ["03. Set Up Direct Deposit", "Complete your banking information", "bank"],
-            ["04. Weekly Schedule", "Submit your weekly availability", "cal"],
-            ["05. Driver SOP", "Review delivery rules & procedures", "book"]
+            ["02. Download RouteRunner", "Register code: GNXQ", "phone"],
+            ["03. Set Up Direct Deposit", "Submit banking information", "bank"],
+            ["04. Weekly Schedule", "Submit your availability", "cal"],
+            ["05. Driver SOP", "Review delivery procedures", "book"]
           ]
         },
         es: {
           back: "Volver al Centro de conductores",
           steps: [
             ["01. Completar el ingreso", "Información del conductor y W-9", "clip"],
-            ["02. Descargar la app", "Descargar RouteRunner · Código de registro: ", "down"],
-            ["03. Configurar el depósito directo", "Complete su información bancaria", "bank"],
-            ["04. Horario semanal", "Envíe su disponibilidad semanal", "cal"],
-            ["05. SOP del conductor", "Revise las reglas y los procedimientos", "book"]
+            ["02. Descargar RouteRunner", "Código de registro: GNXQ", "phone"],
+            ["03. Configurar el depósito directo", "Envíe su información bancaria", "bank"],
+            ["04. Horario semanal", "Envíe su disponibilidad", "cal"],
+            ["05. SOP del conductor", "Revise los procedimientos de entrega", "book"]
           ]
         },
         zh: {
           back: "返回司机中心",
           steps: [
             ["01. 完成入职", "司机资料和 W-9", "clip"],
-            ["02. 下载 APP", "下载 RouteRunner · 注册码：", "down"],
-            ["03. 设置直接存款", "填写银行信息", "bank"],
-            ["04. 每周排班", "提交每周可出勤时间", "cal"],
-            ["05. 司机 SOP", "查看派送规则和流程", "book"]
+            ["02. 下载 RouteRunner", "注册码：GNXQ", "phone"],
+            ["03. 设置直接存款", "提交银行信息", "bank"],
+            ["04. 每周排班", "提交可出勤时间", "cal"],
+            ["05. 司机 SOP", "查看派送流程", "book"]
           ]
         }
       };
+      var done = loadDone();
+      function loadDone() {
+        try {
+          var raw = JSON.parse(localStorage.getItem(DONE_KEY) || "[]");
+          if (!raw || raw.length !== 5) return [false, false, false, false, false];
+          return raw.map(function (v) { return !!v; });
+        } catch (e) { return [false, false, false, false, false]; }
+      }
+      function saveDone() {
+        try { localStorage.setItem(DONE_KEY, JSON.stringify(done)); } catch (e) {}
+      }
       function lang() {
         var q = /(?:^|[?&])lang=(en|es|zh)/.exec(location.search);
-        if (q) { try { localStorage.setItem(KEY, q[1]); } catch (e) {} return q[1]; }
-        try { var s = localStorage.getItem(KEY); if (s === "es" || s === "zh") return s; } catch (e2) {}
+        if (q) { try { localStorage.setItem(LANG_KEY, q[1]); } catch (e) {} return q[1]; }
+        try { var s = localStorage.getItem(LANG_KEY); if (s === "es" || s === "zh") return s; } catch (e2) {}
         return "en";
       }
       function cfg() { return window.DEL_CONFIG || {}; }
@@ -189,16 +234,18 @@
       function appUrl() {
         return /iPad|iPhone|iPod/.test(navigator.userAgent) ? IOS : PLAY;
       }
-      function sopUrl(code) {
-        return "pod.html?lang=" + code;
+      function hrefs(code) {
+        return [FORM, appUrl(), bankUrl(code) || "https://del-express.github.io/del-driver-payment-info/", "schedule.html?lang=" + code, "pod.html?lang=" + code];
       }
+      function external(i) { return i !== 3 && i !== 4; }
       function svg(path) {
         return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + "</svg>";
       }
-      function hrefs(code) {
-        return [FORM, appUrl(), bankUrl(code) || "https://del-express.github.io/del-driver-payment-info/", "schedule.html?lang=" + code, sopUrl(code)];
+      function paintProgress() {
+        var n = done.filter(Boolean).length;
+        document.getElementById("count").textContent = n + "/5";
+        document.getElementById("bar").style.width = (n * 20) + "%";
       }
-      function external(i) { return i !== 3 && i !== 4; }
       function draw(code) {
         document.documentElement.lang = code === "zh" ? "zh-Hans" : code;
         document.querySelectorAll(".t").forEach(function (el) { el.textContent = el.getAttribute("data-" + code); });
@@ -210,34 +257,30 @@
         var hs = hrefs(code);
         document.getElementById("steps").innerHTML = COPY[code].steps.map(function (row, i) {
           var ext = external(i) ? ' target="_blank" rel="noopener noreferrer"' : "";
-          var sub = row[1];
-          if (i === 1) {
-            sub += '<button type="button" class="code" data-copy="' + CODE + '" aria-label="' + COPY_LBL[code] + '">' + CODE + "</button>";
-          }
-          return '<a class="step" href="' + hs[i] + '"' + ext + '><span class="ic">' + svg(ICONS[row[2]]) + '</span><span class="grow"><b>' + row[0] + "</b><span>" + sub + '</span></span><span class="chev">' + svg('<path d="m9 18 6-6-6-6"/>') + "</span></a>";
+          var on = done[i];
+          var icon = on ? ICONS.check : ICONS[row[2]];
+          var mark = MARK[code][on ? 1 : 0] + ": " + row[0];
+          return '<div class="step' + (on ? " is-done" : "") + '">' +
+            '<a class="go" href="' + hs[i] + '"' + ext + '><span class="ic">' + svg(icon) + '</span><span class="grow"><b>' + row[0] + "</b><span>" + row[1] + '</span></span><span class="chev">' + svg(CHEV) + "</span></a>" +
+            '<button type="button" class="tick" data-i="' + i + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + mark.replace(/"/g, "&quot;") + '"><i>' + svg(ICONS.check) + "</i></button></div>";
         }).join("");
-        var copyBtn = document.querySelector("[data-copy]");
-        if (copyBtn) copyBtn.addEventListener("click", function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-          var done = function () {
-            copyBtn.classList.add("is-copied");
-            copyBtn.setAttribute("aria-label", COPIED[code]);
-            setTimeout(function () {
-              copyBtn.classList.remove("is-copied");
-              copyBtn.setAttribute("aria-label", COPY_LBL[code]);
-            }, 1200);
-          };
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(CODE).then(done, function () {});
-          }
-        });
+        paintProgress();
       }
+      document.getElementById("steps").addEventListener("click", function (e) {
+        var btn = e.target.closest(".tick");
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var i = +btn.getAttribute("data-i");
+        done[i] = !done[i];
+        saveDone();
+        draw(lang());
+      });
       document.getElementById("langs").addEventListener("click", function (e) {
         var b = e.target.closest("[data-lang]");
         if (!b) return;
         var code = b.getAttribute("data-lang");
-        try { localStorage.setItem(KEY, code); } catch (err) {}
+        try { localStorage.setItem(LANG_KEY, code); } catch (err) {}
         var u = new URL(location.href);
         u.searchParams.set("lang", code);
         history.replaceState(null, "", u);
