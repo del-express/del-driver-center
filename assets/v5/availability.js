@@ -47,7 +47,9 @@
       missingDays: "Not filled: {d}",
       commitTitle: "Schedule Commitment", commitSub: "Required before submitting your availability.",
       commitText: "I understand that submitting my weekly schedule is a commitment to work on the selected days. Route assignments are based on operational needs. No-shows or last-minute cancellations may affect my future scheduling priority. Unexcused no-shows may result in a relocation driver fee being charged to me.",
-      needCommit: "Please check the Schedule Commitment box before submitting."
+      needCommit: "Please check the Schedule Commitment box before submitting.",
+      weekendTitle: "Weekend Availability Required",
+      weekendMsg: "You must be available to work at least one day on the weekend (Saturday or Sunday)."
     },
     es: {
       kicker: "DEL × SpeedX · FAY", title: "Disponibilidad semanal", sub: "Seleccione cuántos paquetes puede entregar cada día",
@@ -89,7 +91,9 @@
       missingDays: "Sin elegir: {d}",
       commitTitle: "Compromiso de horario", commitSub: "Obligatorio antes de enviar su disponibilidad.",
       commitText: "Entiendo que enviar mi horario semanal es un compromiso de trabajar los días seleccionados. La asignación de rutas depende de las necesidades operativas. Las ausencias o cancelaciones de último momento pueden afectar mi prioridad en la programación futura. Las ausencias injustificadas pueden resultar en un cargo por el conductor de reemplazo (relocation driver).",
-      needCommit: "Marque la casilla de Compromiso de horario antes de enviar."
+      needCommit: "Marque la casilla de Compromiso de horario antes de enviar.",
+      weekendTitle: "Disponibilidad de fin de semana requerida",
+      weekendMsg: "Debes estar disponible para trabajar al menos un día del fin de semana (sábado o domingo)."
     },
     zh: {
       kicker: "DEL × SpeedX · FAY", title: "每周排班", sub: "选择您每天能送多少件",
@@ -131,7 +135,9 @@
       missingDays: "还没选：{d}",
       commitTitle: "排班承诺", commitSub: "提交可出勤时间前必须勾选。",
       commitText: "我明白，提交每周排班即表示承诺在所选日期出勤。路线安排以运营需要为准。缺勤或临时取消可能会影响我之后的排班优先级。无故不来可能会被收取调派替班司机的费用。",
-      needCommit: "请先勾选「排班承诺」再提交。"
+      needCommit: "请先勾选「排班承诺」再提交。",
+      weekendTitle: "需要选择周末出勤",
+      weekendMsg: "您必须选择周六或周日至少一天出勤。"
     }
   };
   // Server error codes → localized text. The server's generic identity message is
@@ -141,16 +147,19 @@
       locked: "Too many attempts. Try again in 15 minutes or contact WhatsApp Support.", rate: "Too many submissions. Try again later.",
       wrong_week: "This page was out of date. It has been refreshed; check your answers and submit again.", busy: "Busy. Try again in a moment.",
       error: "Could not save. Try again.",
-      locked_record: "To change this schedule, contact WhatsApp Support." },
+      locked_record: "To change this schedule, contact WhatsApp Support.",
+      weekend: "You must be available to work at least one day on the weekend (Saturday or Sunday)." },
     es: { verify: "No pudimos verificar sus datos. Use el nombre completo y el teléfono que dio en el registro. Si sigue fallando, contacte al Soporte de WhatsApp.",
       locked: "Demasiados intentos. Intente en 15 minutos o contacte al Soporte de WhatsApp.", rate: "Demasiados envíos. Intente más tarde.",
       wrong_week: "La página estaba desactualizada. Ya se actualizó; revise sus respuestas y envíe otra vez.", busy: "Ocupado. Intente en un momento.",
       error: "No se pudo guardar. Intente otra vez.",
-      locked_record: "Para cambiar este horario, contacte al Soporte de WhatsApp." },
+      locked_record: "Para cambiar este horario, contacte al Soporte de WhatsApp.",
+      weekend: "Debes estar disponible para trabajar al menos un día del fin de semana (sábado o domingo)." },
     zh: { verify: "无法核实您的信息。请用入职时填的全名和电话号码。还是不行就联系 WhatsApp 客服。",
       locked: "尝试次数太多，请 15 分钟后再试，或联系 WhatsApp 客服。", rate: "提交次数太多，请稍后再试。",
       wrong_week: "页面已过期，已经刷新。请检查后重新提交。", busy: "系统忙，请稍后再试。", error: "保存失败，请再试一次。",
-      locked_record: "要修改这份排班，请联系 WhatsApp 客服。" }
+      locked_record: "要修改这份排班，请联系 WhatsApp 客服。",
+      weekend: "您必须选择周六或周日至少一天出勤。" }
   };
 
   var S = { lang: "en", payload: null, selected: null, load: "idle", picks: {}, name: "", phone: "", pin: "", err: "", missing: {}, sending: false, done: null, refreshing: false, refreshFail: false, stamp: 0, pending: null, changed: false, commit: false, commitMiss: false };
@@ -210,6 +219,11 @@
   }
 
 function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S.payload.thisWeek) : (S.payload && S.payload.nextWeek)); }
+  /* Weekend rule: Saturday and Sunday are both chosen and both OFF. Not chosen yet = no warning (the normal "not filled" prompt covers it). */
+  function weekendOff(w) {
+    var keys = editableKeys(w);
+    return keys.indexOf("sat") >= 0 && keys.indexOf("sun") >= 0 && S.picks.sat === "0" && S.picks.sun === "0";
+  }
   function editableKeys(w) {
     if (w && w.editableDays && w.editableDays.length) return w.editableDays;
     return KEYS.slice();
@@ -356,6 +370,7 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
     var keys = editableKeys(w);
     keys.forEach(function (k) { if (!S.picks[k]) S.missing[k] = true; });
     if (Object.keys(S.missing).length) { S.err = missingLine(attachMeta(w), x); return draw(); }
+    if (weekendOff(w)) return draw();   /* the red weekend warning is already on screen; nothing is sent */
     if (!S.commit) { S.err = x.needCommit; S.commitMiss = true; draw(); var cb = root.querySelector("#waCommit"); if (cb) { try { cb.focus({ preventScroll: true }); } catch (e) {} var card = root.querySelector(".wa-commit"); if (card && card.scrollIntoView) card.scrollIntoView({ block: "center", behavior: "smooth" }); } return; }
     S.commitMiss = false;
     var hp = root.querySelector('input[name="company"]');
@@ -378,6 +393,7 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
       }
       if (code === "invalid") S.err = r.field === "phone" ? x.needPhone : (r.field === "fullName" ? x.needName : x.pickAll);
       else if (code === "closed") S.err = x.closed;
+      else if (code === "weekend") S.err = x.weekendMsg;
       else S.err = (ERR[S.lang] || ERR.en)[code] || (ERR[S.lang] || ERR.en).error;
       draw();
     }).catch(function () { S.sending = false; S.err = x.netFail; draw(); });
@@ -422,6 +438,7 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
   }
   var LOCK = '<svg class="lock" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
   var CHECK = '<svg class="opt-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var WARN = '<svg class="wa-warn-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>';
   function missingLine(w, x) {
     var keys = editableKeys(w), dates = (w && w.dates) || [], bits = [];
     keys.forEach(function (k) {
@@ -515,7 +532,8 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
     var filled = 0;
     keys.forEach(function (k) { if (S.picks[k]) filled++; });
     var gap = (filled && filled < keys.length) ? missingLine(w, x) : "";
-    var alertText = S.err || gap;
+    var wkBad = weekendOff(w);
+    var alertText = (wkBad && S.err === x.weekendMsg) ? "" : (S.err || gap);
     /* Schedule Commitment: required checkbox before submitting. Not sent to the backend. */
     html += '<div class="wa-commit' + (S.commitMiss && !S.commit ? " is-missing" : "") + '">' +
       '<div class="wa-commit-title" id="waCommitTitle">' + esc(x.commitTitle) + "</div>" +
@@ -524,9 +542,10 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
       ' aria-describedby="waCommitTitle"><span class="wa-commit-box" aria-hidden="true">' + CHECK + '</span><span class="wa-commit-text">' + esc(x.commitText) + "</span></label>" +
       "</div>";
     html += '<div class="wa-submit-bar">' +
+      (wkBad ? '<div class="wa-err wa-err-weekend" role="alert">' + WARN + "<div><strong>" + esc(x.weekendTitle) + "</strong><span>" + esc(x.weekendMsg) + "</span></div></div>" : "") +
       (alertText ? '<p class="wa-err" role="alert">' + waText(alertText) + "</p>" : "") +
       (S.commit || alertText === x.needCommit ? "" : '<p class="wa-commit-hint">' + esc(x.needCommit) + "</p>") +
-      '<button class="wa-submit" type="submit"' + (S.sending || !S.commit ? " disabled" : "") + (S.commit ? "" : ' aria-disabled="true"') + ">" + esc(S.sending ? x.sending : x.submit) + "</button></div></form>" +
+      '<button class="wa-submit" type="submit"' + (S.sending || !S.commit || wkBad ? " disabled" : "") + (S.commit && !wkBad ? "" : ' aria-disabled="true"') + ">" + esc(S.sending ? x.sending : x.submit) + "</button></div></form>" +
       helpBlock(w) + backupLink(w);
     return html;
   }
@@ -568,6 +587,7 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
         var y = window.scrollY;
         S.picks[opt.getAttribute("data-day")] = opt.getAttribute("data-val");
         delete S.missing[opt.getAttribute("data-day")];
+        if (S.err === t().weekendMsg) S.err = "";
         draw();
         window.scrollTo(0, y);
         return;

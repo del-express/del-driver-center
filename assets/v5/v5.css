@@ -809,3 +809,8 @@ body.lb-open { overflow: hidden; }
 }
 .pair .wa.wa-support:active, .wa-full.wa-support:active { background: #055536; transform: scale(0.98); }
 .pair .wa.wa-support:focus-visible, .wa-full.wa-support:focus-visible { outline: 3px solid #FDB022; outline-offset: 2px; }
+
+/* Weekend rule warning (Sat and Sun both OFF): uses the normal .wa-err box, adds an icon and a title. */
+.v4 .wa-err.wa-err-weekend { display: flex; gap: 10px; align-items: flex-start; border: 1px solid #FECACA; margin: 0 0 8px; }
+.v4 .wa-err-weekend .wa-warn-icon { flex: none; margin-top: 1px; color: #DC2626; }
+.v4 .wa-err-weekend strong { display: block; margin-bottom: 2px; }
