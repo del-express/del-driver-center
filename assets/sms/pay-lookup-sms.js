@@ -1,4 +1,10 @@
-/* Pay lookup v5: SMS or email code sign-in via DEL_AUTH (del-auth.js) + Weekly Pay History.
+/* Pay lookup v6.2 (Wallet UI, 2026-12-13 PREVIEW): payment-status badge (付款状态) + bank-info-needed notice.
+   Pay lookup v6.1 (Wallet UI, 2026-12-13 PREVIEW): name from 账款 roster, Released on = Friday payday,
+   Contact Payment Support -> email spxsupportteam (and keeps the WhatsApp entry). Needs pay-lookup Apps Script v6.1.
+   Pay lookup v6 (Wallet UI, 2026-12-13 PREVIEW): navy identity card (Master name from backend), Weekly Earnings with
+   3 rolling Sat–Fri periods, released detail (Net Payment / Total / First+Second Stop / Penalties / formula / deposit).
+   Sign-in (DEL_AUTH) unchanged. Needs pay-lookup Apps Script v6.
+   Pay lookup v5: SMS or email code sign-in via DEL_AUTH (del-auth.js) + Weekly Pay History.
    Based on assets/v5/pay-lookup.js (kept in place for rollback). Talks to the pay-lookup Apps Script v5 (Auth.gs). */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbyu3r1zo1EOwu6qxAOlKvCM5F1x8a_6YxT7RMIkn2T68aGhm00mPr7s2pX2LIVljNM7JQ/exec";
@@ -182,7 +188,7 @@
     try {
       sessionStorage.setItem(STORE, JSON.stringify({
         step: state.step, email: state.email, token: state.token, mode: state.mode,
-        openKey: state.openKey, periods: state.periods, note: state.note, exp: state.exp
+        openKey: state.openKey, periods: null, note: state.note, exp: state.exp
       }));
     } catch (e) {}
   }
@@ -362,6 +368,7 @@
   }
 
   function api(body) {
+    if (typeof window.DEL_PAY_API === "function") return window.DEL_PAY_API(body);   /* preview mock only */
     return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); });
   }
@@ -502,6 +509,172 @@
       "</div>";
   }
 
+
+  /* ---------- v6 Wallet UI ---------- */
+  var W = {
+    en: { driverName: "Driver Name", verified: "Identity Verified", notYou: "Not your name? Sign out and contact Support.",
+      weekly: "Weekly Earnings", weeklySub: "Your last 3 pay periods",
+      keys: { current: "This Week", last: "Last Week", previous: "2 Weeks Ago" },
+      st: { in_progress: "In Progress", available: "Released", not_available: "Pending", not_found: "No statement", review: "Contact support", load_error: "Unavailable" },
+      payday: "Payday: {d}", net: "Net Payment", total: "Total Delivered", sum: "First Stop + Second Stop", first: "First Stop", second: "Second Stop",
+      pen: "Penalties", calc: "Payment Calculation", fRate: "First Rate", sRate: "Second Rate", fPen: "Penalties", bonus: "Bonus", adjustment: "Adjustment",
+      deposit: "Expected Bank Deposit", released: "Released on {d} (Friday payday)", wa: "WhatsApp", emailSubject: "[Payment Question] Payment question",
+      ps: { paid: "Processed", bank_info: "Bank info needed", hold: "On hold", pending: "Pending" },
+      bankTitle: "Bank info needed", bankText: "Please submit or update your bank information. Your payment can't be sent until your bank info is on file.",
+      bankBtn: "Submit / update bank info", bankForm: "https://del-express.github.io/del-driver-payment-info/",
+      invalid: "Delivery counts are under review. Your Net Payment above is the published amount.",
+      progress: "This week is still in progress.", pendingMsg: "This statement has not been published yet.",
+      notice: "Payments typically arrive within 1–3 business days after processing.",
+      support: "Contact Payment Support", secure: "Secure & Private · DEL Driver Center", out: "Sign out" },
+    es: { driverName: "Nombre del conductor", verified: "Identidad verificada", notYou: "¿No es tu nombre? Cierra sesión y contacta con soporte.",
+      weekly: "Ganancias semanales", weeklySub: "Tus últimos 3 periodos de pago",
+      keys: { current: "Esta semana", last: "Semana pasada", previous: "Hace 2 semanas" },
+      st: { in_progress: "En curso", available: "Publicado", not_available: "Pendiente", not_found: "Sin recibo de pago", review: "Contacta con soporte", load_error: "No disponible" },
+      payday: "Fecha de pago: {d}", net: "Pago neto", total: "Total de entregas", sum: "Primera entrega + Segunda entrega", first: "Primera entrega", second: "Segunda entrega",
+      pen: "Deducciones", calc: "Cálculo del pago", fRate: "Tarifa de primera entrega", sRate: "Tarifa de segunda entrega", fPen: "Deducciones", bonus: "Bonificación", adjustment: "Ajuste",
+      deposit: "Depósito bancario estimado", released: "Pagado el {d} (viernes de pago)", wa: "WhatsApp", emailSubject: "[Payment Question] Consulta sobre mi pago",
+      ps: { paid: "Procesado", bank_info: "Falta información bancaria", hold: "Pago retenido", pending: "Pendiente" },
+      bankTitle: "Falta información bancaria", bankText: "Envía o actualiza tu información bancaria. Tu pago no se puede enviar hasta que tengamos tus datos bancarios.",
+      bankBtn: "Enviar / actualizar datos bancarios", bankForm: "https://del-express.github.io/del-driver-payment-info/?lang=es",
+      invalid: "Las cantidades de entregas están en revisión. El pago neto de arriba es el monto publicado.",
+      progress: "Esta semana todavía está en curso.", pendingMsg: "Este estado de pago aún no se ha publicado.",
+      notice: "Los pagos suelen recibirse entre 1 y 3 días hábiles después de su procesamiento.",
+      support: "Contactar con soporte de pagos", secure: "Seguro y privado · DEL Driver Center", out: "Cerrar sesión" },
+    zh: { driverName: "司机姓名", verified: "身份已验证", notYou: "如果显示的不是您的姓名，请退出并联系客服。",
+      weekly: "每周收入", weeklySub: "最近 3 个账期",
+      keys: { current: "本周", last: "上周", previous: "两周前" },
+      st: { in_progress: "进行中", available: "已发布", not_available: "待发布", not_found: "无账单", review: "请联系客服", load_error: "暂不可用" },
+      payday: "发薪日：{d}", net: "实发工资", total: "总派送量", sum: "首派 + 二派（First Stop + Second Stop）", first: "首派 First Stop", second: "二派 Second Stop",
+      pen: "罚款", calc: "工资计算方式", fRate: "首派单价", sRate: "二派单价", fPen: "罚款", bonus: "奖金", adjustment: "调整",
+      deposit: "预计到账", released: "{d}（周五发薪日）发款", wa: "WhatsApp", emailSubject: "[Payment Question] 工资问题咨询",
+      ps: { paid: "已处理", bank_info: "需要银行信息", hold: "暂停发放", pending: "待处理" },
+      bankTitle: "需要银行信息", bankText: "请提交或更新您的银行信息。在银行信息登记之前，工资无法发放。",
+      bankBtn: "提交 / 更新银行信息", bankForm: "https://del-express.github.io/del-driver-payment-info/",
+      invalid: "派送件数正在核对中。上面的实发工资是财务已发布的金额。",
+      progress: "本周尚未结束。", pendingMsg: "该账期账单尚未发布。",
+      notice: "工资处理完成后，通常在1–3个工作日内到账。",
+      support: "联系财务客服", secure: "安全加密 · DEL Driver Center", out: "退出" }
+  };
+  var PAY_MAILTO = "mailto:spxsupportteam@gmail.com";   /* Caker 12/13: finance support email */
+  var driverName = "";            // from backend (Master Database Full Name); memory only, never stored
+  function wt() { return W[lang] || W.en; }
+  var SHIELD_OK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#22C55E" d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function numText(n) { return Number(n).toLocaleString("en-US"); }
+  function amtNum(v) { var s = String(v == null ? "" : v).trim(); if (!/^-?\$?\s*-?[\d,]*\.?\d+$/.test(s)) return null; var n = Number(s.replace(/[$,\s]/g, "")); return isFinite(n) ? n : null; }
+  function usd(n) { return (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function wDay(ymd, withYear, loc) { return fmtDay(ymd, withYear, loc); }
+  function wRange(a, b, loc) {
+    if (loc === "zh") return fmtRange(a, b, loc);
+    return fmtDay(a, a.slice(0, 4) !== b.slice(0, 4), loc) + " – " + fmtDay(b, true, loc);
+  }
+  function wDepRange(dep, loc) {
+    if (!dep || !/^\d{4}-\d{2}-\d{2}$/.test(dep.from || "") || !/^\d{4}-\d{2}-\d{2}$/.test(dep.to || "")) return "";
+    var y = dep.from.slice(0, 4) !== dep.to.slice(0, 4);
+    if (loc === "zh") return wDay(dep.from, y, loc) + "–" + wDay(dep.to, y, loc);
+    return wDay(dep.from, y, loc) + " – " + wDay(dep.to, y, loc);
+  }
+  /* One grey line: (175 × First Rate) + (24 × Second Rate) − Penalties [+ Bonus] [± Adjustment]. Counts come from the backend. */
+  function formulaText(bill, w) {
+    var f = bill.formula;
+    if (!f || !(f.first >= 0) || !(f.second >= 0)) return "";
+    var s = "(" + numText(f.first) + " × " + w.fRate + ") + (" + numText(f.second) + " × " + w.sRate + ") − " + w.fPen;
+    (f.adjustments || []).forEach(function (a) {
+      var lbl = a.kind === "bonus" ? w.bonus : w.adjustment;
+      s += (Number(a.amount) < 0 ? " − " : " + ") + lbl;
+    });
+    return s;
+  }
+  /* v6.2: 付款状态. Backend sends bill.payState; fall back to classifying the raw value the same way. */
+  function payStateOf(b) {
+    if (!b) return "";
+    if (b.payState) return b.payState;
+    var k = String(b.paymentStatus || "").trim().toLowerCase().replace(/[_\-]+/g, " ").replace(/\s+/g, " ");
+    if (!k) return "";
+    if (/^(processed|paid)$/.test(k)) return "paid";
+    if (/bank/.test(k) && /(need|needed|missing|required|update)/.test(k)) return "bank_info";
+    if (/^(hold|on hold|held)$/.test(k)) return "hold";
+    if (/^(pending|unpaid|not paid|verify status)$/.test(k)) return "pending";
+    return "other";
+  }
+  function payBadge(p, w) {
+    if (p.status !== "available" || !p.bill) return "";
+    var ps = payStateOf(p.bill);
+    if (!ps) return "";
+    var txt = ps === "other" ? String(p.bill.paymentStatus || "").trim() : (w.ps[ps] || ps);
+    if (!txt) return "";
+    return '<span class="pw-ps pw-ps-' + esc(ps) + '">' + esc(txt) + "</span>";
+  }
+  function bankNotice(w) {
+    return '<div class="pw-bank" role="alert"><div class="pw-bank-h">⚠ ' + esc(w.bankTitle) + '</div><p>' + esc(w.bankText) + "</p>" +
+      '<a class="pw-bank-btn" href="' + esc(w.bankForm) + '" target="_blank" rel="noopener noreferrer">' + esc(w.bankBtn) + " ›</a></div>";
+  }
+  function releasedDetail(p, w, loc, ps) {
+    var b = p.bill || {};
+    var net = amtNum(b.netPay);
+    if (net == null) return '<p class="pw-msg">' + esc((T[lang] || T.en).supportMsg) + "</p>";
+    var html = (ps === "bank_info" ? bankNotice(w) : "") + '<div class="pw-net"><div class="pw-cap">' + esc(w.net) + '</div><div class="pw-net-amt">' + esc(usd(net)) + "</div></div>";
+    var tot = String(b.totalDelivered == null ? "" : b.totalDelivered).trim(), sec = String(b.secondStop == null ? "" : b.secondStop).trim();
+    if (!b.countsInvalid && b.firstStop != null) {
+      html += '<div class="pw-qty"><div class="pw-cap">' + esc(w.total) + '</div><div class="pw-total">' + esc(countText(tot)) + "</div>" +
+        '<div class="pw-sub">' + esc(w.sum) + "</div>" +
+        '<div class="pw-split"><div><div class="pw-cap">' + esc(w.first) + '</div><div class="pw-stop">' + esc(countText(b.firstStop)) + "</div></div>" +
+        '<div><div class="pw-cap">' + esc(w.second) + '</div><div class="pw-stop">' + esc(countText(sec)) + "</div></div></div></div>";
+    } else {
+      /* Invalid counts: never show a computed First Stop; show raw values only if they look like numbers. */
+      html += '<div class="pw-qty is-invalid"><div class="pw-cap">' + esc(w.total) + '</div><div class="pw-total">' + esc(/^\d[\d,]*$/.test(tot) ? countText(tot) : "—") + "</div>" +
+        '<div class="pw-sub pw-warn">' + esc(w.invalid) + "</div></div>";
+    }
+    var pen = amtNum(b.penalty);
+    html += '<div class="pw-line"><span>' + esc(w.pen) + "</span><b>" + esc(pen == null ? "$0.00" : usd(Math.abs(pen))) + "</b></div>";
+    var ft = b.countsInvalid ? "" : formulaText(b, w);
+    if (ft) html += '<div class="pw-calc"><div class="pw-calc-h">' + esc(w.calc) + '</div><div class="pw-formula">' + esc(ft) + "</div></div>";
+    var dep = wDepRange(b.expectedDeposit, loc);
+    var notPaid = ps === "bank_info" || ps === "hold" || ps === "pending";
+    if (!notPaid && dep && /^\d{4}-\d{2}-\d{2}$/.test(b.releasedOn || "")) {
+      html += '<div class="pw-dep">' + calIcon() + '<div><div class="pw-dep-h">' + esc(w.deposit) + '</div><div class="pw-dep-d">' + esc(dep) + "</div>" +
+        '<div class="pw-dep-r">' + esc(w.released.replace("{d}", wDay(b.releasedOn, true, loc))) + "</div></div></div>";
+    }
+    return html;
+  }
+  function wPeriod(p, w, loc, latestKey) {
+    var open = state.openKey === p.key;
+    var st = p.status || "in_progress";
+    var label = w.st[st] || st;
+    var meta = "";
+    if (p.key === "last" && /^\d{4}-\d{2}-\d{2}$/.test(p.payDate || "")) meta = '<div class="pw-payday">' + esc(w.payday.replace("{d}", wDay(p.payDate, true, loc))) + "</div>";
+    var body = "";
+    var ps = st === "available" ? payStateOf(p.bill) : "";
+    if (open) {
+      if (st === "available") body = releasedDetail(p, w, loc, ps);
+      else if (st === "in_progress") body = '<p class="pw-msg">' + esc(w.progress) + "</p>";
+      else if (st === "not_available") body = '<p class="pw-msg">' + esc(w.pendingMsg) + "</p>";
+      else body = '<p class="pw-msg">' + esc((T[lang] || T.en)[STATUS_MSG[st]] || w.pendingMsg) + "</p>";
+    }
+    return '<div class="pw-period' + (open ? " is-open" : "") + (p.key === latestKey ? " is-latest" : "") + '">' +
+      '<button type="button" class="pw-head" data-period="' + esc(p.key) + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+      '<div class="pw-hl"><div class="pw-key">' + esc(w.keys[p.key] || p.key) + '</div><div class="pw-range">' + esc(wRange(p.weekStart, p.weekEnd, loc)) + "</div>" + meta + "</div>" +
+      '<div class="pw-hr"><span class="pw-sts"><span class="pw-st pw-st-' + esc(st) + '">' + esc(label) + "</span>" + payBadge(p, w) + "</span>" + chev() + "</div></button>" +
+      (open ? '<div class="pw-body">' + body + "</div>" : "") + "</div>";
+  }
+  function latestReleasedKey(periods) {
+    for (var i = 0; i < periods.length; i++) if (periods[i].status === "available") return periods[i].key;
+    return "";
+  }
+  function walletView() {
+    var w = wt(), loc = lang === "zh" ? "zh" : (lang === "es" ? "es" : "en");
+    var periods = state.periods || [], latest = latestReleasedKey(periods);
+    return '<div class="pw">' +
+      '<div class="pw-id"><div class="pw-id-cap">' + esc(w.driverName) + '</div><div class="pw-id-name">' + esc(driverName) + "</div>" +
+      '<div class="pw-id-ok">' + SHIELD_OK + "<span>" + esc(w.verified) + "</span></div>" +
+      '<div class="pw-id-hint">' + esc(w.notYou) + "</div></div>" +
+      '<div class="pw-card"><div class="pw-h"><h2>' + esc(w.weekly) + "</h2><p>" + esc(w.weeklySub) + "</p></div>" +
+      periods.map(function (p) { return wPeriod(p, w, loc, latest); }).join("") + "</div>" +
+      '<p class="pw-notice">' + esc(w.notice) + "</p>" +
+      '<div class="pw-sup"><a class="pw-support" href="' + esc(PAY_MAILTO + "?subject=" + encodeURIComponent(w.emailSubject)) + '"><span>' + esc(w.support) + "</span>" + chev() + "</a>" +
+      (WA_URL ? '<a class="pw-wa" href="' + esc(WA_URL) + '" target="_blank" rel="noopener noreferrer">' + esc(w.wa) + "</a>" : "") + "</div>" +
+      '<button type="button" class="pw-out" id="pl-out">' + esc(w.out) + "</button>" +
+      '<p class="pw-secure">' + esc(w.secure) + "</p></div>";
+  }
   /* Steps 1-2 are rendered by DEL_AUTH (separate module). This page only supplies the pay-specific pieces. */
   var auth = null;
   var NEWDRV = {
@@ -558,7 +731,7 @@
     var loc = lang === "zh" ? "zh" : (lang === "es" ? "es" : "en");
     var html = '<section class="paylk" aria-label="' + esc(t.hist) + '">';
     if (state.step === 3 && (liveView || !(state.periods && state.periods.length))) html += liveStatusView(t);
-    else if (state.step === 3) html += historyView(t, loc);
+    else if (state.step === 3) html += walletView();
     else html += formView(t);
     html += "</section>";
     root.innerHTML = html;
@@ -580,7 +753,9 @@
 
   function expiredText() { return (T[lang] || T.en).expiredMsg; }
 
+  var keepOpen = false, expTimer = 0;
   function clearLiveSession(msg) {
+    driverName = ""; if (expTimer) { clearTimeout(expTimer); expTimer = 0; }
     state.step = 1; state.token = ""; state.periods = null; state.mode = ""; state.email = "";
     liveView = "";
     loginMsg = msg || "";
@@ -591,7 +766,12 @@
 
   var liveSeq = 0;
   /* Re-fetch the live statement with the stored token. Never falls back to demo data. */
+  function armExpiry() {
+    if (expTimer) clearTimeout(expTimer);
+    if (state.exp) expTimer = setTimeout(function () { clearLiveSession(expiredText()); }, Math.max(0, state.exp - Date.now()));
+  }
   function fetchLiveData() {
+    armExpiry();
     var seq = ++liveSeq;
     liveView = "loading";
     render();
@@ -607,19 +787,20 @@
 
   function applyLiveData(d) {
     if (d && d.expired) { clearLiveSession(expiredText()); return; }
-    if (d && d.ok && Array.isArray(d.periods) && d.periods.length) {
+    if (d && d.ok && Array.isArray(d.periods) && d.periods.length && typeof d.driver === "string" && d.driver.trim()) {
+      driverName = d.driver.trim();
       state.mode = "live";
       state.periods = d.periods;
       state.step = 3;
       liveView = "";
-      var open = "previous";
-      for (var i = 0; i < d.periods.length; i++) if (d.periods[i].status === "available") { open = d.periods[i].key; break; }
-      state.openKey = open;
+      if (!keepOpen) state.openKey = latestReleasedKey(d.periods);   /* default: newest released period open, others closed */
+      keepOpen = false;
       saveState();
       render();
       return;
     }
-    /* Live session without usable data: show the load-error / support state, never sample numbers. */
+    /* Live session without usable data (incl. identity conflict): show the load-error / support state, never sample numbers. */
+    driverName = "";
     state.mode = "live";
     state.step = 3;
     state.periods = null;
@@ -644,7 +825,7 @@
     });
     if (out) out.addEventListener("click", function () {
       var tok = state.token;
-      liveView = "";
+      liveView = ""; driverName = ""; if (expTimer) { clearTimeout(expTimer); expTimer = 0; }
       state.step = 1; state.token = ""; state.periods = null; state.mode = ""; state.email = ""; state.exp = 0;
       saveState();
       if (getAuth()) auth.reset("");
@@ -689,6 +870,14 @@
         state.openKey = state.openKey === key ? "" : key;
         saveState();
         render();
+        /* v6: every period switch asks the backend again with the session token (server re-checks identity). */
+        if (state.token) {
+          var seq = ++liveSeq;
+          api({ action: "data", token: state.token }).then(function (d) {
+            if (seq !== liveSeq) return;
+            keepOpen = true; applyLiveData(d);
+          }).catch(function () {});
+        }
       });
     });
   }
@@ -709,5 +898,5 @@
     render();
   }
 
-  window.DEL_PAY_LOOKUP = { mount: mount, _periods: allowedPeriods, _depositRange: depositRange, _fmtDepositRange: fmtDepositRange };
+  window.DEL_PAY_LOOKUP = { mount: mount, _formula: function (bill, l) { return formulaText(bill, W[l] || W.en); }, _periods: allowedPeriods, _depositRange: depositRange, _fmtDepositRange: fmtDepositRange };
 })();
