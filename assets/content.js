@@ -60,7 +60,7 @@ window.DEL_CONTENT = {
       "onboarding-welcome": "Welcome"
     },
     textMsg: "Text message",
-    paydayHeading: "Payday and schedule",
+    paydayHeading: "Deposit date and schedule",
     newDriver: "New driver? Start here",
     diagramTitle: "Example: 100 packages",
     diagramNote: "Top to bottom, then the next column to the right.",
@@ -391,10 +391,9 @@ window.DEL_CONTENT = {
             items: [
               "Pay is sent by direct deposit. Here is when to expect your money.",
               "Step 1. Work week. Sat – Fri. You deliver during this billing week. e.g. Sat 11/28 – Fri 12/4",
-              "Step 2. Payment initiated. Following Friday. DEL Finance sends your payment. e.g. Fri 12/11",
-              "Step 3. Money in your bank. Wed next week. Direct deposit lands in your account. e.g. Wed 12/16",
-              "Example: work Sat 11/28 – Fri 12/4 → payment sent Fri 12/11 → arrives ~Wed 12/16.",
-              "When will I be paid? (NET 7) You are paid for each Saturday–Friday work week. DEL Finance initiates payment the following Friday, and funds usually arrive on Wednesday of the week after, by direct deposit."
+              "Step 2. Money in your bank. Wednesday of the week after next. Direct deposit lands in your account. e.g. Wed 12/16",
+              "Example: work Sat 11/28 – Fri 12/4 → arrives Wed 12/16.",
+              "When will I be paid? (NET 7) You are paid for each Saturday–Friday work week. Funds arrive by direct deposit on Wednesday of the week after next."
             ]
           },
           {
@@ -573,7 +572,7 @@ window.DEL_CONTENT = {
     call: "Llamar",
     whatsapp: "WhatsApp",
     textMsg: "Mensaje de texto",
-    paydayHeading: "Día de pago y horario",
+    paydayHeading: "Fecha de depósito y horario",
     newDriver: "¿Conductor nuevo? Empiece aquí",
     diagramTitle: "Ejemplo: 100 paquetes",
     diagramNote: "De arriba hacia abajo, y luego la columna de la derecha.",
@@ -904,10 +903,9 @@ window.DEL_CONTENT = {
             items: [
               "El pago se envía por depósito directo. Aquí le mostramos cuándo esperar su dinero.",
               "Paso 1. Semana de trabajo. sáb. – vie. Entregas durante esta semana de facturación. ej. sáb. 28/11 – vie. 4/12",
-              "Paso 2. Se inicia el pago. El viernes siguiente. Finanzas de DEL envía su pago. ej. vie. 11/12",
-              "Paso 3. El dinero llega a su banco. mié. de la semana siguiente. El depósito directo llega a su cuenta. ej. mié. 16/12",
-              "Ejemplo: usted trabaja sáb. 28/11 – vie. 4/12 → el pago se envía el vie. 11/12 → llega aprox. el mié. 16/12.",
-              "¿Cuándo me pagan? (NET 7) Le pagamos por cada semana de trabajo de sábado a viernes. Finanzas de DEL inicia el pago el viernes siguiente, y el dinero suele llegar el miércoles de la semana posterior, por depósito directo."
+              "Paso 2. El dinero llega a su banco. miércoles de la semana subsiguiente. El depósito directo llega a su cuenta. ej. mié. 16/12",
+              "Ejemplo: usted trabaja sáb. 28/11 – vie. 4/12 → llega el mié. 16/12.",
+              "¿Cuándo me pagan? (NET 7) Le pagamos por cada semana de trabajo de sábado a viernes. El dinero llega por depósito directo el miércoles de la semana subsiguiente."
             ]
           },
           {
@@ -1086,7 +1084,7 @@ zh: {
     call: "打电话",
     whatsapp: "WhatsApp",
     textMsg: "发短信",
-    paydayHeading: "发薪日和排班",
+    paydayHeading: "到账日和排班",
     newDriver: "新司机？从这里开始",
     diagramTitle: "示例：100 个包裹",
     diagramNote: "从上往下数，然后是右边下一列。",
@@ -1413,14 +1411,13 @@ zh: {
           {
             type: "list",
             tone: "info",
-            title: "发薪方式：NET 7",
+            title: "工资到账：NET 7",
             items: [
               "工资通过直接存款发放。下面是到账时间。",
               "第 1 步。工作周。周六至周五。您在这个结算周内派送。例如：11/28 周六至 12/4 周五",
-              "第 2 步。开始打款。下一个周五。DEL 财务发出您的工资。例如：12/11 周五",
-              "第 3 步。钱到银行。下一周周三。直接存款到账。例如：12/16 周三",
-              "例如：11/28 周六至 12/4 周五工作 → 12/11 周五打款 → 大约 12/16 周三到账。",
-              "什么时候发工资？（NET 7）按每个周六到周五的工作周计薪。DEL 财务在接下来的周五发起付款，钱通常在再下一周的周三通过直接存款到账。"
+              "第 2 步。钱到银行。下下周周三。直接存款到账。例如：12/16 周三",
+              "例如：11/28 周六至 12/4 周五工作 → 12/16 周三到账。",
+              "什么时候发工资？（NET 7）按每个周六到周五的工作周计薪。工资在下下周的周三通过直接存款到账。"
             ]
           },
           {

@@ -436,13 +436,13 @@
     var today = nyParts(new Date());
     var start = addYmd(today, -((weekMap[today.w] - 6 + 7) % 7));
     var end = addYmd(start, 6);
-    var pay = addYmd(end, 7);
+    var deposit = addYmd(end, 12);   // payday-wed-1214: arrival Wednesday = period end (Fri) + 12 days; no payday
     var copy = {
-      en: ["Work period", "Payment initiated", "Expected deposit", "Estimate only, using the schedule already on this page: Saturday–Friday work week, DEL Finance initiates payment the following Friday, and the deposit usually arrives on Wednesday after that. This is not your actual payment status."],
-      es: ["Periodo de trabajo", "Pago iniciado", "Depósito esperado", "Solo una estimación, según el horario que ya está en esta página: semana de sábado a viernes, Finanzas de DEL inicia el pago el viernes siguiente, y el depósito suele llegar el miércoles después de eso. No es el estado real de su pago."],
-      zh: ["工作周期", "发起付款", "预计到账", "这只是估算，依据本页已有的规则：工作周为周六到周五，DEL 财务在接下来的周五发起付款，钱通常在那之后的周三到账。这不是您的实际工资状态。"]
+      en: ["Work period", "", "Deposit date", "Estimate only, using the schedule already on this page: Saturday–Friday work week; funds arrive on Wednesday of the week after next. This is not your actual payment status."],
+      es: ["Periodo de trabajo", "", "Fecha de depósito", "Solo una estimación, según el horario que ya está en esta página: semana de sábado a viernes; el dinero llega el miércoles de la semana subsiguiente. No es el estado real de su pago."],
+      zh: ["工作周期", "", "到账日", "这只是估算，依据本页已有的规则：工作周为周六到周五，工资在下下周的周三到账。这不是您的实际工资状态。"]
     }[lang()];
-    var rows = [[copy[0], fmtYmd(start) + " – " + fmtYmd(end)], [copy[1], fmtYmd(pay)], [copy[2], fmtYmd(addYmd(pay, 5))]];
+    var rows = [[copy[0], fmtYmd(start) + " – " + fmtYmd(end)], [copy[2], fmtYmd(deposit)]];
     return '<div class="card"><div class="timeline">' + rows.map(function (row) {
       return '<div class="tl"><div class="rail"><div class="dot"></div><div class="stem"></div></div><div><h3>' + esc(row[0]) + '</h3><div class="date">' + esc(row[1]) + "</div><p></p></div></div>";
     }).join("") + '</div><p class="muted">' + esc(copy[3]) + "</p></div>";
@@ -534,9 +534,9 @@
       ["schedule.html", { en: "When is the weekly form sent?", es: "¿Cuándo envían el formulario semanal?", zh: "每周的表什么时候发？" }, quote(blocksOf("schedule")[0])]
     ];
     var unanswered = {
-      en: "Not answered here, because the site does not say: the weekly form deadline, a warehouse street address, an SMS number, or the exact day inside the Monday–Wednesday deposit window.",
-      es: "Aquí no se responde, porque el sitio no lo dice: la fecha límite del formulario semanal, la dirección del almacén, un número de SMS, ni el día exacto dentro de la ventana de lunes a miércoles.",
-      zh: "这里不回答，因为网站没有写：每周表格的截止时间、仓库街道地址、短信号码，以及周一到周三到账区间里的具体哪一天。"
+      en: "Not answered here, because the site does not say: the weekly form deadline, a warehouse street address, or an SMS number.",
+      es: "Aquí no se responde, porque el sitio no lo dice: la fecha límite del formulario semanal, la dirección del almacén, ni un número de SMS.",
+      zh: "这里不回答，因为网站没有写：每周表格的截止时间、仓库街道地址、短信号码。"
     };
     return '<h1 class="v4-title">' + esc(headings[lang()] || headings.en) + "</h1>" + pudoFaq() + items.map(function (row) {
       if (!row[2]) return "";

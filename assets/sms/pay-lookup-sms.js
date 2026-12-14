@@ -33,7 +33,7 @@
       hist: "Weekly Pay History",
       histLede: "Select a pay period to view your payment details.",
       keys: { current: "Current Week", last: "Last Week", previous: "Previous Week" },
-      payDate: "Pay date: ", eta: "Expected deposit: ", etaNote: " (1–3 business days after processing)",
+      payDate: "Deposit date: ", eta: "Deposit date: ", etaNote: "",
       status: { in_progress: "In progress", pending: "Pending data", available: "Available" },
       pendingMsg: "No payment data available yet.",
       progressMsg: "This week is still in progress. Amounts will appear after the period is published.",
@@ -69,7 +69,7 @@
       hist: "Historial de pago semanal",
       histLede: "Seleccione un periodo de pago para ver los detalles.",
       keys: { current: "Semana actual", last: "Semana pasada", previous: "Semana anterior" },
-      payDate: "Fecha de pago: ", eta: "Depósito estimado: ", etaNote: " (1–3 días hábiles después del procesamiento)",
+      payDate: "Fecha de depósito: ", eta: "Fecha de depósito: ", etaNote: "",
       status: { in_progress: "En curso", pending: "Datos pendientes", available: "Disponible" },
       pendingMsg: "Aún no hay datos de pago.",
       progressMsg: "Esta semana todavía está en curso. Las cantidades aparecerán cuando se publique el periodo.",
@@ -105,7 +105,7 @@
       hist: "每周收入记录",
       histLede: "选择一个计薪周期查看付款明细。",
       keys: { current: "本周", last: "上周", previous: "上上周" },
-      payDate: "发薪日：", eta: "预计到账：", etaNote: "（发薪处理后 1–3 个工作日）",
+      payDate: "到账日：", eta: "到账日：", etaNote: "",
       status: { in_progress: "进行中", pending: "数据待发布", available: "已发布" },
       pendingMsg: "暂无付款数据。",
       progressMsg: "本周尚未结束。等周期发布后才会显示金额。",
@@ -220,7 +220,7 @@
     for (var i = 0; i < 3; i++) {
       var ws = addYmd(start, -7 * i);
       var we = addYmd(ws, 6);
-      out.push({ key: keys[i], weekStart: ws, weekEnd: we, payDate: addYmd(we, 7) });
+      out.push({ key: keys[i], weekStart: ws, weekEnd: we, payDate: addYmd(we, 12) });   // payday-wed-1214: arrival Wednesday (legacy view, not rendered)
     }
     return out;
   }
@@ -242,7 +242,7 @@
   }
   function depositRange(payDate) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(payDate || ""))) return null;
-    return { start: addBusinessDays(payDate, 1), end: addBusinessDays(payDate, 3) };
+    return { start: payDate, end: payDate };   // payday-wed-1214: single Wednesday
   }
   /* Year appears on the end date only when the range crosses into a later year than the pay date
      (e.g. pay date Jan 1, 2027 → Jan 4 – Jan 6, 2027; pay date Dec 31, 2027 → Jan 3 – Jan 5, 2028). */
@@ -520,15 +520,15 @@
       weeksAgo: "{n} weeks ago", thisWeekNote: "This week's statement ({r}) is not out yet.",
       noneTitle: "No pay statements yet", noneText: "There are no pay statements for you in the latest released pay periods. If you worked during these periods, please contact Payment Support.",
       st: { in_progress: "In Progress", available: "Released", not_available: "Pending", not_found: "No statement", review: "Contact support", load_error: "Unavailable" },
-      payday: "Payday: {d}", net: "Net Payment", total: "Total Delivered", sum: "First Stop + Second Stop", first: "First Stop", second: "Second Stop",
+      payday: "Deposit date: {d}", net: "Net Payment", total: "Total Delivered", sum: "First Stop + Second Stop", first: "First Stop", second: "Second Stop",
       pen: "Penalties", calc: "Payment Calculation", fRate: "First Rate", sRate: "Second Rate", fPen: "Penalties", bonus: "Bonus", adjustment: "Adjustment",
-      deposit: "Expected Bank Deposit", released: "Released on {d} (Friday payday)", wa: "WhatsApp", emailSubject: "[Payment Question] Payment question",
+      deposit: "Deposit date", wa: "WhatsApp", emailSubject: "[Payment Question] Payment question",
       ps: { paid: "Processed", bank_info: "Bank info needed", hold: "On hold", pending: "Pending" },
       bankTitle: "Bank info needed", bankText: "Please submit or update your bank information. Your payment can't be sent until your bank info is on file.",
       bankBtn: "Submit / update bank info", bankForm: "https://del-express.github.io/del-driver-payment-info/",
       invalid: "Delivery counts are under review. Your Net Payment above is the published amount.",
       progress: "This week is still in progress.", pendingMsg: "This statement has not been published yet.",
-      notice: "Payments typically arrive on Wednesday after processing.",
+      notice: "Funds arrive on Wednesday.",
       support: "Contact Payment Support", secure: "Secure & Private · DEL Driver Center", out: "Sign out" },
     es: { driverName: "Nombre del conductor", verified: "Identidad verificada", notYou: "¿No es tu nombre? Cierra sesión y contacta con soporte.",
       weekly: "Ganancias semanales", weeklySub: "Tus últimos 3 periodos de pago",
@@ -536,15 +536,15 @@
       weeksAgo: "Hace {n} semanas", thisWeekNote: "El estado de pago de esta semana ({r}) aún no ha salido.",
       noneTitle: "Aún no hay estados de pago", noneText: "No hay estados de pago a tu nombre en los últimos periodos publicados. Si trabajaste durante estos periodos, comunícate con soporte de pagos.",
       st: { in_progress: "En curso", available: "Publicado", not_available: "Pendiente", not_found: "Sin recibo de pago", review: "Contacta con soporte", load_error: "No disponible" },
-      payday: "Fecha de pago: {d}", net: "Pago neto", total: "Total de entregas", sum: "Primera entrega + Segunda entrega", first: "Primera entrega", second: "Segunda entrega",
+      payday: "Fecha de depósito: {d}", net: "Pago neto", total: "Total de entregas", sum: "Primera entrega + Segunda entrega", first: "Primera entrega", second: "Segunda entrega",
       pen: "Deducciones", calc: "Cálculo del pago", fRate: "Tarifa de primera entrega", sRate: "Tarifa de segunda entrega", fPen: "Deducciones", bonus: "Bonificación", adjustment: "Ajuste",
-      deposit: "Depósito bancario estimado", released: "Pagado el {d} (viernes de pago)", wa: "WhatsApp", emailSubject: "[Payment Question] Consulta sobre mi pago",
+      deposit: "Fecha de depósito", wa: "WhatsApp", emailSubject: "[Payment Question] Consulta sobre mi pago",
       ps: { paid: "Procesado", bank_info: "Falta información bancaria", hold: "Pago retenido", pending: "Pendiente" },
       bankTitle: "Falta información bancaria", bankText: "Envía o actualiza tu información bancaria. Tu pago no se puede enviar hasta que tengamos tus datos bancarios.",
       bankBtn: "Enviar / actualizar datos bancarios", bankForm: "https://del-express.github.io/del-driver-payment-info/?lang=es",
       invalid: "Las cantidades de entregas están en revisión. El pago neto de arriba es el monto publicado.",
       progress: "Esta semana todavía está en curso.", pendingMsg: "Este estado de pago aún no se ha publicado.",
-      notice: "Los pagos suelen recibirse el miércoles después de su procesamiento.",
+      notice: "El dinero llega el miércoles.",
       support: "Contactar con soporte de pagos", secure: "Seguro y privado · DEL Driver Center", out: "Cerrar sesión" },
     zh: { driverName: "司机姓名", verified: "身份已验证", notYou: "如果显示的不是您的姓名，请退出并联系客服。",
       weekly: "每周收入", weeklySub: "最近 3 个账期",
@@ -552,15 +552,15 @@
       weeksAgo: "{n} 周前", thisWeekNote: "本周 {r} 账单未出",
       noneTitle: "暂无工资账单", noneText: "最近已发布的账期里没有你的工资账单。如果你在这些账期内跑过单，请联系财务客服。",
       st: { in_progress: "进行中", available: "已发布", not_available: "待发布", not_found: "无账单", review: "请联系客服", load_error: "暂不可用" },
-      payday: "发薪日：{d}", net: "实发工资", total: "总派送量", sum: "首派 + 二派（First Stop + Second Stop）", first: "首派 First Stop", second: "二派 Second Stop",
+      payday: "到账日：{d}", net: "实发工资", total: "总派送量", sum: "首派 + 二派（First Stop + Second Stop）", first: "首派 First Stop", second: "二派 Second Stop",
       pen: "罚款", calc: "工资计算方式", fRate: "首派单价", sRate: "二派单价", fPen: "罚款", bonus: "奖金", adjustment: "调整",
-      deposit: "预计到账", released: "{d}（周五发薪日）发款", wa: "WhatsApp", emailSubject: "[Payment Question] 工资问题咨询",
+      deposit: "到账日", wa: "WhatsApp", emailSubject: "[Payment Question] 工资问题咨询",
       ps: { paid: "已处理", bank_info: "需要银行信息", hold: "暂停发放", pending: "待处理" },
       bankTitle: "需要银行信息", bankText: "请提交或更新您的银行信息。在银行信息登记之前，工资无法发放。",
       bankBtn: "提交 / 更新银行信息", bankForm: "https://del-express.github.io/del-driver-payment-info/",
       invalid: "派送件数正在核对中。上面的实发工资是财务已发布的金额。",
       progress: "本周尚未结束。", pendingMsg: "该账期账单尚未发布。",
-      notice: "工资处理完成后，通常在周三到账。",
+      notice: "工资在周三到账。",
       support: "联系财务客服", secure: "安全加密 · DEL Driver Center", out: "退出" }
   };
   var PAY_MAILTO = "mailto:spxsupportteam@gmail.com";   /* Caker 12/13: finance support email */
@@ -641,9 +641,9 @@
     if (ft) html += '<div class="pw-calc"><div class="pw-calc-h">' + esc(w.calc) + '</div><div class="pw-formula">' + esc(ft) + "</div></div>";
     var dep = wDepRange(b.expectedDeposit, loc);
     var notPaid = ps === "bank_info" || ps === "hold" || ps === "pending";
-    if (!notPaid && dep && /^\d{4}-\d{2}-\d{2}$/.test(b.releasedOn || "")) {
+    if (!notPaid && dep) {   /* payday-wed-1214: deposit date only; no "Released on (Friday payday)" line */
       html += '<div class="pw-dep">' + calIcon() + '<div><div class="pw-dep-h">' + esc(w.deposit) + '</div><div class="pw-dep-d">' + esc(dep) + "</div>" +
-        '<div class="pw-dep-r">' + esc(w.released.replace("{d}", wDay(b.releasedOn, true, loc))) + "</div></div></div>";
+        "</div></div>";
     }
     return html;
   }
@@ -652,7 +652,9 @@
     var st = p.status || "in_progress";
     var label = w.st[st] || st;
     var meta = "";
-    if (labelWeeksAgo(p.weekEnd) === 1 && /^\d{4}-\d{2}-\d{2}$/.test(p.payDate || "")) meta = '<div class="pw-payday">' + esc(w.payday.replace("{d}", wDay(p.payDate, true, loc))) + "</div>";
+    /* payday-wed-1214 (Caker 12/14): no payday; the 上周 card shows the deposit date = arrival Wednesday (period end + 12 days). */
+    var depDay = /^\d{4}-\d{2}-\d{2}$/.test(p.depositDate || "") ? p.depositDate : (/^\d{4}-\d{2}-\d{2}$/.test(p.weekEnd || "") ? addYmd(p.weekEnd, 12) : "");
+    if (labelWeeksAgo(p.weekEnd) === 1 && depDay) meta = '<div class="pw-payday">' + esc(w.payday.replace("{d}", wDay(depDay, true, loc))) + "</div>";
     var body = "";
     var ps = st === "available" ? payStateOf(p.bill) : "";
     if (open) {
