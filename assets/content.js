@@ -392,9 +392,9 @@ window.DEL_CONTENT = {
               "Pay is sent by direct deposit. Here is when to expect your money.",
               "Step 1. Work week. Sat – Fri. You deliver during this billing week. e.g. Sat 11/28 – Fri 12/4",
               "Step 2. Payment initiated. Following Friday. DEL Finance sends your payment. e.g. Fri 12/11",
-              "Step 3. Money in your bank. Mon – Wed next week. Direct deposit lands in your account. e.g. Mon 12/14 – Wed 12/16",
-              "Example: work Sat 11/28 – Fri 12/4 → payment sent Fri 12/11 → arrives ~Mon 12/14 – Wed 12/16.",
-              "When will I be paid? (NET 7) You are paid for each Saturday–Friday work week. DEL Finance initiates payment the following Friday, and funds usually arrive Monday–Wednesday of the week after, by direct deposit."
+              "Step 3. Money in your bank. Wed next week. Direct deposit lands in your account. e.g. Wed 12/16",
+              "Example: work Sat 11/28 – Fri 12/4 → payment sent Fri 12/11 → arrives ~Wed 12/16.",
+              "When will I be paid? (NET 7) You are paid for each Saturday–Friday work week. DEL Finance initiates payment the following Friday, and funds usually arrive on Wednesday of the week after, by direct deposit."
             ]
           },
           {
@@ -905,9 +905,9 @@ window.DEL_CONTENT = {
               "El pago se envía por depósito directo. Aquí le mostramos cuándo esperar su dinero.",
               "Paso 1. Semana de trabajo. sáb. – vie. Entregas durante esta semana de facturación. ej. sáb. 28/11 – vie. 4/12",
               "Paso 2. Se inicia el pago. El viernes siguiente. Finanzas de DEL envía su pago. ej. vie. 11/12",
-              "Paso 3. El dinero llega a su banco. lun. – mié. de la semana siguiente. El depósito directo llega a su cuenta. ej. lun. 14/12 – mié. 16/12",
-              "Ejemplo: usted trabaja sáb. 28/11 – vie. 4/12 → el pago se envía el vie. 11/12 → llega aprox. lun. 14/12 – mié. 16/12.",
-              "¿Cuándo me pagan? (NET 7) Le pagamos por cada semana de trabajo de sábado a viernes. Finanzas de DEL inicia el pago el viernes siguiente, y el dinero suele llegar de lunes a miércoles de la semana posterior, por depósito directo."
+              "Paso 3. El dinero llega a su banco. mié. de la semana siguiente. El depósito directo llega a su cuenta. ej. mié. 16/12",
+              "Ejemplo: usted trabaja sáb. 28/11 – vie. 4/12 → el pago se envía el vie. 11/12 → llega aprox. el mié. 16/12.",
+              "¿Cuándo me pagan? (NET 7) Le pagamos por cada semana de trabajo de sábado a viernes. Finanzas de DEL inicia el pago el viernes siguiente, y el dinero suele llegar el miércoles de la semana posterior, por depósito directo."
             ]
           },
           {
@@ -1418,9 +1418,9 @@ zh: {
               "工资通过直接存款发放。下面是到账时间。",
               "第 1 步。工作周。周六至周五。您在这个结算周内派送。例如：11/28 周六至 12/4 周五",
               "第 2 步。开始打款。下一个周五。DEL 财务发出您的工资。例如：12/11 周五",
-              "第 3 步。钱到银行。下一周周一至周三。直接存款到账。例如：12/14 周一至 12/16 周三",
-              "例如：11/28 周六至 12/4 周五工作 → 12/11 周五打款 → 大约 12/14 周一至 12/16 周三到账。",
-              "什么时候发工资？（NET 7）按每个周六到周五的工作周计薪。DEL 财务在接下来的周五发起付款，钱通常在再下一周的周一到周三通过直接存款到账。"
+              "第 3 步。钱到银行。下一周周三。直接存款到账。例如：12/16 周三",
+              "例如：11/28 周六至 12/4 周五工作 → 12/11 周五打款 → 大约 12/16 周三到账。",
+              "什么时候发工资？（NET 7）按每个周六到周五的工作周计薪。DEL 财务在接下来的周五发起付款，钱通常在再下一周的周三通过直接存款到账。"
             ]
           },
           {

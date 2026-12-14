@@ -438,11 +438,11 @@
     var end = addYmd(start, 6);
     var pay = addYmd(end, 7);
     var copy = {
-      en: ["Work period", "Payment initiated", "Expected deposit", "Estimate only, using the schedule already on this page: Saturday–Friday work week, DEL Finance initiates payment the following Friday, and the deposit usually arrives Monday–Wednesday after that. This is not your actual payment status."],
-      es: ["Periodo de trabajo", "Pago iniciado", "Depósito esperado", "Solo una estimación, según el horario que ya está en esta página: semana de sábado a viernes, Finanzas de DEL inicia el pago el viernes siguiente, y el depósito suele llegar de lunes a miércoles después de eso. No es el estado real de su pago."],
-      zh: ["工作周期", "发起付款", "预计到账", "这只是估算，依据本页已有的规则：工作周为周六到周五，DEL 财务在接下来的周五发起付款，钱通常在那之后的周一到周三到账。这不是您的实际工资状态。"]
+      en: ["Work period", "Payment initiated", "Expected deposit", "Estimate only, using the schedule already on this page: Saturday–Friday work week, DEL Finance initiates payment the following Friday, and the deposit usually arrives on Wednesday after that. This is not your actual payment status."],
+      es: ["Periodo de trabajo", "Pago iniciado", "Depósito esperado", "Solo una estimación, según el horario que ya está en esta página: semana de sábado a viernes, Finanzas de DEL inicia el pago el viernes siguiente, y el depósito suele llegar el miércoles después de eso. No es el estado real de su pago."],
+      zh: ["工作周期", "发起付款", "预计到账", "这只是估算，依据本页已有的规则：工作周为周六到周五，DEL 财务在接下来的周五发起付款，钱通常在那之后的周三到账。这不是您的实际工资状态。"]
     }[lang()];
-    var rows = [[copy[0], fmtYmd(start) + " – " + fmtYmd(end)], [copy[1], fmtYmd(pay)], [copy[2], fmtYmd(addYmd(pay, 3)) + " – " + fmtYmd(addYmd(pay, 5))]];
+    var rows = [[copy[0], fmtYmd(start) + " – " + fmtYmd(end)], [copy[1], fmtYmd(pay)], [copy[2], fmtYmd(addYmd(pay, 5))]];
     return '<div class="card"><div class="timeline">' + rows.map(function (row) {
       return '<div class="tl"><div class="rail"><div class="dot"></div><div class="stem"></div></div><div><h3>' + esc(row[0]) + '</h3><div class="date">' + esc(row[1]) + "</div><p></p></div></div>";
     }).join("") + '</div><p class="muted">' + esc(copy[3]) + "</p></div>";

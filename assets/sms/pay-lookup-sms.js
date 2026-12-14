@@ -528,7 +528,7 @@
       bankBtn: "Submit / update bank info", bankForm: "https://del-express.github.io/del-driver-payment-info/",
       invalid: "Delivery counts are under review. Your Net Payment above is the published amount.",
       progress: "This week is still in progress.", pendingMsg: "This statement has not been published yet.",
-      notice: "Payments typically arrive within 1–3 business days after processing.",
+      notice: "Payments typically arrive on Wednesday after processing.",
       support: "Contact Payment Support", secure: "Secure & Private · DEL Driver Center", out: "Sign out" },
     es: { driverName: "Nombre del conductor", verified: "Identidad verificada", notYou: "¿No es tu nombre? Cierra sesión y contacta con soporte.",
       weekly: "Ganancias semanales", weeklySub: "Tus últimos 3 periodos de pago",
@@ -544,7 +544,7 @@
       bankBtn: "Enviar / actualizar datos bancarios", bankForm: "https://del-express.github.io/del-driver-payment-info/?lang=es",
       invalid: "Las cantidades de entregas están en revisión. El pago neto de arriba es el monto publicado.",
       progress: "Esta semana todavía está en curso.", pendingMsg: "Este estado de pago aún no se ha publicado.",
-      notice: "Los pagos suelen recibirse entre 1 y 3 días hábiles después de su procesamiento.",
+      notice: "Los pagos suelen recibirse el miércoles después de su procesamiento.",
       support: "Contactar con soporte de pagos", secure: "Seguro y privado · DEL Driver Center", out: "Cerrar sesión" },
     zh: { driverName: "司机姓名", verified: "身份已验证", notYou: "如果显示的不是您的姓名，请退出并联系客服。",
       weekly: "每周收入", weeklySub: "最近 3 个账期",
@@ -560,7 +560,7 @@
       bankBtn: "提交 / 更新银行信息", bankForm: "https://del-express.github.io/del-driver-payment-info/",
       invalid: "派送件数正在核对中。上面的实发工资是财务已发布的金额。",
       progress: "本周尚未结束。", pendingMsg: "该账期账单尚未发布。",
-      notice: "工资处理完成后，通常在1–3个工作日内到账。",
+      notice: "工资处理完成后，通常在周三到账。",
       support: "联系财务客服", secure: "安全加密 · DEL Driver Center", out: "退出" }
   };
   var PAY_MAILTO = "mailto:spxsupportteam@gmail.com";   /* Caker 12/13: finance support email */
@@ -578,6 +578,8 @@
   }
   function wDepRange(dep, loc) {
     if (!dep || !/^\d{4}-\d{2}-\d{2}$/.test(dep.from || "") || !/^\d{4}-\d{2}-\d{2}$/.test(dep.to || "")) return "";
+    /* payday-wed-1214: a single-day deposit (from = to, e.g. Wednesday) shows one date, not "Wed – Wed". */
+    if (dep.from === dep.to) return wDay(dep.from, false, loc);
     var y = dep.from.slice(0, 4) !== dep.to.slice(0, 4);
     if (loc === "zh") return wDay(dep.from, y, loc) + "–" + wDay(dep.to, y, loc);
     return wDay(dep.from, y, loc) + " – " + wDay(dep.to, y, loc);
