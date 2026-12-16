@@ -212,8 +212,14 @@
     var pair = '<div class="pair">' +
       (wa ? waSupportLink("wa", wa) : "") +
       '<a class="apply" href="new-driver.html?v=20261212b"><span>' + esc(applyLabel()) + " →</span></a></div>";
+    /* Homepage hours only. Pickup and the guide keep the times in content.js. */
+    var homeTime = {
+      en: ["5:00 AM - 7:00 AM", "Before 8:30\u00A0PM"],
+      es: ["5:00 – 7:00 a.\u00A0m.", "Antes de las 8:30 p.\u00A0m."],
+      zh: ["5:00 – 7:00", "晚上 8:30 前"]
+    }[lang()] || ["5:00 AM - 7:00 AM", "Before 8:30\u00A0PM"];
     var hours = '<section class="hours"><h2>' + esc(c.hoursTitle || "") + '</h2><div class="hour-row">' + slots.map(function (item, i) {
-      return '<div class="hour"><div class="when">' + icon(i === 0 ? "sun" : "moon") + esc(item.label || "") + '</div><div class="time">' + esc(item.time || "") + "</div></div>";
+      return '<div class="hour"><div class="when">' + icon(i === 0 ? "sun" : "moon") + esc(item.label || "") + '</div><div class="time">' + esc(homeTime[i] || item.time || "") + "</div></div>";
     }).join("") + "</div></section>";
     var tiles = ["pickup.html", "pod.html", "returns.html", "finish.html"].map(function (href) {
       var card = cardBy(href) || {};
