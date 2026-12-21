@@ -278,7 +278,7 @@ function currentWeek() { return asActive(S.selected === "this" ? (S.payload && S
   function load() {
     S.selected = null; S.done = null; S.err = ""; S.picks = {}; S.missing = {};
     var url = String(cfg().execUrl || "").trim();
-    if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(url)) { S.load = "none"; draw(); return; }
+    if (!/^(https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec|https:\/\/del-schedule-proxy\.caker218\.workers\.dev\/?)$/.test(url)) { S.load = "none"; draw(); return; }
     var first = S.load === "idle", cached = first ? readCache() : null;
     S.refreshFail = false;
     if (cached) { S.payload = cached.payload; S.stamp = cached.t; S.load = "ok"; S.refreshing = true; }

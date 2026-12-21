@@ -12,13 +12,13 @@
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <link rel="stylesheet" href="assets/availability.css?v=commit1">
-  <script src="assets/availability-config.js?v=sysauto1"></script>
+  <script src="assets/availability-config.js?v=proxy1"></script>
   <script>
     /* Start the schedule request right away (read-only GET), before the rest of the page loads. */
     (function () {
       try {
         var u = String((window.DEL_AVAILABILITY_CONFIG || {}).execUrl || "");
-        if (/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(u)) {
+        if (/^(https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec|https:\/\/del-schedule-proxy\.caker218\.workers\.dev\/?)$/.test(u)) {
           var p = fetch(u + "?t=" + Date.now(), { method: "GET", redirect: "follow", cache: "no-store" }).then(function (r) { return r.json(); });
           p.catch(function () {});
           window.__availPre = { t: Date.now(), p: p };
@@ -41,7 +41,7 @@
   <script src="assets/announcements.js?v=2"></script>
   <script src="assets/schedule-links.js?v=2"></script>
   <script src="v3/settings.js?v=2"></script>
-  <script src="assets/v5/availability.js?v=weekend1"></script>
+  <script src="assets/v5/availability.js?v=proxy1"></script>
   <script src="assets/content.js?v=14"></script>
   <script src="assets/v5/pudo-content.js?v=20261206v8"></script>
   <script src="assets/v5/pickup-content.js?v=20261206v8"></script>

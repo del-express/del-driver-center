@@ -13,6 +13,6 @@
      To change the form or add another week, edit this object and push.
 */
 window.DEL_AVAILABILITY_CONFIG = {
-  execUrl: "https://script.google.com/macros/s/AKfycbyQ0LZOgiZRf8jhmstG-127Jcsltoo2VDUvKS5oyVkrk3gQrF0Cvdcx6BSHEcrM8InzeQ/exec",
+  execUrl: "https://del-schedule-proxy.caker218.workers.dev",
   EXTERNAL_WEEKS: {}
 };
