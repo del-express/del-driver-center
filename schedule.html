@@ -38,16 +38,12 @@
     var dest = TARGET + (lang ? ("?lang=" + encodeURIComponent(lang)) : "") + (window.location.hash || "");
     var a = document.getElementById("go");
     if (a) a.href = dest;
-    // Loop protection: do not auto-redirect if already on target origin or redirected within last 5s
+    // Always auto-redirect: no time-based loop block, so pressing Back never leaves users on the old page.
     try {
       if (window.location.origin === new URL(TARGET).origin) return;
-      var last = Number(sessionStorage.getItem("del_cutover_redir_ts") || "0");
-      if (Date.now() - last < 5000) return;
-      sessionStorage.setItem("del_cutover_redir_ts", String(Date.now()));
     } catch (e) {}
     window.location.replace(dest);
   })();
   </script>
 </body>
 </html>
-<!-- del-express/del-driver-center/schedule.html -->
